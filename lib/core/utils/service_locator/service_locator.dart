@@ -7,6 +7,7 @@ import 'package:isnad_worker/core/file_management/domain/use_case/get_files_use_
 import 'package:isnad_worker/core/file_management/domain/use_case/upload_file_use_case.dart';
 import 'package:isnad_worker/core/network/local/network_info.dart';
 import 'package:isnad_worker/core/network/remote/apis/dio_helper.dart';
+import 'package:isnad_worker/core/services/social_auth_service.dart';
 import 'package:isnad_worker/features/auth/data/data_source/auth_remote_data_source.dart';
 import 'package:isnad_worker/features/auth/data/repo/auth_repo_imp.dart';
 import 'package:isnad_worker/features/auth/domain/repo/auth_repo.dart';
@@ -17,6 +18,14 @@ import 'package:isnad_worker/features/auth/domain/use_case/forget_password_use_c
 import 'package:isnad_worker/features/auth/domain/use_case/login_social_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/send_otp_use_case.dart';
+import 'package:isnad_worker/features/profile/data/data_source/profile_remote_data_source.dart';
+import 'package:isnad_worker/features/profile/data/repo/profile_repo_imp.dart';
+import 'package:isnad_worker/features/profile/domain/repo/profile_repo.dart';
+import 'package:isnad_worker/features/profile/domain/use_case/change_password_use_case.dart';
+import 'package:isnad_worker/features/profile/domain/use_case/contact_us_use_case.dart';
+import 'package:isnad_worker/features/profile/domain/use_case/get_profile_use_case.dart';
+import 'package:isnad_worker/features/profile/domain/use_case/update_image_use_case.dart';
+import 'package:isnad_worker/features/profile/domain/use_case/update_profile_use_case.dart';
 
 final sl = GetIt.instance;
 
@@ -26,6 +35,7 @@ class ServiceLocator {
     sl.registerLazySingleton<DioHelper>(() => DioHelper());
     sl.registerLazySingleton<Connectivity>(() => Connectivity());
     sl.registerLazySingleton<InternetConnection>(() => InternetConnection());
+    sl.registerLazySingleton<SocialAuthService>(() => SocialAuthService());
 
     // NetworkInfo
     sl.registerLazySingleton<NetworkInfo>(
@@ -38,6 +48,9 @@ class ServiceLocator {
     // Data sources
     sl.registerLazySingleton<AuthRemoteDataSource>(
       () => AuthRemoteDataSourceImpl(networkManager: sl()),
+    );
+    sl.registerLazySingleton<ProfileRemoteDataSource>(
+      () => ProfileRemoteDataSourceImpl(networkManager: sl()),
     );
     sl.registerLazySingleton<UploadFileUseCase>(
       () => UploadFileUseCase(repository: sl()),
@@ -55,6 +68,13 @@ class ServiceLocator {
     sl.registerLazySingleton<AuthRepo>(
       () => AuthRepoImp(
         authRemoteDataSource: sl(),
+        networkInfo: sl(),
+        socialAuthService: sl(),
+      ),
+    );
+    sl.registerLazySingleton<ProfileRepo>(
+      () => ProfileRepoImp(
+        profileRemoteDataSource: sl(),
         networkInfo: sl(),
         socialAuthService: sl(),
       ),
@@ -81,6 +101,23 @@ class ServiceLocator {
     );
     sl.registerLazySingleton<ConfirmForgetPasswordUseCase>(
       () => ConfirmForgetPasswordUseCase(repository: sl()),
+    );
+
+    // Profile use cases
+    sl.registerLazySingleton<GetProfileUseCase>(
+      () => GetProfileUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<UpdateProfileUseCase>(
+      () => UpdateProfileUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<UpdateImageUseCase>(
+      () => UpdateImageUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<ChangePasswordUseCase>(
+      () => ChangePasswordUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<ContactUsUseCase>(
+      () => ContactUsUseCase(repository: sl()),
     );
   }
 }

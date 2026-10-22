@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
-class LoggingInterceptor implements InterceptorsWrapper {
+class LoggingInterceptor extends Interceptor {
   const LoggingInterceptor();
 
   @override

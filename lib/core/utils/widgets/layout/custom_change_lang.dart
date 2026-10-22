@@ -20,10 +20,7 @@ class CustomChangeLang extends StatelessWidget {
         ? AppColors.typographySubtitleDark
         : AppColors.typographySubtitleLight;
 
-    final String currentLang = context
-        .watch<LocaleCubit>()
-        .state
-        .languageCode;
+    final String currentLang = context.watch<LocaleCubit>().state.languageCode;
 
     return AppContainer(
       padding: EdgeInsets.symmetric(horizontal: 10.w),

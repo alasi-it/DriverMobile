@@ -104,10 +104,7 @@ class _NoInternetScreenState extends State<NoInternetScreen>
               height: 24,
               shape: BoxShape.circle,
               color: AppColors.errorColor,
-              border: Border.all(
-                color: AppColors.backgroundPrimary,
-                width: 2,
-              ),
+              border: Border.all(color: AppColors.backgroundPrimary, width: 2),
               padding: EdgeInsets.zero,
               child: const Icon(
                 Icons.close_rounded,

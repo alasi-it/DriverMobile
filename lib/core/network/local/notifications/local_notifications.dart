@@ -5,6 +5,9 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:isnad_worker/core/utils/logger/logger.dart';
+
+import 'notification_navigator.dart';
 
 @pragma('vm:entry-point')
 void notificationTapBackground(NotificationResponse notificationResponse) {
@@ -75,18 +78,35 @@ class LocalNotificationService {
           requestBadgePermission: true,
           requestSoundPermission: true,
         ),
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('@drawable/ic_notification'),
       );
 
       await _notificationsPlugin.initialize(
         initialSettings,
         onDidReceiveNotificationResponse: (NotificationResponse response) {
+          AppLogger.info(
+            'Local → notification tapped, payload: ${response.payload}',
+            'Notification',
+          );
           if (response.payload != null && response.payload!.isNotEmpty) {
             receiveNotification(response);
           }
         },
         onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
       );
+
+      // App was launched by tapping a local notification while terminated.
+      final launchDetails = await _notificationsPlugin
+          .getNotificationAppLaunchDetails();
+      final launchResponse = launchDetails?.notificationResponse;
+      if ((launchDetails?.didNotificationLaunchApp ?? false) &&
+          launchResponse != null) {
+        AppLogger.info(
+          'Local → app launched from terminated state by local notification',
+          'Notification',
+        );
+        receiveNotification(launchResponse);
+      }
 
       log("Notification service initialized successfully.");
     } catch (e) {
@@ -98,15 +118,25 @@ class LocalNotificationService {
     try {
       if (response.payload != null && response.payload!.isNotEmpty) {
         Map<String, dynamic> data = jsonDecode(response.payload!);
+        AppLogger.debug('Local → payload decoded: $data', 'Notification');
         navigateNotification(data);
       }
-    } catch (e) {
-      log("Error handling notification response: $e");
+    } catch (e, s) {
+      AppLogger.error(
+        'Local → failed to handle notification response',
+        e,
+        s,
+        'Notification',
+      );
     }
   }
 
   static void navigateNotification(Map<String, dynamic> data) {
-    log("Navigating with data: $data");
+    AppLogger.debug(
+      'navigateNotification → forwarding to NotificationNavigator',
+      'Notification',
+    );
+    NotificationNavigator.handleTap(data);
   }
 
   static Future<void> displayNotification(RemoteMessage message) async {
@@ -121,7 +151,7 @@ class LocalNotificationService {
         importance: Importance.max,
         playSound: true,
         enableVibration: true,
-        icon: '@mipmap/ic_launcher',
+        icon: '@drawable/ic_notification',
       );
 
       const iosDetails = DarwinNotificationDetails(
@@ -143,9 +173,17 @@ class LocalNotificationService {
         payload: jsonEncode(message.data),
       );
 
-      log("Notification displayed successfully with id: $id");
-    } catch (e) {
-      log('Error creating and displaying notification: $e');
+      AppLogger.success(
+        'Local → foreground notification displayed, id: $id',
+        'Notification',
+      );
+    } catch (e, s) {
+      AppLogger.error(
+        'Local → failed to display notification',
+        e,
+        s,
+        'Notification',
+      );
     }
   }
 
@@ -163,7 +201,7 @@ class LocalNotificationService {
         importance: Importance.max,
         playSound: true,
         enableVibration: true,
-        icon: '@mipmap/ic_launcher',
+        icon: '@drawable/ic_notification',
       );
 
       const iosDetails = DarwinNotificationDetails(

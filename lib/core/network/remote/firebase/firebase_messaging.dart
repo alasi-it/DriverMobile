@@ -1,34 +1,53 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
-import '../../local/notifications/local_notifications.dart';
+import 'package:isnad_worker/core/utils/logger/logger.dart';
+
 import '../../local/cache/cache_helper.dart';
 import '../../local/cache/cache_keys.dart';
+import '../../local/notifications/local_notifications.dart';
 
 class FirebaseNotifications {
   static final FirebaseMessaging _fcm = FirebaseMessaging.instance;
 
   static RemoteMessage? initialMessage;
 
-  /// Initialize Firebase Messaging
+  static const String defaultTopic = 'AllUsers';
+
+  static bool get _appNotificationsEnabled =>
+      CacheHelper.get(CacheKeys.appNotificationEnabled) ?? false;
+
   static Future<void> initialize() async {
     try {
-      // Request FCM Permissions
       await _handleNotificationPermissions();
 
-      // Fetch FCM Token and save to local storage
       final token = await _fcm.getToken();
       if (token != null) await CacheHelper.save(CacheKeys.fcmToken, token);
       log('FCM TOKEN $token');
 
-      // Subscribe to default topic
-      await subscribeToTopic('AllUsers');
+      // First launch: enable notifications by default so the user joins the broadcast topic.
+      if (CacheHelper.get(CacheKeys.appNotificationEnabled) == null) {
+        await CacheHelper.save(CacheKeys.appNotificationEnabled, true);
+      }
 
-      // Handle initial notification when app launches
+      // Don't await: when FCM is unreachable the topic task keeps retrying
+      // and would block app startup (initialize() is awaited before runApp).
+      if (_appNotificationsEnabled) {
+        unawaited(subscribeToTopic(defaultTopic));
+      } else {
+        unawaited(unsubscribeFromTopic(defaultTopic));
+      }
+
       initialMessage = await _fcm.getInitialMessage();
-      if (initialMessage != null) _handleNotificationTap(initialMessage!);
+      if (initialMessage != null) {
+        AppLogger.info(
+          'FCM → app launched from terminated state by notification',
+          'Notification',
+        );
+        _handleNotificationTap(initialMessage!);
+      }
 
-      // Set up notification listeners
       FirebaseMessaging.onMessage.listen(_handleNotificationForeground);
       FirebaseMessaging.onMessageOpenedApp.listen(_handleNotificationTap);
       FirebaseMessaging.onBackgroundMessage(_handleNotificationBackground);
@@ -37,7 +56,6 @@ class FirebaseNotifications {
     }
   }
 
-  /// Request notification permissions
   static Future<void> _handleNotificationPermissions() async {
     await _fcm.requestPermission(
       alert: true,
@@ -50,22 +68,32 @@ class FirebaseNotifications {
     );
   }
 
-  /// Handle notification tap
   static Future<void> _handleNotificationTap(RemoteMessage msg) async {
-    /// TODO: Handle notification tap
+    AppLogger.info(
+      'FCM → notification tapped, data: ${msg.data}',
+      'Notification',
+    );
     LocalNotificationService.navigateNotification(msg.data);
   }
 
-  /// Handle notification when app is in the foreground
   static Future<void> _handleNotificationForeground(RemoteMessage msg) async {
+    AppLogger.info(
+      'FCM → message received in foreground, data: ${msg.data}',
+      'Notification',
+    );
+    if (!_appNotificationsEnabled) {
+      AppLogger.warning(
+        'FCM → app notifications disabled, not displaying',
+        'Notification',
+      );
+      return;
+    }
     await LocalNotificationService.displayNotification(msg);
   }
 
-  /// Handle notification when app is in the background
   @pragma('vm:entry-point')
   static Future<void> _handleNotificationBackground(RemoteMessage msg) async {}
 
-  /// Subscribe to a topic
   static Future<void> subscribeToTopic(String topic) async {
     try {
       await _fcm.subscribeToTopic(topic);
@@ -75,7 +103,6 @@ class FirebaseNotifications {
     }
   }
 
-  /// Unsubscribe from a topic
   static Future<void> unsubscribeFromTopic(String topic) async {
     try {
       await _fcm.unsubscribeFromTopic(topic);

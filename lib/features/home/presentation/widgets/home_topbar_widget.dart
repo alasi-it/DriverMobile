@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gradient_borders/gradient_borders.dart';
@@ -11,6 +12,8 @@ import 'package:isnad_worker/core/utils/widgets/images/cached_image_widget.dart'
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/home_search_filed_widget.dart';
 import 'package:isnad_worker/features/notification/presentation/screens/notification_screen.dart';
+import 'package:isnad_worker/features/profile/manager/profile_cubit/profile_cubit.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeTopBarWidget extends StatelessWidget {
   const HomeTopBarWidget({super.key});
@@ -32,9 +35,61 @@ class HomeTopBarWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _TopBarWidget(
-                image: AppImages.defaultImage,
-                fullName: 'أحمد علاء',
+              BlocConsumer<ProfileCubit, ProfileState>(
+                listener: (context, state) {
+                  // TODO: implement listener
+                },
+                builder: (context, state) {
+                  if (state is GetProfileLoadingState) {
+                    return Skeletonizer(
+                      ignorePointers: true,
+
+                      child: _TopBarWidget(
+                        image: AppImages.defaultImage,
+                        fullName: '',
+                      ),
+                    );
+                  } else if (state is GetProfileErrorState) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'home.profile_error'.tr(),
+                            style: AppTextStyles.font13Regular,
+                          ),
+                          SizedBox(height: 12),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.transparent,
+                            ),
+                            onPressed: () {
+                              context.read<ProfileCubit>().getProfile();
+                            },
+                            child: Text(
+                              'home.retry'.tr(),
+
+                              style: AppTextStyles.font13Regular,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  } else {
+                    var model = context.read<ProfileCubit>().userModel;
+
+                    return _TopBarWidget(
+                      image: AppImages.defaultImage,
+                      fullName: model.fullName ?? '',
+                    );
+                    // return _TopBarWidget(
+                    //   image: (model.profilePicture?.isNotEmpty ?? false)
+                    //       ? model.profilePicture!
+                    //       : AppImages.defaultImage,
+                    //   fullName: model.name ?? '',
+                    // );
+                  }
+                },
               ),
 
               SizedBox(height: 16.h),

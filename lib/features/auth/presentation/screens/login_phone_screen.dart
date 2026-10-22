@@ -57,13 +57,11 @@ class _LoginPhoneScreenState extends State<LoginPhoneScreen> {
   void _submit() {
     FocusScope.of(context).unfocus();
     if (_formKey.currentState?.validate() ?? false) {
-      AppNavigator.push(const MainHomeScreen());
-
-      // context.read<AuthCubit>().login(
-      //   deviceId: _phoneController.text,
-      //   password: _passwordController.text,
-      //   phoneNumber: _Code + _phoneController.text,
-      // );
+      context.read<AuthCubit>().login(
+        deviceId: _phoneController.text,
+        password: _passwordController.text,
+        phoneNumber: _Code + _phoneController.text,
+      );
     }
   }
 
@@ -72,26 +70,31 @@ class _LoginPhoneScreenState extends State<LoginPhoneScreen> {
     return Scaffold(
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) async {
-          // if (state is SocialLoginSuccessState) {
-          //   AppLogger.debug("Login Success! Token: ${state.data.token}");
+          if (state is SocialLoginSuccessState) {
+            await SecureStorage.instance.write(
+              CacheKeys.token,
+              state.data.token ?? '',
+            );
+            await SecureStorage.instance.write(
+              CacheKeys.refreshtoken,
+              state.data.refreshToken ?? '',
+            );
 
-          //   await SecureStorage.instance.write(
-          //     CacheKeys.token,
-          //     state.data.token ?? '',
-          //   );
-          //   SecureStorage.instance.write(
-          //     CacheKeys.refreshtoken,
-          //     state.data.refreshToken ?? '',
-          //   );
-          //   AppNavigator.remove(const MainHomeScreen());
-          // }
-          //  if (state is SocialLoginFailureState) {
-          //       AppToast.error(state.message);
-          //     } else
-
-          if (state is LoginFailureState) {
+            AppNavigator.remove(const MainHomeScreen());
+          } else if (state is SocialLoginFailureState) {
+            AppToast.error(state.message);
+          } else if (state is LoginFailureState) {
             AppToast.error(state.message);
           } else if (state is LoginNotAllowedState) {
+            // await context.read<AuthCubit>().sendOtp(
+            //   phoneNumber: '',
+            //   type: "Mail",
+            //   email: state.data.user?.email ?? '',
+            // );
+            // AppNavigator.push(
+            //   VerifyPhoneScreen(filed: state.data.user?.email ?? ''),
+            // );
+
             AppToast.error('auth.login.not_allowed'.tr());
           } else if (state is LoginSuccessState) {
             await SecureStorage.instance.write(
@@ -102,9 +105,11 @@ class _LoginPhoneScreenState extends State<LoginPhoneScreen> {
               CacheKeys.refreshtoken,
               state.data.refreshToken ?? '',
             );
-            // AppNavigator.remove(const MainHomeScreen());
+            // await AuthGuard.clearGuest();
+            AppNavigator.remove(const MainHomeScreen());
           }
         },
+
         builder: (context, state) {
           return SafeArea(
             child: Padding(

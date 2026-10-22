@@ -1,26 +1,37 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/widgets.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:isnad_worker/core/constant/app_config.dart';
 import 'package:isnad_worker/core/network/local/cache/secure_storage.dart';
+import 'package:isnad_worker/core/routing/app_navigator.dart';
+import 'package:isnad_worker/features/auth/presentation/screens/login_email_screen.dart';
 
 import '../../../utils/helper/app_locals.dart';
+import '../../../utils/helper/app_toast.dart';
 import '../../local/cache/cache_keys.dart';
 import '../end_points.dart';
+import 'hanlders/models/base_api_response_model.dart';
+import 'hanlders/models/refresh_token_response_model.dart';
+
+enum _RefreshStatus { success, rejected, failed }
+
+typedef _RefreshResult = ({_RefreshStatus status, String? token});
 
 class AppInterceptors extends Interceptor {
   AppInterceptors(this.dio);
 
   final Dio dio;
+  static Future<_RefreshResult>? _ongoingRefresh;
+  static bool _isLoggingOut = false;
 
-  static Future<String?>? _ongoingRefresh;
-
-  static bool _isRefreshRequest(RequestOptions options) {
-    return options.uri.toString().contains('RefreshToken');
+  /// Login, register, OTP and refresh endpoints are anonymous: a 401 from
+  /// them means bad credentials, not an expired session.
+  static bool _isAuthRequest(RequestOptions options) {
+    return options.uri.path.contains('/Authentication/');
   }
 
-  static Future<String?> _refreshAccessToken() async {
+  static Future<_RefreshResult> _refreshAccessToken() async {
     if (_ongoingRefresh != null) {
       return _ongoingRefresh!;
     }
@@ -33,69 +44,140 @@ class AppInterceptors extends Interceptor {
   }
 
   static Future<void> _clearAuthAndGoToLogin() async {
-    final token = await SecureStorage.instance.read(CacheKeys.token);
-    if (token != null) {
+    if (_isLoggingOut) return;
+    _isLoggingOut = true;
+    try {
+      final token = await SecureStorage.instance.read(CacheKeys.token);
+      if (token == null) return;
       await SecureStorage.instance.delete(CacheKeys.token);
       await SecureStorage.instance.delete(CacheKeys.refreshtoken);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        // AppNavigator.remove(const LoginScreen());
-      });
+      AppNavigator.remove(const LoginEmailScreen());
+    } finally {
+      _isLoggingOut = false;
     }
   }
 
-  static Future<String?> _callRefreshEndpoint() async {
-    try {
-      final refreshToken = await SecureStorage.instance.read(
-        CacheKeys.refreshtoken,
-      );
-      if (refreshToken == null || refreshToken.isEmpty) {
-        return null;
-      }
+  static Future<_RefreshResult> _callRefreshEndpoint() async {
+    const rejected = (status: _RefreshStatus.rejected, token: null);
+    const failed = (status: _RefreshStatus.failed, token: null);
 
+    final refreshToken = await SecureStorage.instance.read(
+      CacheKeys.refreshtoken,
+    );
+    if (refreshToken == null || refreshToken.isEmpty) {
+      return rejected;
+    }
+
+    final Response<dynamic> response;
+    try {
       final refreshDio = Dio(
         BaseOptions(
           connectTimeout: const Duration(seconds: 10),
           receiveTimeout: const Duration(seconds: 15),
+          validateStatus: (_) => true,
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
-            'Accept-Language': AppLocales.currentLocale.languageCode,
+            'Accept-Language': AppLocales.activeLanguageCode,
+            'X-Tenant-Id': AppConfig.xTenantId,
           },
         ),
       );
 
-      final response = await refreshDio.post<dynamic>(
+      response = await refreshDio.post<dynamic>(
         REFRESH_TOKEN_URL,
         data: {'refreshToken': refreshToken},
       );
-
-      if (response.statusCode != 200 && response.statusCode != 201) {
-        return null;
-      }
-
-      final body = response.data;
-      String? access;
-      String? newRefresh;
-
-      if (body is Map<String, dynamic>) {
-        access = body['token'] as String? ?? body['accessToken'] as String?;
-        newRefresh = body['refreshToken'] as String?;
-      } else if (body is String && body.isNotEmpty) {
-        access = body;
-      }
-
-      if (access == null || access.isEmpty) {
-        return null;
-      }
-
-      await SecureStorage.instance.write(CacheKeys.token, access);
-      if (newRefresh != null && newRefresh.isNotEmpty) {
-        await SecureStorage.instance.write(CacheKeys.refreshtoken, newRefresh);
-      }
-
-      return access;
     } catch (_) {
+      return failed;
+    }
+
+    final statusCode = response.statusCode ?? 0;
+    if (statusCode == 0 ||
+        statusCode >= 500 ||
+        statusCode == 408 ||
+        statusCode == 429) {
+      return failed;
+    }
+    if (statusCode < 200 || statusCode >= 300) {
+      return rejected;
+    }
+
+    final BaseApiResponseModel<RefreshTokenResponseModel> result;
+    try {
+      final body = response.data;
+      result = body is String
+          ? BaseApiResponseModel.fromJson(
+              body,
+              (json) => RefreshTokenResponseModel.fromMap(json),
+            )
+          : BaseApiResponseModel.fromMap(
+              body,
+              (json) => RefreshTokenResponseModel.fromMap(json),
+            );
+    } catch (_) {
+      return rejected;
+    }
+
+    final data = result.data;
+    if (!result.isSuccess || data == null || !data.hasToken) {
+      return rejected;
+    }
+
+    await SecureStorage.instance.write(CacheKeys.token, data.token!);
+    if (data.hasRefreshToken) {
+      await SecureStorage.instance.write(
+        CacheKeys.refreshtoken,
+        data.refreshToken!,
+      );
+    }
+
+    return (status: _RefreshStatus.success, token: data.token);
+  }
+
+  Future<Response<dynamic>?> _retryWithFreshToken(
+    RequestOptions options,
+  ) async {
+    if (_isAuthRequest(options)) return null;
+
+    if (options.extra['__auth_retry'] == true) {
+      await _clearAuthAndGoToLogin();
       return null;
+    }
+
+    final storedToken = await SecureStorage.instance.read(CacheKeys.token);
+    String? freshToken;
+    if (storedToken != null &&
+        storedToken.isNotEmpty &&
+        options.headers['Authorization'] != 'Bearer $storedToken') {
+      freshToken = storedToken;
+    } else {
+      final result = await _refreshAccessToken();
+      switch (result.status) {
+        case _RefreshStatus.rejected:
+          await _clearAuthAndGoToLogin();
+          return null;
+        case _RefreshStatus.failed:
+          return null;
+        case _RefreshStatus.success:
+          freshToken = result.token;
+      }
+    }
+
+    options.headers['Authorization'] = 'Bearer $freshToken';
+    options.extra['__auth_retry'] = true;
+
+    if (options.data is FormData) {
+      options.data = (options.data as FormData).clone();
+    }
+
+    try {
+      return await dio.fetch<dynamic>(options);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) {
+        await _clearAuthAndGoToLogin();
+      }
+      rethrow;
     }
   }
 
@@ -105,14 +187,13 @@ class AppInterceptors extends Interceptor {
     RequestInterceptorHandler handler,
   ) async {
     final String? token = await SecureStorage.instance.read(CacheKeys.token);
-    // final tt =
-    // 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImp0aSI6Ijk4MDUxYzI2LTEwZmMtNGQ0Ni1iNjAzLTEyZDM2NDMwNDg3MSIsImVtYWlsIjoiYWRtaW5AdGVuYW50LmxvY2FsIiwidW5pcXVlX25hbWUiOiJhZG1pbiIsIm5hbWVpZCI6Ijk4MDUxYzI2LTEwZmMtNGQ0Ni1iNjAzLTEyZDM2NDMwNDg3MSIsInVzcyI6IkNTVVZUT1RBRTJWN0c3MlBKSjY1V1BQSFdDM0hDS1hWIiwidGVuYW50X2lkIjoiZDkxNzJmNzEtOGJhMi00ZDAxLWI0YmUtZjdlNmQwYjg5ZTNhIiwicm9sZSI6IkFkbWluIiwibmJmIjoxNzc5Mjc1MzQxLCJleHAiOjE3ODE4NjczNDEsImlhdCI6MTc3OTI3NTM0MSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3QiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdCJ9.4y5WV3hiFrXbno4CPSuVVEN2kzGeszjBhs0v_IJuzrk';
     options.headers.addAll({
       'Accept': 'application/json',
-      'Accept-Language': AppLocales.currentLocale.languageCode,
+      'Accept-Language': AppLocales.activeLanguageCode,
       'X-Tenant-Id': AppConfig.xTenantId,
 
-      if (token != null) 'Authorization': 'Bearer $token',
+      if (token != null && token.isNotEmpty && !_isAuthRequest(options))
+        'Authorization': 'Bearer $token',
     });
     return handler.next(options);
   }
@@ -122,36 +203,22 @@ class AppInterceptors extends Interceptor {
     Response response,
     ResponseInterceptorHandler handler,
   ) async {
+    if (response.statusCode == 403) {
+      return handler.next(response);
+    }
+
     if (response.statusCode != 401) {
       return handler.next(response);
     }
 
-    final options = response.requestOptions;
-    if (_isRefreshRequest(options) || options.extra['__auth_retry'] == true) {
-      await _clearAuthAndGoToLogin();
-      return handler.next(response);
-    }
-
-    final newToken = await _refreshAccessToken();
-    if (newToken == null) {
-      await _clearAuthAndGoToLogin();
-      return handler.next(response);
-    }
-
-    options.headers['Authorization'] = 'Bearer $newToken';
-    options.extra['__auth_retry'] = true;
-
     try {
-      final retried = await dio.fetch(options);
+      final retried = await _retryWithFreshToken(response.requestOptions);
+      if (retried == null) {
+        return handler.next(response);
+      }
       return handler.resolve(retried);
-    } catch (e) {
-      if (e is DioException && e.response?.statusCode == 401) {
-        await _clearAuthAndGoToLogin();
-      }
-      if (e is DioException) {
-        return handler.reject(e);
-      }
-      return handler.next(response);
+    } on DioException catch (e) {
+      return handler.reject(e);
     }
   }
 
@@ -160,36 +227,23 @@ class AppInterceptors extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
+    if (err.response?.statusCode == 403) {
+      AppToast.error('failure.code.403'.tr());
+      return handler.next(err);
+    }
+
     if (err.response?.statusCode != 401) {
       return handler.next(err);
     }
 
-    final options = err.requestOptions;
-    if (_isRefreshRequest(options) || options.extra['__auth_retry'] == true) {
-      await _clearAuthAndGoToLogin();
-      return handler.next(err);
-    }
-
-    final newToken = await _refreshAccessToken();
-    if (newToken == null) {
-      await _clearAuthAndGoToLogin();
-      return handler.next(err);
-    }
-
-    options.headers['Authorization'] = 'Bearer $newToken';
-    options.extra['__auth_retry'] = true;
-
     try {
-      final retried = await dio.fetch(options);
+      final retried = await _retryWithFreshToken(err.requestOptions);
+      if (retried == null) {
+        return handler.next(err);
+      }
       return handler.resolve(retried);
-    } catch (e) {
-      if (e is DioException && e.response?.statusCode == 401) {
-        await _clearAuthAndGoToLogin();
-      }
-      if (e is DioException) {
-        return handler.next(e);
-      }
-      return handler.next(err);
+    } on DioException catch (e) {
+      return handler.next(e);
     }
   }
 }

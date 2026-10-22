@@ -1,0 +1,1441 @@
+{
+  "data": {
+    "title": {
+      "ar": "سياسة الخصوصية",
+      "en": "Privacy Policy"
+    },
+    "last_updated": {
+      "ar": "آخر تحديث 1448/03/07هـ",
+      "en": "Last updated 07/03/1448 AH"
+    },
+    "sections": [
+      {
+        "id": 1,
+        "title": {
+          "ar": "1. المقدمة ونطاق التطبيق",
+          "en": "1. Introduction and Scope"
+        },
+        "paragraphs": [
+          {
+            "ar": "تلتزم شركة روافد نجد للاستقدام (المشار إليها في هذه السياسة بـ \"الشركة\" أو \"جهة التحكم\")، وهي جهة مرخصة رسمياً من وزارة الموارد البشرية والتنمية الاجتماعية لتقديم خدمات الاستقدام، بحماية أمن وخصوصية بياناتك الشخصية. وتأتي هذه السياسة تأكيداً على التزامنا التام بـنظام حماية البيانات الشخصية السعودي ولائحته التنفيذية الصادرة عن الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) وتهدف هذه السياسة إلى تمكينك من ممارسة \"الحق في العلم\"؛ وإحاطتك بكافة تفاصيل معالجة بياناتك الشخصية قبل البدء في جمعها أو معالجتها عبر موقعنا الإلكتروني.",
+            "en": "Rawafed Najd Recruitment Company (referred to in this policy as the \"Company\" or the \"Controller\"), an entity officially licensed by the Ministry of Human Resources and Social Development to provide recruitment services, is committed to protecting the security and privacy of your personal data. This policy affirms our full commitment to the Saudi Personal Data Protection Law and its Implementing Regulations issued by the Saudi Data and Artificial Intelligence Authority (SDAIA). It aims to enable you to exercise the \"right to be informed\" and to inform you of all the details of how your personal data is processed before it is collected or processed through our website."
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: طبيعة المنصة ونطاق عملها الرقمي:",
+              "en": "First: Nature of the Platform and Its Digital Scope:"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "بوابة تعريفية وتواصلية", "en": "An informational and communication portal" },
+                "text": {
+                  "ar": "يُعد هذا الموقع الإلكتروني منصة رقمية مخصصة للتعريف بالخدمات التي تقدمها الشركة، وعرض السير الذاتية المتاحة للعمالة المنزلية أو المهنية، وتسهيل التواصل مع العملاء لتلقي الاستفسارات وتنسيق المواعيد فقط.",
+                  "en": "This website is a digital platform dedicated to introducing the services the Company provides, displaying the available CVs of domestic or professional workers, and facilitating communication with customers to receive inquiries and arrange appointments only."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "حجية التعاقد الحصرية (منصة مساند)", "en": "Exclusive contracting authority (Musaned platform)" },
+                "text": {
+                  "ar": "تؤكد الشركة أن هذا الموقع ليس وسيلة لإبرام عقود الاستقدام أو إنشاء الالتزامات القانونية؛ حيث أن جميع العقود والاتفاقيات والارتباطات القانونية والمالية وإجراءات الاستقدام تتم وتنعقد حصرياً وبشكل إلزامي من خلال منصة \"مساند\" (المنصة الحكومية الموحدة لخدمات الاستقدام التابعة لوزارة الموارد البشرية والتنمية الاجتماعية)، ولا يتم إبرام أي عقود خارجها",
+                  "en": "The Company confirms that this website is not a means of concluding recruitment contracts or creating legal obligations; all contracts, agreements, legal and financial commitments and recruitment procedures are carried out and concluded exclusively and mandatorily through the \"Musaned\" platform (the unified government platform for recruitment services of the Ministry of Human Resources and Social Development), and no contracts are concluded outside it"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الطبيعة غير المالية للموقع", "en": "Non-financial nature of the website" },
+                "text": {
+                  "ar": "التزاماً بنطاق عمل المنصة ومبدأ تقليل البيانات، لا يجمع موقعنا الإلكتروني أو يستقبل أي بيانات مالية (مثل تفاصيل البطاقات الائتمانية أو الحسابات البنكية)، ولا تُنفذ من خلاله أي عمليات دفع أو تحويل مالي.",
+                  "en": "In line with the platform's scope and the data minimization principle, our website does not collect or receive any financial data (such as credit card or bank account details), and no payments or money transfers are made through it."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: نطاق التطبيق الجغرافي والموضوعي:",
+              "en": "Second: Geographical and Subject-Matter Scope:"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": null,
+                "text": {
+                  "ar": "تسري أحكام هذه السياسة على جميع عمليات المعالجة التي تجريها الشركة على البيانات الشخصية للمستخدمين والزوار المتواجدين داخل النطاق الجغرافي للمملكة العربية السعودية، أو المقيمين فيها (بما في ذلك المواطنون، والوافدون، والزوار المؤقتون).",
+                  "en": "The provisions of this policy apply to all processing the Company carries out on the personal data of users and visitors located within, or residing in, the Kingdom of Saudi Arabia (including citizens, expatriates and temporary visitors)."
+                },
+                "children": []
+              },
+              {
+                "label": null,
+                "text": {
+                  "ar": "تغطي هذه السياسة البيانات الشخصية بكافة أشكالها (سواءً كانت رقمية أو غير إلكترونية) التي يتم الحصول عليها مباشرة من صاحب البيانات أو من يمثله نظاماً.",
+                  "en": "This policy covers personal data in all its forms (whether digital or non-electronic) obtained directly from the data subject or their legal representative."
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": {
+          "ar": "2. الموافقة والمصطلحات",
+          "en": "2. Consent and Definitions"
+        },
+        "paragraphs": [
+          {
+            "ar": "لأغراض تطبيق هذه السياسة، يُقصد بالألفاظ والعبارات الآتية المعاني الموضحة أمام كل منها، ما لم يقتضِ السياق خلاف ذلك وفقاً لنظام حماية البيانات الشخصية السعودي ولائحته التنفيذية",
+            "en": "For the purposes of this policy, the following terms and phrases have the meanings shown next to each, unless the context requires otherwise under the Saudi Personal Data Protection Law and its Implementing Regulations"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولا: المصطلحات والتعاريف القانونية",
+              "en": "First: Legal Terms and Definitions"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "الشركة (جهة التحكم)", "en": "The Company (Controller)" },
+                "text": {
+                  "ar": "هي شركة روافد نجد للاستقدام، وهي الجهة التي تحدد الغرض من معالجة البيانات الشخصية وكيفية إجراء ذلك، سواء باشرت المعالجة بنفسها أم بواسطة جهة معالجة تابعة لها",
+                  "en": "Rawafed Najd Recruitment Company, the entity that determines the purpose of processing personal data and how it is done, whether it processes the data itself or through a processor acting on its behalf"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المستخدم (صاحب البيانات)", "en": "The User (Data Subject)" },
+                "text": {
+                  "ar": "هو الفرد الطبيعي الذي يتصفح الموقع الإلكتروني، أو يقدم طلب استفسار، أو يستفيد من الخدمات التعريفية للشركة وتتعلق به البيانات الشخصية.",
+                  "en": "The natural person who browses the website, submits an inquiry, or benefits from the Company's informational services, and to whom the personal data relates."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "البيانات الشخصية", "en": "Personal Data" },
+                "text": {
+                  "ar": "كل بيان -مهما كان مصدره أو شكله- يؤدي إلى معرفة المستخدم على وجه التحديد، أو يجعل التعرف عليه ممكناً بصفة مباشرة أو غير مباشرة، ويشمل ذلك: الاسم، رقم الهوية الوطنية أو الإقامة، أرقام التواصل، تفاصيل العناوين، وصور الفرد الثابتة والمتحركة",
+                  "en": "Any data - whatever its source or form - that specifically identifies the user or makes it possible to identify them directly or indirectly, including: name, national ID or Iqama number, contact numbers, address details, and still or moving images of the person"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "البيانات الحساسة", "en": "Sensitive Data" },
+                "text": {
+                  "ar": "كل بيان شخصي يتضمن الإشارة إلى أصل الفرد العرقي أو القبلي، أو معتقده الديني أو الفكري أو السياسي، والبيانات الجنائية والأمنية، وبيانات السمات الحيوية (البيومترية) التي تحدد الهوية، والبيانات الوراثية، والبيانات الصحية (مثل تقارير الفحص الطبي للعمالة)، ووثائق السفر والتحقق الرسمية (مثل جواز السفر)",
+                  "en": "Any personal data that refers to a person's ethnic or tribal origin, religious, intellectual or political beliefs, criminal and security data, biometric data that identifies the person, genetic data, health data (such as workers' medical examination reports), and official travel and verification documents (such as passports)"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المعالجة", "en": "Processing" },
+                "text": {
+                  "ar": "أي عملية تُجرى على البيانات الشخصية بأي وسيلة كانت (يدوية أو آلية)، مثل عمليات الجمع، التسجيل، الحفظ، التخزين، التنسيق، التعديل، الاستعمال، الإفصاح، النقل، أو الإتلاف",
+                  "en": "Any operation performed on personal data by any means (manual or automated), such as collection, recording, saving, storage, organization, modification, use, disclosure, transfer or destruction"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الطرف الثالث", "en": "Third Party" },
+                "text": {
+                  "ar": "أي جهة أو شخص -عدا صاحب البيانات، وجهة التحكم (الشركة)، وجهة المعالجة المخولة- يتم تمكينه من الحصول على البيانات الشخصية أو الاطلاع عليها.",
+                  "en": "Any entity or person - other than the data subject, the Controller (the Company) and the authorized processor - who is given access to or sight of the personal data."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانيا: آلية الموافقة وإقرار المستخدم",
+              "en": "Second: Consent Mechanism and User Acknowledgment"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "الموافقة العامة (الضمنية)", "en": "General (implied) consent" },
+                "text": {
+                  "ar": "يُعتبر تصفحك للموقع أو تعبئة نماذج الاستفسار العام والتواصل بمثابة إقرار منك بالاطلاع على هذه السياسة وموافقة على جمع ومعالجة بياناتك العامة للأغراض الخدمية المحددة فيها",
+                  "en": "Browsing the website or filling in the general inquiry and contact forms is considered your acknowledgment that you have read this policy and your consent to the collection and processing of your general data for the service purposes set out in it"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الموافقة الصريحة للبيانات الحساسة", "en": "Explicit consent for sensitive data" },
+                "text": {
+                  "ar": "تلتزم الشركة بألا تقوم بمعالجة أي بيانات حساسة (مثل وثائق جواز السفر أو البيانات الصحية المرتبطة بالاستقدام) إلا بعد الحصول على موافقة صريحة، واضحة، حرة، ومستقلة منك، وتكون هذه الموافقة موثقة وقابلة للإثبات نظاماً.",
+                  "en": "The Company will not process any sensitive data (such as passport documents or recruitment-related health data) without first obtaining your explicit, clear, free and separate consent, which is documented and legally provable."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "أهلية الموافقة", "en": "Capacity to consent" },
+                "text": {
+                  "ar": "بإقرارك لهذه السياسة، فإنك تؤكد تمتعك بالأهلية الكاملة المعتبرة نظاماً لمنح الموافقة (بلوغ سن 18 عاماً). وفي حال كان المستخدم ناقصاً أو عديماً للأهلية، فيتولى وليه الشرعي تقديم الموافقة نيابة عنه وممارسة حقوقه بما يحقق مصلحة القاصر",
+                  "en": "By accepting this policy, you confirm that you have the full legal capacity required to give consent (being 18 years of age or older). If the user lacks full or any legal capacity, their legal guardian gives consent on their behalf and exercises their rights in the minor's best interest"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الرجوع عن الموافقة", "en": "Withdrawing consent" },
+                "text": {
+                  "ar": "يحق لك العدول عن موافقتك على معالجة بياناتك الشخصية في أي وقت، وسنقوم بإيقاف المعالجة فوراً دون تأخير غير مبرر، على ألا يؤثر ذلك على مشروعية عمليات المعالجة التي تمت بناءً على الموافقة قبل الرجوع عنها. ويتم تقديم طلب العدول عبر قنوات التواصل المخصصة في البند (11).",
+                  "en": "You may withdraw your consent to the processing of your personal data at any time, and we will stop the processing immediately without undue delay. This does not affect the lawfulness of processing carried out based on consent before its withdrawal. Withdrawal requests are submitted through the contact channels in Section (11)."
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": {
+          "ar": "3. البيانات التي يتم جمعها",
+          "en": "3. Data We Collect"
+        },
+        "paragraphs": [
+          {
+            "ar": "تلتزم الشركة بالجمع العادل والآمن للبيانات الشخصية، وتطبيق مبدأ \"تقليل البيانات\"؛ بحيث يقتصر جمع البيانات على الحد الأدنى اللازم والضروري لتحقيق الأغراض الخدمية والنظامية المحددة في هذه السياسة ويتم تصنيف البيانات التي نقوم بمعالجتها إلى الفئات التالية:",
+            "en": "The Company is committed to fair and secure collection of personal data and to the \"data minimization\" principle, so that only the minimum data necessary to achieve the service and legal purposes set out in this policy is collected. The data we process is classified into the following categories:"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولا: البيانات التي يقدمها المستخدم مباشرة (Direct Collection)",
+              "en": "First: Data Provided Directly by the User (Direct Collection)"
+            },
+            "paragraphs": [
+              {
+                "ar": "وهي البيانات التي تقوم بإدخالها طواعية عبر النماذج الإلكترونية في الموقع عند طلب استفسار أو تصفح العمالة المتاحة",
+                "en": "This is the data you voluntarily enter through the website's electronic forms when submitting an inquiry or browsing available workers"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "بيانات التواصل الأساسية (إلزامية)", "en": "Basic contact data (mandatory)" },
+                "text": {
+                  "ar": "وتشمل الاسم الكامل، رقم الجوال، وعنوان البريد الإلكتروني",
+                  "en": "Including full name, mobile number and email address"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "بيانات التحقق من الهوية (عند الحاجة)", "en": "Identity verification data (when needed)" },
+                "text": {
+                  "ar": "رقم الهوية الوطنية أو رقم الإقامة، ويتم طلبه حصرياً عند رغبتك في الاستفادة من خدمات تتطلب التحقق من الهوية نظاماً.",
+                  "en": "National ID or Iqama number, requested only when you wish to use services that legally require identity verification."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "بيانات تفضيلات الاستقدام (اختيارية)", "en": "Recruitment preference data (optional)" },
+                "text": {
+                  "ar": "تفاصيل العامل المطلوب (الجنسية، المهنة، الدولة المصدرة) لتسهيل مطابقتها مع السير الذاتية المتاحة",
+                  "en": "Details of the requested worker (nationality, profession, source country) to help match them with available CVs"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "بيانات جواز السفر (خاصة بطلبات الاستقدام)", "en": "Passport data (for recruitment requests)" },
+                "text": {
+                  "ar": "بيانات جواز سفر العامل المستهدف، ويتم التعامل معها فقط لتسهيل رفع الطلبات عبر منصة \"مساند\" الحكومية الموحدة، مع التزام الشركة التام بالامتناع عن تصوير أو نسخ أو الاحتفاظ بالوثائق الرسمية إلا وفقاً للمسوغات والأوامر النظامية الصادرة عن الجهات العامة المختصة.",
+                  "en": "The passport details of the targeted worker, handled only to facilitate submitting requests through the unified government platform \"Musaned\". The Company fully commits to not photographing, copying or retaining official documents except under legal grounds and orders issued by the competent public authorities."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: البيانات التي تُجمع تلقائياً (Indirect Collection)",
+              "en": "Second: Automatically Collected Data (Indirect Collection)"
+            },
+            "paragraphs": [
+              {
+                "ar": "عند زيارتك للموقع، قد يتم جمع بعض المعلومات الفنية لضمان أمن الشبكات والأنظمة وتحسين كفاءة الموقع",
+                "en": "When you visit the website, some technical information may be collected to secure networks and systems and improve the website's efficiency"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "بيانات الجهاز والاتصال", "en": "Device and connection data" },
+                "text": {
+                  "ar": "عنوان بروتوكول الإنترنت (IP Address)، نوع الجهاز، نوع المتصفح، ونظام التشغيل.",
+                  "en": "IP address, device type, browser type and operating system."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "بيانات التصفح", "en": "Browsing data" },
+                "text": {
+                  "ar": "سجل التصفح والتفاعل داخل الموقع (مثل الصفحات المزارة، ومدة البقاء، والروابط المنقرة)",
+                  "en": "Browsing history and interaction within the website (such as pages visited, time spent and links clicked)"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "ملفات تعريف الارتباط (Cookies)", "en": "Cookies" },
+                "text": {
+                  "ar": "نستخدم ملفات تعريف الارتباط الفنية والتحليلية لتحسين تجربة استخدامك للمنصة وتذكر خياراتك (سيتم تفصيلها في البند 6).",
+                  "en": "We use technical and analytics cookies to improve your experience on the platform and remember your choices (detailed in Section 6)."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثاً: بيانات نلتزم بعدم جمعها (حماية قصوى لخصوصيتك)",
+              "en": "Third: Data We Commit Not to Collect (Maximum Protection of Your Privacy)"
+            },
+            "paragraphs": [
+              {
+                "ar": "اتساقاً مع دور الموقع التعريفي فقط وحصر التعاقدات في البيئة الحكومية الآمنة، نؤكد التزامنا بالآتي:",
+                "en": "In line with the website's informational role only and restricting contracts to the secure government environment, we confirm our commitment to the following:"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "عدم جمع البيانات المالية", "en": "No financial data" },
+                "text": {
+                  "ar": "لا يتم جمع، أو تخزين، أو معالجة أي بيانات مالية (مثل أرقام بطاقات الائتمان أو الحسابات البنكية) عبر هذا الموقع",
+                  "en": "No financial data (such as credit card or bank account numbers) is collected, stored or processed through this website"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "عدم جمع بيانات تعاقدية خارج مساند", "en": "No contractual data outside Musaned" },
+                "text": {
+                  "ar": "لا يتم إبرام أو جمع أي وثائق تعاقدية ملزمة للطرفين خارج إطار منصة \"مساند\" الحكومية الرسمية.",
+                  "en": "No binding contractual documents are concluded or collected outside the official government platform \"Musaned\"."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": {
+              "ar": "رابعاً: إلزامية أو اختيارية تزويد البيانات",
+              "en": "Fourth: Mandatory or Optional Data"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "البيانات الإلزامية", "en": "Mandatory data" },
+                "text": {
+                  "ar": "يُعد تزويدنا بالاسم ورقم الجوال وتفاصيل المهنة المطلوبة إلزامياً لتمكيننا من التواصل معك والرد على طلبك وقد يؤدي عدم تزويدنا بها إلى عدم إمكانية تقديم الخدمة الاستشارية لك.",
+                  "en": "Providing your name, mobile number and requested profession details is mandatory so we can contact you and respond to your request. Not providing them may prevent us from offering you the advisory service."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "البيانات الاختيارية", "en": "Optional data" },
+                "text": {
+                  "ar": "تُعد أي بيانات أخرى غير مرتبطة بجوهر استفسارك بيانات اختيارية، ولا يؤثر عدم تقديمها على تصفحك للموقع أو الاستفادة من ميزاته العامة.",
+                  "en": "Any other data not related to the core of your inquiry is optional, and not providing it does not affect your browsing of the website or use of its general features."
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": {
+          "ar": "4. الغرض من معالجة البيانات والمسوغ النظامي",
+          "en": "4. Purpose of Processing and Legal Basis"
+        },
+        "paragraphs": [
+          {
+            "ar": "تلتزم الشركة بمبدأ \"محدودية الغرض\"؛ فلا يتم جمع بياناتك الشخصية أو معالجتها إلا لأغراض محددة، وواضحة، ونظامية. وبناءً على أحكام نظام حماية البيانات الشخصية السعودي، يتم ربط كل غرض من أغراض المعالجة بمسوغه النظامي المعتمد على النحو التالي",
+            "en": "The Company adheres to the \"purpose limitation\" principle: your personal data is only collected or processed for specific, clear and lawful purposes. Based on the Saudi Personal Data Protection Law, each processing purpose is linked to its approved legal basis as follows"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: الأغراض التعاقدية والتشغيلية",
+              "en": "First: Contractual and Operational Purposes"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "الرد على الاستفسارات والتواصل", "en": "Responding to inquiries and communication" },
+                "text": {
+                  "ar": "تلقي طلباتكم واستفساراتكم الواردة عبر نماذج الموقع، والتواصل معكم لتزويدكم بالمعلومات المطلوبة حول خدمات الاستقدام",
+                  "en": "Receiving your requests and inquiries submitted through the website's forms, and contacting you to provide the requested information about recruitment services"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "تنسيق المقابلات المرئية", "en": "Arranging video interviews" },
+                "text": {
+                  "ar": "تسهيل تنظيم وتنسيق المقابلات الشخصية المرئية (عبر الإنترنت) بين العميل والعمالة المنزلية أو المهنية المرشحة للاستقدام.",
+                  "en": "Facilitating the organization and coordination of (online) video interviews between the customer and the domestic or professional workers nominated for recruitment."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "متابعة طلبات الاستقدام", "en": "Following up on recruitment requests" },
+                "text": {
+                  "ar": "تسهيل الإجراءات التمهيدية ورفع السير الذاتية وتسهيل متابعة حالة الطلب بالتنسيق مع منصة \"مساند\" الحكومية.",
+                  "en": "Facilitating preliminary procedures, uploading CVs and tracking the request status in coordination with the government platform \"Musaned\"."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المسوغ النظامي", "en": "Legal basis" },
+                "text": {
+                  "ar": "تُعالج البيانات في هذه الحالات باعتبارها ضرورية لتنفيذ التزامات تعاقدية يكون العميل طرفاً فيها، أو لاتخاذ إجراءات بناءً على طلب العميل قبل التعاقد الفعلي",
+                  "en": "In these cases, data is processed as necessary to fulfill contractual obligations to which the customer is a party, or to take steps at the customer's request before actual contracting"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: الأغراض التسويقية والتوعوية",
+              "en": "Second: Marketing and Awareness Purposes"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "رفع السير الذاتية وإرسال العروض المتاحة", "en": "Sharing CVs and available offers" },
+                "text": {
+                  "ar": "تزويد العميل بالسير الذاتية للعمالة المستهدفة المتاحة، وإشعاره بالباقات والعروض الموسمية الجديدة لخدمات الاستقدام",
+                  "en": "Providing the customer with CVs of available targeted workers and notifying them of new packages and seasonal offers for recruitment services"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المسوغ النظامي", "en": "Legal basis" },
+                "text": {
+                  "ar": "الارتكاز على الموافقة الصريحة والمستقلة التي يمنحها العميل قبل إرسال المواد الدعائية أو التسويقية",
+                  "en": "The explicit and separate consent given by the customer before any promotional or marketing material is sent"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "حق إيقاف التسويق المباشر", "en": "Right to stop direct marketing" },
+                "text": {
+                  "ar": "تلتزم الشركة بتوفير آلية سهلة ومبسطة ومجانية تمكنك من إيقاف تلقي العروض والرسائل التسويقية فوراً (عبر رابط إلغاء الاشتراك أو قنوات التواصل المحددة)، وسنتوقف فوراً عن المعالجة لهذا الغرض عند طلبك.",
+                  "en": "The Company provides an easy, simple and free way for you to stop receiving offers and marketing messages immediately (via the unsubscribe link or the designated contact channels), and we will stop processing for this purpose immediately upon your request."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثاً: أغراض تحسين الخدمة وتطوير الموقع",
+              "en": "Third: Service Improvement and Website Development Purposes"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "تحليل الاهتمامات وتحسين الأداء", "en": "Interest analysis and performance improvement" },
+                "text": {
+                  "ar": "استخدام البيانات الفنية التي تُجمع تلقائياً وملفات تعريف الارتباط لتحليل سلوك التصفح وفهم تفضيلات العملاء (مثل الجنسيات والمهن الأكثر طلباً) لتطوير محتوى الموقع ورفع كفاءته التشغيلية",
+                  "en": "Using automatically collected technical data and cookies to analyze browsing behavior and understand customer preferences (such as the most requested nationalities and professions) to develop the website's content and improve its operational efficiency"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المسوغ النظامي", "en": "Legal basis" },
+                "text": {
+                  "ar": "يستند هذا الإجراء إلى المصلحة المشروعة للشركة في تقديم تجربة مستخدم رقمية متطورة وفهم احتياجات السوق، وبما لا يؤثر سلباً على حقوقك أو مصالحك",
+                  "en": "This is based on the Company's legitimate interest in providing an advanced digital user experience and understanding market needs, without adversely affecting your rights or interests"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": {
+              "ar": "رابعاً: الأغراض النظامية والامتثال",
+              "en": "Fourth: Legal and Compliance Purposes"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "الوفاء بالمتطلبات التشريعية والقضائية", "en": "Meeting legislative and judicial requirements" },
+                "text": {
+                  "ar": "معالجة البيانات والإفصاح عنها عند الضرورة للالتزام بتوجيهات وزارة الموارد البشرية والتنمية الاجتماعية، وقواعد منصة مساند، والأوامر القضائية أو الأمنية السارية في المملكة العربية السعودية",
+                  "en": "Processing and disclosing data when necessary to comply with the directives of the Ministry of Human Resources and Social Development, the rules of the Musaned platform, and judicial or security orders in force in the Kingdom of Saudi Arabia"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المسوغ النظامي", "en": "Legal basis" },
+                "text": {
+                  "ar": "الالتزام بـالمتطلبات والالتزامات النظامية واللوائح والقرارات القضائية المفروضة على الشركة بصفتها مرخصة لممارسة النشاط",
+                  "en": "Compliance with the legal requirements and obligations, regulations and judicial decisions imposed on the Company as a licensed operator"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": {
+          "ar": "5. مشاركة البيانات والإفصاح",
+          "en": "5. Data Sharing and Disclosure"
+        },
+        "paragraphs": [
+          {
+            "ar": "تلتزم الشركة بالمحافظة على السرية التامة لبياناتك الشخصية، وتؤكد بشكل قاطع عدم قيامها ببيع، أو تأجير، أو مبادلة، أو المتاجرة ببياناتك الشخصية مع أي أطراف ثالثة لأغراضهم التسويقية المستقلة ولا يتم الإفصاح عن البيانات إلا في حدود \"الحد الأدنى\" اللازم لتحقيق الأغراض الخدمية والنظامية المقررة في هذه السياسة، وذلك للجهات التالية",
+            "en": "The Company is committed to keeping your personal data strictly confidential and firmly confirms that it does not sell, rent, exchange or trade your personal data with any third parties for their own marketing purposes. Data is only disclosed to the \"minimum\" extent needed to achieve the service and legal purposes set out in this policy, to the following parties"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: المنصات والجهات الحكومية والرقابية",
+              "en": "First: Government and Regulatory Platforms and Authorities"
+            },
+            "paragraphs": [
+              {
+                "ar": "يتم الإفصاح عن بياناتك للامتثال للالتزامات النظامية والقرارات الصادرة عن الجهات المختصة في المملكة العربية السعودية",
+                "en": "Your data is disclosed to comply with legal obligations and decisions issued by the competent authorities in the Kingdom of Saudi Arabia"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "منصة \"مساند\" الحكومية", "en": "The \"Musaned\" government platform" },
+                "text": {
+                  "ar": "لمشاركة بيانات العميل (مثل بيانات الهوية وجواز السفر) وبيانات طلب الاستقدام لإتمام التعاقدات والربط والتحقق الفعلي بشكل آمن ومباشر.",
+                  "en": "To share customer data (such as identity and passport data) and recruitment request data to complete contracts, linking and actual verification securely and directly."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "وزارة الموارد البشرية والتنمية الاجتماعية", "en": "The Ministry of Human Resources and Social Development" },
+                "text": {
+                  "ar": "لاستيفاء متطلبات التراخيص والرقابة على قطاع الاستقدام والتحقق من الشكاوى إن وجدت",
+                  "en": "To meet licensing and oversight requirements for the recruitment sector and to investigate complaints, if any"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الجهات القضائية والأمنية", "en": "Judicial and security authorities" },
+                "text": {
+                  "ar": "متى ما كان الإفصاح ضرورياً ومطلوباً بموجب الأنظمة السارية، أو تنفيذاً لأمر قضائي، أو لحماية الأمن الوطني",
+                  "en": "Whenever disclosure is necessary and required under applicable laws, to execute a court order, or to protect national security"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: مقدمو الخدمات والشركاء (جهات المعالجة)",
+              "en": "Second: Service Providers and Partners (Processors)"
+            },
+            "paragraphs": [
+              {
+                "ar": "تتعاقد الشركة مع جهات متخصصة لتسهيل تقديم وتكامل خدمات الاستقدام، وتلتزم الشركة بإبرام اتفاقيات قانونية ملزمة تفرض على هذه الجهات حماية بياناتك وفقاً لمتطلبات نظام حماية البيانات الشخصية وتشمل هذه الجهات:",
+                "en": "The Company contracts with specialized entities to facilitate and integrate recruitment services, and enters into binding legal agreements requiring them to protect your data in accordance with the Personal Data Protection Law. These include:"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "شركات السفر والخطوط الجوية", "en": "Travel companies and airlines" },
+                "text": {
+                  "ar": "لتسهيل حجز وإصدار تذاكر الطيران وتنسيق وصول العمالة المستقدمة.",
+                  "en": "To facilitate booking and issuing flight tickets and coordinating the arrival of recruited workers."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "شركات التأمين المعتمدة", "en": "Accredited insurance companies" },
+                "text": {
+                  "ar": "لإصدار وثائق التأمين الإلزامية على عقود العمالة المنزلية أو المهنية",
+                  "en": "To issue mandatory insurance policies for domestic or professional worker contracts"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المراكز والشركات الطبية المعتمدة", "en": "Accredited medical centers and companies" },
+                "text": {
+                  "ar": "لإجراء الفحوصات الطبية اللازمة وإصدار تقارير اللياقة الصحية الخاصة بالعمالة",
+                  "en": "To carry out the required medical examinations and issue workers' medical fitness reports"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثا: نقل البيانات الشخصية خارج المملكة (الاستقدام الدولي)",
+              "en": "Third: Transferring Personal Data Outside the Kingdom (International Recruitment)"
+            },
+            "paragraphs": [
+              {
+                "ar": "نظراً لطبيعة نشاط الشركة الذي يتطلب التعامل مع دول ومكاتب إرسال العمالة، فإن مشاركة بيانات الطلب مع مكاتب الاستقدام الخارجية المرخصة في الدول المصدرة للعمالة يُعد بمثابة نقل دولي للبيانات خارج أراضي المملكة وتلتزم الشركة في هذا الشأن بالآتي",
+                "en": "Because the Company's activity requires dealing with labor-sending countries and offices, sharing request data with licensed foreign recruitment offices in labor-exporting countries counts as an international data transfer outside the Kingdom. In this regard, the Company commits to the following"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "الالتزام بلائحة نقل البيانات خارج المملكة", "en": "Compliance with the regulation on data transfer outside the Kingdom" },
+                "text": {
+                  "ar": "ألا يتم النقل إلا للدول أو الجهات الخارجية التي تقدم مستوى حماية مكافئاً للنظام، أو عبر تطبيق الضمانات البديلة المقررة نظاماً (مثل البنود التعاقدية القياسية المعتمدة من سدايا) لضمان حماية بياناتك بكفاءة",
+                  "en": "Data is only transferred to countries or foreign entities offering a level of protection equivalent to the law, or by applying the legally prescribed alternative safeguards (such as SDAIA-approved standard contractual clauses) to ensure your data is effectively protected"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "تقييم أثر النقل (TIA)", "en": "Transfer Impact Assessment (TIA)" },
+                "text": {
+                  "ar": "تجري الشركة تقييماً شاملاً لمخاطر النقل الدولي لضمان عدم وجود أي تهديد يمس خصوصية بياناتك أو يتعارض مع مصالحك الحيوية",
+                  "en": "The Company conducts a comprehensive risk assessment of international transfers to ensure there is no threat to the privacy of your data or conflict with your vital interests"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "مبدأ الحد الأدنى", "en": "Minimization principle" },
+                "text": {
+                  "ar": "يقتصر نقل البيانات للمكاتب الخارجية على البيانات الأساسية جداً والضرورية حصرياً لمطابقة وتلبية شروط ومواصفات طلبك",
+                  "en": "Data transferred to foreign offices is limited to the most basic data strictly necessary to match and fulfill the terms and specifications of your request"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": {
+          "ar": "6. ملفات تعريف الارتباط (Cookies) والتقنيات المشابهة",
+          "en": "6. Cookies and Similar Technologies"
+        },
+        "paragraphs": [
+          {
+            "ar": "تستخدم الشركة عبر موقعها الإلكتروني ملفات تعريف الارتباط (Cookies) وسجلات خادم الويب لتحسين جودة الخدمة، وضمان أمن الاتصال، وتخصيص تجربة التصفح لتلبي احتياجاتك واهتماماتك في قطاع الاستقدام",
+            "en": "The Company uses cookies and web server logs on its website to improve service quality, secure connections, and personalize the browsing experience to meet your needs and interests in the recruitment sector"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: ما هي ملفات تعريف الارتباط؟",
+              "en": "First: What Are Cookies?"
+            },
+            "paragraphs": [
+              {
+                "ar": "ملفات تعريف الارتباط هي ملفات نصية صغيرة يضعها الموقع الإلكتروني على متصفح جهازك (سواء كان حاسوباً أو هاتفاً محمولاً). تشتمل هذه الملفات في الغالب على رمز تعريفي فريد يساعدنا في تذكر خياراتك السابقة، دون أن يؤدي ذلك إلى تحديد هويتك الشخصية بشكل مباشر.",
+                "en": "Cookies are small text files that the website places in your device's browser (whether a computer or a mobile phone). They usually contain a unique identifier that helps us remember your previous choices without directly identifying you personally."
+              }
+            ],
+            "bullets": []
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: أنواع ملفات تعريف الارتباط المستخدمة وأغراضها",
+              "en": "Second: Types of Cookies Used and Their Purposes"
+            },
+            "paragraphs": [
+              {
+                "ar": "تقوم الشركة بمعالجة البيانات التي تُجمع بطريقة غير مباشرة عبر التقنيات التالية:",
+                "en": "The Company processes indirectly collected data through the following technologies:"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "ملفات تعريف الارتباط الضرورية تقنياً (Strictly Necessary Cookies)", "en": "Strictly Necessary Cookies" },
+                "text": {
+                  "ar": "وهي ملفات ذات ضرورة قصوى لتشغيل الموقع وتمكينك من استخدام وظائفه الأساسية والتنقل الآمن بين صفحاته؛ وفي حال حظرها، فلن يعمل الموقع بالشكل المطلوب ويشمل ذلك حفظ خياراتك بشأن قبول أو رفض ملفات تعريف الارتباط الأخرى.",
+                  "en": "Files that are essential for operating the website and enabling you to use its basic functions and navigate its pages securely. If blocked, the website will not work as intended. This includes saving your choices about accepting or rejecting other cookies."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "ملفات تعريف الارتباط الوظيفية وتفضيلات المستخدم", "en": "Functional and user preference cookies" },
+                "text": {
+                  "ar": "تُستخدم لتذكر خياراتك السابقة وتسهيل استخدامك للموقع (مثل تذكر لغة التصفح المفضلة لديك). وتتميز هذه الملفات بأن صلاحيتها تنتهي تلقائياً ولا تتجاوز عامين.",
+                  "en": "Used to remember your previous choices and make the website easier to use (such as remembering your preferred language). These files expire automatically and last no longer than two years."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "ملفات تعريف الارتباط التحليلية (تحليل الاهتمامات)", "en": "Analytics cookies (interest analysis)" },
+                "text": {
+                  "ar": "تُستخدم لجمع معلومات إحصائية مجمعة حول أداء الموقع وسلوك الزوار (مثل الجنسيات، المهن، أو خدمات الاستقدام الأكثر بحثاً وطلباً)، مما يساعدنا على فهم تفضيلات العملاء وتحسين محتوى وسهولة استخدام الموقع",
+                  "en": "Used to collect aggregated statistical information about the website's performance and visitor behavior (such as the most searched and requested nationalities, professions or recruitment services), helping us understand customer preferences and improve the website's content and usability"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثاً: إدارة ملفات تعريف الارتباط وحق المستخدم في الاختيار",
+              "en": "Third: Managing Cookies and the User's Right to Choose"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "الموافقة الفعالة", "en": "Effective consent" },
+                "text": {
+                  "ar": "يُعد استمرارك في تصفح الموقع إقراراً منك بالاطلاع على هذه السياسة وموافقة على تخزين وإمكانية وصول ملفات تعريف الارتباط على جهازك",
+                  "en": "Continuing to browse the website is your acknowledgment that you have read this policy and your consent to cookies being stored on and accessed from your device"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "حق التعطيل والحظر", "en": "Right to disable and block" },
+                "text": {
+                  "ar": "يضمن لك الموقع الحق الكامل في التحكم بملفات تعريف الارتباط. يمكنك تهيئة متصفحك لرفض جميع ملفات تعريف الارتباط، أو إشعارك عند محاولة وضعها على جهازك. للقيام بذلك، يرجى مراجعة قائمة \"المساعدة\" في المتصفح الذي تستخدمه.",
+                  "en": "The website guarantees your full right to control cookies. You can set your browser to reject all cookies or to notify you when one is being placed on your device. To do so, please check the \"Help\" menu of the browser you use."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الأثر الفني للتعطيل", "en": "Technical impact of disabling" },
+                "text": {
+                  "ar": "يرجى العلم بأنه في حال اختيارك لحظر أو تعطيل ملفات تعريف الارتباط، قد لا تعمل بعض أجزاء الموقع بشكل صحيح، وقد تفقد القدرة على الاستفادة الكاملة من الخدمات والميزات المخصصة لتسهيل تجربتك",
+                  "en": "Please note that if you choose to block or disable cookies, some parts of the website may not work properly, and you may not be able to fully benefit from the services and features designed to make your experience easier"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": {
+              "ar": "رابعاً: ملفات تعريف الارتباط الخاصة بالجهات الخارجية",
+              "en": "Fourth: Third-Party Cookies"
+            },
+            "paragraphs": [
+              {
+                "ar": "قد ندمج في موقعنا بعض الخصائص والميزات التابعة لجهات خارجية موثوقة (مثل مقاطع فيديو يوتيوب لعرض مقابلات السير الذاتية للعمالة، أو خرائط جوجل لتحديد موقع فروعنا، أو أدوات مشاركة منصات التواصل الاجتماعي). هذه الجهات قد تضع ملفات تعريف الارتباط الخاصة بها على جهازك لتحليل تفضيلاتك وتخصيص إعلاناتها. ونظراً لأن الشركة لا تملك صلاحية الوصول أو التحكم في هذه البيانات، فإننا ننصحك بمراجعة سياسات الخصوصية الخاصة بتلك الجهات بشكل مستقل.",
+                "en": "We may embed some features from trusted third parties on our website (such as YouTube videos showing worker CV interviews, Google Maps to locate our branches, or social media sharing tools). These parties may place their own cookies on your device to analyze your preferences and personalize their ads. Since the Company has no access to or control over this data, we advise you to review those parties' privacy policies separately."
+              }
+            ],
+            "bullets": []
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": {
+          "ar": "7. تخزين البيانات وأمنها",
+          "en": "7. Data Storage and Security"
+        },
+        "paragraphs": [
+          {
+            "ar": "تولي الشركة أقصى درجات الأهمية لحماية خصوصية بياناتك الشخصية وحفظ سلامتها من التسرب، أو التلف، أو الفقد، أو الوصول غير المشروع إليها. وتلتزم الشركة في سبيل ذلك بتطبيق الضوابط والمعايير والقواعد الصادرة عن الهيئة الوطنية للأمن السيبراني (NCA) لضمان بيئة تقنية آمنة ومتكاملة تتوافق مع نظام حماية البيانات الشخصية",
+            "en": "The Company gives the utmost importance to protecting the privacy of your personal data and keeping it safe from leakage, damage, loss or unauthorized access. To this end, the Company applies the controls, standards and rules issued by the National Cybersecurity Authority (NCA) to ensure a secure and integrated technical environment compliant with the Personal Data Protection Law"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: توطين البيانات ومقر التخزين (Data Sovereignty)",
+              "en": "First: Data Localization and Storage Location (Data Sovereignty)"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "التخزين المحلي", "en": "Local storage" },
+                "text": {
+                  "ar": "التزاماً بمبدأ سيادة البيانات، يتم تخزين ومعالجة كافة البيانات الشخصية والوثائق التي تجمعها الشركة عبر موقعها الإلكتروني بشكل أساسي على خوادم آمنة داخل النطاق الجغرافي للمملكة العربية السعودية",
+                  "en": "In line with the data sovereignty principle, all personal data and documents the Company collects through its website are primarily stored and processed on secure servers within the Kingdom of Saudi Arabia"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "مراكز الاستضافة", "en": "Hosting centers" },
+                "text": {
+                  "ar": "تتم الاستضافة لدى مقدمي خدمات سحابية محليين معتمدين داخل المملكة يلتزمون بأعلى معايير الحماية والأمن الفيزيائي والمنطقي",
+                  "en": "Hosting is provided by accredited local cloud service providers within the Kingdom who meet the highest standards of physical and logical security"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: التدابير الأمنية والوقائية لحماية البيانات",
+              "en": "Second: Security and Preventive Measures for Data Protection"
+            },
+            "paragraphs": [
+              {
+                "ar": "تطبق الشركة استراتيجية أمنية شاملة مبنية على أفضل الممارسات التقنية والإدارية، وتشمل التدابير الآتية:",
+                "en": "The Company applies a comprehensive security strategy based on technical and administrative best practices, including the following measures:"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "التشفير القوي (Encryption)", "en": "Strong encryption" },
+                "text": {
+                  "ar": "استخدام بروتوكولات تشفير معتمدة وقوية لحماية البيانات أثناء نقلها عبر شبكة الإنترنت (مثل استخدام بروتوكول HTTPS لتأمين جلسات التصفح) وعند تخزينها في قواعد البيانات.",
+                  "en": "Using approved, strong encryption protocols to protect data in transit over the internet (such as HTTPS to secure browsing sessions) and when stored in databases."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "التحكم الصارم في الوصول (Access Control)", "en": "Strict access control" },
+                "text": {
+                  "ar": "تقييد صلاحيات الوصول المنطقي والمادي إلى البيانات الشخصية والوثائق الحساسة (مثل تفاصيل الهوية وجوازات السفر للعمالة)، وقصر هذه الصلاحية حصرياً على الموظفين المخولين الذين يحتاجونها لأداء مهامهم المرتبطة بخدمة الاستقدام (مبدأ \"الحد الأدنى من الامتيازات والاحتياج الفعلي\")",
+                  "en": "Restricting logical and physical access to personal data and sensitive documents (such as workers' identity and passport details) exclusively to authorized employees who need it to perform their recruitment-related tasks (the \"least privilege and need-to-know\" principle)"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "إخفاء الهوية والترميز (Pseudonymization & Anonymization)", "en": "Pseudonymization and anonymization" },
+                "text": {
+                  "ar": "تطبيق تقنيات إخفاء الهوية أو ترميز المعرفات المباشرة كلما كان ذلك ممكناً ومناسباً، لحماية البيانات وتقليل مخاطر تحديد الهوية المباشرة عند معالجة البيانات الإحصائية وسلوكيات التصفح",
+                  "en": "Applying anonymization or pseudonymization of direct identifiers whenever possible and appropriate, to protect data and reduce the risk of direct identification when processing statistical and browsing behavior data"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المراقبة والمراجعة الأمنية المستمرة", "en": "Continuous security monitoring and review" },
+                "text": {
+                  "ar": "فحص ومراقبة الأنظمة والشبكات بشكل دوري لكشف أي ثغرات أو أنشطة غير طبيعية والتعامل مع أي مخاطر أمنية بشكل استباقي لمنع تسرب البيانات",
+                  "en": "Regularly scanning and monitoring systems and networks to detect any vulnerabilities or abnormal activity, and proactively handling any security risks to prevent data leaks"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثاً: سياسة الاحتفاظ بالبيانات (Retention Policy)",
+              "en": "Third: Data Retention Policy"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "مبدأ محدودية التخزين", "en": "Storage limitation principle" },
+                "text": {
+                  "ar": "تلتزم الشركة بعدم الاحتفاظ ببياناتك الشخصية لفترة أطول من الفترة اللازمة لتحقيق الأغراض التي جُمعت من أجلها (مثل الرد على استفسارك التمهيدي أو تنسيق موعد المقابلة مع العامل)",
+                  "en": "The Company will not keep your personal data longer than needed to achieve the purposes for which it was collected (such as answering your initial inquiry or arranging an interview with the worker)"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المسوغات الاستثنائية للاحتفاظ", "en": "Exceptional grounds for retention" },
+                "text": {
+                  "ar": "يجوز للشركة الاحتفاظ ببياناتك بعد انتهاء الغرض من الجمع في الحالتين الآتيتين:",
+                  "en": "The Company may keep your data after the collection purpose ends in the following two cases:"
+                },
+                "children": [
+                  {
+                    "ar": "إذا توفر مسوغ نظامي يوجب الاحتفاظ بها لفترة محددة بموجب لوائح وزارة الموارد البشرية والتنمية الاجتماعية المنظمة للاستقدام.",
+                    "en": "If there is a legal basis requiring its retention for a specific period under the Ministry of Human Resources and Social Development's recruitment regulations."
+                  },
+                  {
+                    "ar": "إذا كانت البيانات متصلة اتصالاً وثيقاً بقضية منظورة أمام جهة قضائية وكان الاحتفاظ بها مطلوباً لهذا الغرض.",
+                    "en": "If the data is closely connected to a case pending before a judicial authority and its retention is required for that purpose."
+                  }
+                ]
+              },
+              {
+                "label": { "ar": "التقييم الدوري", "en": "Periodic review" },
+                "text": {
+                  "ar": "تُجري الشركة مراجعة دورية للبيانات المخزنة لديها للتحقق من دقتها وحذف البيانات التي لم تعد ضرورية لأغراض تقديم الخدمة",
+                  "en": "The Company periodically reviews the data it stores to verify its accuracy and delete data that is no longer needed to provide the service"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": {
+              "ar": "رابعاً: الإتلاف الآمن للبيانات (Data Destruction)",
+              "en": "Fourth: Secure Data Destruction"
+            },
+            "paragraphs": [
+              {
+                "ar": "عند انتهاء الغرض من معالجة البيانات الشخصية أو انتهاء المدة النظامية المقررة للاحتفاظ بها، تلتزم الشركة بإتلاف البيانات الشخصية وكافة النسخ الاحتياطية المرتبطة بها بطريقة تقنية آمنة تضمن إزالتها بشكل دائم ونهائي ويتعذر معها تماماً الاطلاع عليها أو استعادتها مرة أخرى كما تلتزم الشركة بمخاطبة ومتابعة أي أطراف ثالثة (مثل شركات الفحص الطبي أو مكاتب السفر المعتمدة) تم الإفصاح لها عن البيانات للتأكد من قيامها بإتلاف البيانات ذوات الصلة لديها فوراً",
+                "en": "When the purpose of processing ends or the legal retention period expires, the Company destroys the personal data and all related backups using a secure technical method that removes them permanently, making it completely impossible to view or recover them. The Company also contacts and follows up with any third parties to whom the data was disclosed (such as medical examination companies or accredited travel offices) to make sure they destroy the related data immediately"
+              }
+            ],
+            "bullets": []
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": {
+          "ar": "8. حقوق صاحب البيانات الشخصية (المستخدم)",
+          "en": "8. Rights of the Data Subject (User)"
+        },
+        "paragraphs": [
+          {
+            "ar": "بموجب نظام حماية البيانات الشخصية السعودي (PDPL) ولائحته التنفيذية، يتمتع المستخدم (بصفته صاحب بيانات) بمجموعة من الحقوق النظامية التي تضمن له السيطرة الكاملة على بياناته الشخصية وكيفية معالجتها وتلتزم الشركة بتمكينك من ممارسة الحقوق الآتية:",
+            "en": "Under the Saudi Personal Data Protection Law (PDPL) and its Implementing Regulations, the user (as a data subject) has a set of legal rights that give them full control over their personal data and how it is processed. The Company is committed to enabling you to exercise the following rights:"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: حقوقك النظامية المكفولة",
+              "en": "First: Your Guaranteed Legal Rights"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "الحق في العلم (الشفافية)", "en": "Right to be informed (transparency)" },
+                "text": {
+                  "ar": "يحق لك معرفة المسوغ النظامي أو العملي لجمع بياناتك الشخصية، والغرض المحدد من جمعها، والاطلاع على تفاصيل معالجتها وحفظها وإتلافها قبل البدء في معالجتها.",
+                  "en": "You have the right to know the legal or practical basis for collecting your personal data, the specific purpose of collecting it, and the details of how it is processed, kept and destroyed before processing begins."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الحق في الوصول إلى البيانات", "en": "Right of access" },
+                "text": {
+                  "ar": "يحق لك الاطلاع على بياناتك الشخصية المتوافرة لدى الشركة، وذلك دون إخلال بحقوق الغير (مثل الملكية الفكرية أو الأسرار التجارية).",
+                  "en": "You have the right to view your personal data held by the Company, without prejudice to the rights of others (such as intellectual property or trade secrets)."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الحق في طلب الحصول على نسخة", "en": "Right to obtain a copy" },
+                "text": {
+                  "ar": "يحق لك طلب نسخة من بياناتك الشخصية المتوافرة لدينا بصيغة إلكترونية شائعة الاستخدام (مثل PDF أو Excel)، مقروءة وواضحة ومطابقة لمضمون السجلات.",
+                  "en": "You have the right to request a copy of your personal data held by us in a commonly used electronic format (such as PDF or Excel), readable, clear and consistent with the records."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الحق في طلب التصحيح", "en": "Right to rectification" },
+                "text": {
+                  "ar": "يحق لك طلب تحديث، أو تصحيح، أو إتمام أي من بياناتك الشخصية المتوافرة لدينا إذا تبين لك أنها غير دقيقة، أو غير صحيحة، أو ناقصة.",
+                  "en": "You have the right to request that any of your personal data held by us be updated, corrected or completed if you find it inaccurate, incorrect or incomplete."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الحق في طلب تقييد المعالجة", "en": "Right to restrict processing" },
+                "text": {
+                  "ar": "يحق لك طلب تقييد معالجة بياناتك لفترة زمنية محددة تتيح لنا التحقق من صحة ودقة البيانات عند وجود اعتراض عليها.",
+                  "en": "You have the right to request that processing of your data be restricted for a specific period, allowing us to verify its correctness and accuracy when it is disputed."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الحق في طلب الإتلاف", "en": "Right to destruction" },
+                "text": {
+                  "ar": "يحق لك طلب مسح أو إتلاف بياناتك الشخصية التي انتهت الحاجة إليها، أو في حال عدولك عن الموافقة التي تعد المسوغ النظامي الوحيد للمعالجة.",
+                  "en": "You have the right to request the erasure or destruction of personal data that is no longer needed, or if you withdraw the consent that is the only legal basis for processing."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "الحق في الرجوع عن الموافقة", "en": "Right to withdraw consent" },
+                "text": {
+                  "ar": "يحق لك العدول عن موافقتك على معالجة البيانات الشخصية في أي وقت؛ وسنقوم بإيقاف المعالجة دون تأخير غير مبرر، على ألا يؤثر ذلك على مشروعية عمليات المعالجة التي تمت استناداً للموافقة قبل الرجوع عنها.",
+                  "en": "You may withdraw your consent to the processing of personal data at any time; we will stop processing without undue delay. This does not affect the lawfulness of processing carried out based on consent before its withdrawal."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: آليات تقديم الطلبات والمدد الزمنية",
+              "en": "Second: Request Procedures and Timeframes"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "تقديم الطلب", "en": "Submitting a request" },
+                "text": {
+                  "ar": "يمكنك ممارسة أي من حقوقك عبر تقديم طلب رسمي موجه إلى مسؤول حماية البيانات الشخصية بالشركة من خلال البريد الإلكتروني أو قنوات التواصل المخصصة في البند (11).",
+                  "en": "You can exercise any of your rights by submitting a formal request to the Company's Data Protection Officer by email or through the contact channels in Section (11)."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "مجانية الخدمة", "en": "Free of charge" },
+                "text": {
+                  "ar": "ممارسة هذه الحقوق تتم بشكل مجاني تماماً وبدون مقابل مالي؛ ومع ذلك، يحق للشركة عدم معالجة الطلب أو تطبيق رسوم إدارية محدودة ومبررة في حال كان الطلب متكرراً بشكل غير مبرر أو يتطلب جهداً استثنائياً غير عادي.",
+                  "en": "Exercising these rights is completely free; however, the Company may decline a request or apply a limited, justified administrative fee if the request is unjustifiably repetitive or requires unusual, exceptional effort."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "التحقق من الهوية", "en": "Identity verification" },
+                "text": {
+                  "ar": "لضمان حماية خصوصيتك ومنع أي إفصاح غير مصرح به، ستتخذ الشركة التدابير اللازمة للتحقق من هوية مقدم الطلب (مثل طلب رقم الهوية الوطنية أو مستند رسمي) قبل تنفيذ الطلب.",
+                  "en": "To protect your privacy and prevent unauthorized disclosure, the Company will take the necessary measures to verify the requester's identity (such as asking for a national ID number or an official document) before carrying out the request."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المدة النظامية للرد", "en": "Legal response time" },
+                "text": {
+                  "ar": "تلتزم الشركة بالرد على طلبك وتنفيذه خلال مدة لا تتجاوز ثلاثين (30) يوماً تقويمياً من تاريخ استلام الطلب مكتملاً. ويجوز تمديد هذه المدة لـ (30) يوماً إضافية أخرى في الحالات الاستثنائية التي تتطلب جهداً غير معتاد أو عند تعدد الطلبات، شريطة إشعارك مسبقاً بمبررات التمديد.",
+                  "en": "The Company will respond to and carry out your request within no more than thirty (30) calendar days from receiving the complete request. This may be extended by another (30) days in exceptional cases requiring unusual effort or when there are multiple requests, provided you are notified in advance of the reasons for the extension."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثاً: آلية تقديم الشكاوى",
+              "en": "Third: Complaints Procedure"
+            },
+            "paragraphs": [
+              {
+                "ar": "في حال شعورك بعدم الالتزام بنظام حماية البيانات الشخصية أو عدم الرضا عن معالجة طلبك، يرجى تقديم شكوى داخلية لإدارة الشكاوى بالشركة. كما يحق لك نظاماً تقديم شكوى رسمية إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) خلال (90) يوماً من تاريخ الواقعة عبر منصة حوكمة البيانات الوطنية (dgp.sdaia.gov.sa).",
+                "en": "If you feel the Personal Data Protection Law has not been complied with, or you are not satisfied with how your request was handled, please file an internal complaint with the Company's complaints department. You also have the legal right to file a formal complaint with the Saudi Data and Artificial Intelligence Authority (SDAIA) within (90) days of the incident through the National Data Governance Platform (dgp.sdaia.gov.sa)."
+              }
+            ],
+            "bullets": []
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": {
+          "ar": "9. خصوصية الأطفال (ناقصي الأهلية)",
+          "en": "9. Children's Privacy (Persons Lacking Legal Capacity)"
+        },
+        "paragraphs": [
+          {
+            "ar": "تولي الشركة أهمية بالغة لحماية خصوصية الأطفال (ناقصي أو عديمي الأهلية)، وتلتزم بالضوابط التنظيمية الصارمة المتعلقة بمعالجة بياناتهم الشخصية وفقاً للمادة (الثالثة عشرة) من اللائحة التنفيذية لنظام حماية البيانات الشخصية:",
+            "en": "The Company places great importance on protecting the privacy of children (who lack full or any legal capacity), and adheres to the strict regulatory controls on processing their personal data under Article (Thirteen) of the Implementing Regulations of the Personal Data Protection Law:"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: تعريف الطفل نظاماً",
+              "en": "First: Legal Definition of a Child"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": null,
+                "text": {
+                  "ar": "وفقاً لأنظمة المملكة العربية السعودية (نظام حماية الطفل ونظام حماية البيانات الشخصية)، يُقصد بالطفل أو ناقص الأهلية كل إنسان لم يتجاوز الثامنة عشرة (18) من عمره",
+                  "en": "Under the laws of the Kingdom of Saudi Arabia (the Child Protection Law and the Personal Data Protection Law), a child or person lacking full legal capacity means anyone who has not exceeded eighteen (18) years of age"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: سياسة عدم الاستهداف المباشر",
+              "en": "Second: No Direct Targeting Policy"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "طبيعة المنصة والخدمات", "en": "Nature of the platform and services" },
+                "text": {
+                  "ar": "إن هذا الموقع الإلكتروني هو بوابة تعريفية بخدمات الاستقدام المخصصة للبالغين المؤهلين قانوناً لإبرام العقود؛ لذا فإن موقعنا لا يستهدف الأطفال، ولا يسعى لجمع أو معالجة أي بيانات شخصية تتعلق بهم بشكل مباشر.",
+                  "en": "This website is an informational portal for recruitment services intended for adults legally qualified to enter into contracts; therefore, our website does not target children and does not seek to directly collect or process any personal data about them."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثاً: شروط وضوابط معالجة بيانات الأطفال",
+              "en": "Third: Conditions and Controls for Processing Children's Data"
+            },
+            "paragraphs": [
+              {
+                "ar": "في الحالات الاستثنائية التي قد تتطلب جمع أو معالجة بيانات طفل (مثل تقديم طلب استقدام عمالة منزلية لرعاية قاصر أو فرد من ذوي الاحتياجات الخاصة من أفراد الأسرة)، تلتزم الشركة بالضوابط الآتية",
+                "en": "In exceptional cases that may require collecting or processing a child's data (such as a request to recruit a domestic worker to care for a minor or a family member with special needs), the Company adheres to the following controls"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "موافقة الولي الشرعي", "en": "Legal guardian's consent" },
+                "text": {
+                  "ar": "لا يتم جمع أو معالجة أي بيانات شخصية تخص الطفل إلا بعد الحصول على موافقة وليه الشرعي، وتصرفه بما يحقق مصلحة الطفل",
+                  "en": "No personal data about a child is collected or processed without first obtaining the consent of their legal guardian, who acts in the child's best interest"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "التحقق من الولاية", "en": "Verifying guardianship" },
+                "text": {
+                  "ar": "تتخذ الشركة الوسائل والتدابير المناسبة والمعقولة للتحقق من صحة الولاية الشرعية لولي الأمر قبل البدء في معالجة البيانات.",
+                  "en": "The Company takes appropriate and reasonable measures to verify the guardian's legal guardianship before processing the data."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "منع الضرر", "en": "Preventing harm" },
+                "text": {
+                  "ar": "تلتزم الشركة التزاماً تاماً بألا ينتج عن معالجة بيانات الطفل أي ضرر يمس مصالحه أو حقوقه المكفولة نظاماً.",
+                  "en": "The Company fully commits that processing a child's data will not result in any harm to their interests or legally guaranteed rights."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "لغة تواصل مبسطة", "en": "Simple language" },
+                "text": {
+                  "ar": "في حال وجهت الشركة أي إشعارات أو معلومات ترتبط ببيانات الطفل، فإنها تلتزم بصياغتها بلغة مبسطة ومناسبة ومفهومة لمستوى إدراكه.",
+                  "en": "If the Company sends any notices or information related to a child's data, it will write them in simple, appropriate language the child can understand."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": {
+              "ar": "رابعاً: ممارسة الحقوق",
+              "en": "Fourth: Exercising Rights"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "ممارسة الحقوق نيابة عن الطفل", "en": "Exercising rights on behalf of the child" },
+                "text": {
+                  "ar": "يتولى الولي الشرعي ممارسة كافة الحقوق المنصوص عليها في البند (8) من هذه السياسة نيابة عن الطفل (مثل طلب الاطلاع، التصحيح، أو الإتلاف)",
+                  "en": "The legal guardian exercises all the rights set out in Section (8) of this policy on the child's behalf (such as requesting access, rectification or destruction)"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "تمكين الطفل عند البلوغ", "en": "Empowering the child upon reaching adulthood" },
+                "text": {
+                  "ar": "تلتزم الشركة بتمكين صاحب البيانات من ممارسة حقوقه النظامية بنفسه فور بلوغه السن النظامي (18 عاماً) واكتمال أهليته.",
+                  "en": "The Company will enable the data subject to exercise their legal rights themselves as soon as they reach the legal age (18 years) and gain full legal capacity."
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": {
+          "ar": "10. التعديلات على السياسة",
+          "en": "10. Changes to the Policy"
+        },
+        "paragraphs": [
+          {
+            "ar": "تلتزم الشركة بمراجعة سياسة الخصوصية هذه بصفة دورية لتحديثها وضمان مواكبتها لأي تعديلات تطرأ على الأنظمة واللوائح والقرارات الصادرة عن الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)، أو عند حدوث أي تغيير في الممارسات والخدمات والحلول الرقمية التي تقدمها الشركة عبر الموقع",
+            "en": "The Company reviews this privacy policy periodically to update it and keep it in line with any changes to the laws, regulations and decisions issued by the Saudi Data and Artificial Intelligence Authority (SDAIA), or whenever there is a change in the practices, services and digital solutions the Company offers through the website"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: حق الشركة في التحديث",
+              "en": "First: The Company's Right to Update"
+            },
+            "paragraphs": [
+              {
+                "ar": "تحتفظ الشركة بالحق الكامل في تعديل أو مراجعة أو تغيير أي جزء من هذه السياسة في أي وقت لتلبية المتطلبات التنظيمية أو التشغيلية.",
+                "en": "The Company reserves the full right to amend, review or change any part of this policy at any time to meet regulatory or operational requirements."
+              }
+            ],
+            "bullets": []
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: آلية الإشعار بالتعديلات (الشفافية وحق العلم)",
+              "en": "Second: How Changes Are Notified (Transparency and the Right to Be Informed)"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "التعديلات العادية", "en": "Regular changes" },
+                "text": {
+                  "ar": "تُنشر التعديلات أو المراجعات الدورية مباشرة على هذه الصفحة، ويُعتبر استمرار استخدامك للموقع بمثابة اطلاع وقبول بها.",
+                  "en": "Periodic amendments or reviews are published directly on this page, and your continued use of the website is considered acknowledgment and acceptance of them."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "التعديلات الجوهرية", "en": "Material changes" },
+                "text": {
+                  "ar": "في حال إجراء تعديلات جوهرية تؤثر على حقوقك أو تُغير من طبيعة وأغراض معالجة بياناتك (مثل إضافة فئات جديدة من البيانات المطلوبة، أو تعديل جهات الإفصاح، أو إضافة أغراض معالجة جديدة)، فستلتزم الشركة بإحاطتك علماً بها قبل دخولها حيز التنفيذ بوقت كافٍ، وذلك عبر:",
+                  "en": "If material changes are made that affect your rights or change the nature and purposes of processing your data (such as adding new categories of required data, changing the parties data is disclosed to, or adding new processing purposes), the Company will inform you well before they take effect, by:"
+                },
+                "children": [
+                  {
+                    "ar": "نشر إشعار بارز وواضح على واجهة الموقع الإلكتروني.",
+                    "en": "Posting a prominent, clear notice on the website."
+                  },
+                  {
+                    "ar": "إرسال تنبيه مباشر إلى بريدك الإلكتروني المسجل لدينا (في حال توفره).",
+                    "en": "Sending a direct alert to your registered email address (if available)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثاً: تاريخ النفاذ والقبول",
+              "en": "Third: Effective Date and Acceptance"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": null,
+                "text": {
+                  "ar": "تُصبح النسخة المحدثة من السياسة نافذة ومطبقة فور نشرها على الموقع، ما لم تنص التحديثات على تاريخ نفاذ آخر.",
+                  "en": "The updated version of the policy becomes effective as soon as it is published on the website, unless the updates specify another effective date."
+                },
+                "children": []
+              },
+              {
+                "label": null,
+                "text": {
+                  "ar": "يُعد استمرارك في تصفح الموقع الإلكتروني أو الاستفادة من خدماتنا التعريفية بعد نشر التحديثات إقراراً منك بالاطلاع على النسخة المحدثة وقبولاً تاماً بما ورد فيها.",
+                  "en": "Continuing to browse the website or use our informational services after the updates are published is your acknowledgment that you have read the updated version and fully accept its contents."
+                },
+                "children": []
+              },
+              {
+                "label": null,
+                "text": {
+                  "ar": "إذا ترتب على التحديثات الجديدة معالجة بياناتك لأغراض تتطلب الحصول على موافقة صريحة بموجب النظام (مثل معالجة بيانات حساسة لأغراض جديدة أو تفعيل التسويق المباشر)، فستقوم الشركة بطلب هذه الموافقة منك بشكل مستقل وقابل للإثبات قبل البدء بالمعالجة الجديدة",
+                  "en": "If the new updates involve processing your data for purposes that legally require explicit consent (such as processing sensitive data for new purposes or enabling direct marketing), the Company will request this consent from you separately and in a provable way before starting the new processing"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": {
+              "ar": "رابعاً: سجل المراجعة والتحديث",
+              "en": "Fourth: Review and Update Log"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "تاريخ آخر تحديث", "en": "Last updated" },
+                "text": {
+                  "ar": "تم إجراء آخر مراجعة وتحديث لهذه السياسة بتاريخ: 1448/03/07هـ",
+                  "en": "This policy was last reviewed and updated on: 07/03/1448 AH"
+                },
+                "children": []
+              },
+              {
+                "label": null,
+                "text": {
+                  "ar": "تلتزم الشركة بتدوين تاريخ وطبيعة أي تعديل يطرأ على هذه السياسة في سجل التحديثات المخصص لضمان الشفافية وإتاحة تتبع التغييرات التاريخية للمستخدمين والجهات الرقابية",
+                  "en": "The Company records the date and nature of every change to this policy in a dedicated update log to ensure transparency and allow users and regulators to track its history"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "title": {
+          "ar": "11. معلومات التواصل وتقديم الطلبات",
+          "en": "11. Contact Information and Submitting Requests"
+        },
+        "paragraphs": [
+          {
+            "ar": "تلتزم شركة روافد نجد للاستقدام بتوفير قنوات تواصل واضحة ومباشرة لتمكينك من الاستفسار عن ممارسات الخصوصية أو ممارسة حقوقك النظامية المنصوص عليها في البند (8) من هذه السياسة بكل يسر وسهولة",
+            "en": "Rawafed Najd Recruitment Company provides clear and direct contact channels so you can easily ask about privacy practices or exercise your legal rights set out in Section (8) of this policy"
+          }
+        ],
+        "subsections": [
+          {
+            "id": 1,
+            "title": {
+              "ar": "أولاً: قنوات التواصل العامة مع الشركة (جهة التحكم)",
+              "en": "First: General Contact Channels with the Company (Controller)"
+            },
+            "paragraphs": [
+              {
+                "ar": "يمكنكم التواصل مع الإدارة العامة للشركة للاستفسارات العامة عبر القنوات الآتية:",
+                "en": "You can contact the Company's general management for general inquiries through the following channels:"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "عنوان المكتب الرئيسي", "en": "Head office address" },
+                "text": {
+                  "ar": "[يُكتب العنوان بالتفصيل].",
+                  "en": "[Full address to be added]."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "رقم الهاتف الموحد", "en": "Unified phone number" },
+                "text": {
+                  "ar": "[يُكتب رقم الهاتف هنا].",
+                  "en": "[Phone number to be added]."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "البريد الإلكتروني الرسمي", "en": "Official email" },
+                "text": {
+                  "ar": "[يُكتب البريد الإلكتروني الرسمي العام للشركة].",
+                  "en": "[Company's official general email to be added]."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": {
+              "ar": "ثانياً: قناة التواصل الخاصة بطلبات حماية البيانات (مسؤول حماية البيانات - DPO)",
+              "en": "Second: Contact Channel for Data Protection Requests (Data Protection Officer - DPO)"
+            },
+            "paragraphs": [
+              {
+                "ar": "لتقديم طلبات ممارسة الحقوق (مثل طلب الوصول، التصحيح، الحصول على نسخة، أو الإتلاف)، أو للاستفسار عن كيفية معالجة بياناتك الشخصية، يرجى التواصل مباشرة مع الفريق المختص بحماية البيانات",
+                "en": "To submit requests to exercise your rights (such as access, rectification, obtaining a copy or destruction), or to ask how your personal data is processed, please contact the data protection team directly"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "البريد الإلكتروني المخصص لحماية البيانات الشخصية", "en": "Dedicated personal data protection email" },
+                "text": {
+                  "ar": "[يُكتب البريد الإلكتروني المخصص].",
+                  "en": "[Dedicated email to be added]."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "رابط نموذج طلبات صاحب البيانات", "en": "Data subject request form link" },
+                "text": {
+                  "ar": "[يمكن إضافة رابط النموذج الإلكتروني المخصص للطلبات هنا لتمكين المستخدم من تعبئة الطلب آلياً وبشكل آمن]",
+                  "en": "[A link to the online request form can be added here so users can submit requests automatically and securely]"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": {
+              "ar": "ثالثاً: متطلبات تقديم ومعالجة الطلبات والمدد النظامية",
+              "en": "Third: Request Submission and Handling Requirements and Legal Timeframes"
+            },
+            "paragraphs": [],
+            "bullets": [
+              {
+                "label": { "ar": "التحقق من الهوية", "en": "Identity verification" },
+                "text": {
+                  "ar": "التزاماً بحماية بيانات عملائنا ومنعاً للإفصاح غير المصرح به، تتخذ الشركة الإجراءات والتدابير اللازمة للتحقق من هوية مقدم الطلب وصحة ولايته (إذا كان ولياً شرعياً) قبل تنفيذ الطلب.",
+                  "en": "To protect our customers' data and prevent unauthorized disclosure, the Company takes the necessary measures to verify the requester's identity and guardianship (if they are a legal guardian) before carrying out the request."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المدة النظامية للرد", "en": "Legal response time" },
+                "text": {
+                  "ar": "تلتزم الشركة بالرد على طلباتكم وتلبية حقوقكم خلال مدة لا تتجاوز ثلاثين (30) يوماً تقويمياً من تاريخ استلام الطلب مستوفياً كافة البيانات المطلوبة",
+                  "en": "The Company will respond to your requests and fulfill your rights within no more than thirty (30) calendar days from receiving a request that includes all the required information"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "مجانية الطلبات", "en": "Free requests" },
+                "text": {
+                  "ar": "لا تفرض الشركة أي رسوم مالية على تقديم طلبات ممارسة الحقوق الأساسية؛ ما لم تكن مكررة أو تتطلب جهداً استثنائياً",
+                  "en": "The Company does not charge any fees for requests to exercise basic rights, unless they are repetitive or require exceptional effort"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": {
+              "ar": "رابعاً: حق تقديم الشكاوى للجهة الرقابية",
+              "en": "Fourth: Right to Complain to the Regulator"
+            },
+            "paragraphs": [
+              {
+                "ar": "في حال وجود أي اعتراض على معالجة بياناتك الشخصية أو عدم الرضا عن استجابتنا لطلباتك، يرجى التواصل مع إدارة الشكاوى بالشركة أولاً؛ ومع ذلك، يحق لك نظاماً تقديم شكوى رسمية إلى الجهة التنظيمية المختصة في المملكة العربية السعودية",
+                "en": "If you object to how your personal data is processed or are not satisfied with our response to your requests, please contact the Company's complaints department first; however, you have the legal right to file a formal complaint with the competent regulator in the Kingdom of Saudi Arabia"
+              }
+            ],
+            "bullets": [
+              {
+                "label": { "ar": "الجهة الرقابية", "en": "Regulator" },
+                "text": {
+                  "ar": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) - مكتب إدارة البيانات الوطنية",
+                  "en": "Saudi Data and Artificial Intelligence Authority (SDAIA) - National Data Management Office"
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "بوابة الشكاوى", "en": "Complaints portal" },
+                "text": {
+                  "ar": "منصة حوكمة البيانات الوطنية (dgp.sdaia.gov.sa).",
+                  "en": "National Data Governance Platform (dgp.sdaia.gov.sa)."
+                },
+                "children": []
+              },
+              {
+                "label": { "ar": "المهلة النظامية للشكاوى", "en": "Legal deadline for complaints" },
+                "text": {
+                  "ar": "يجب تقديم الشكوى للهيئة خلال (90) يوماً من تاريخ علمك بالواقعة محل الاعتراض.",
+                  "en": "The complaint must be filed with the authority within (90) days of becoming aware of the incident in question."
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

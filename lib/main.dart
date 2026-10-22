@@ -2,8 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isnad_worker/core/network/local/notifications/local_notifications.dart';
+import 'package:isnad_worker/core/network/remote/firebase/firebase_messaging.dart';
 import 'package:isnad_worker/core/services/bloc_bserver.dart';
 import 'package:isnad_worker/core/utils/screens/error_screen.dart';
+
+// import 'package:isnad_worker/firebase_options.dart';
 
 import '/app/app.dart';
 import '/core/network/remote/apis/dio_helper.dart';
@@ -18,18 +22,22 @@ void main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+
   // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   Bloc.observer = MyBlocObserver();
   await CacheHelper.init();
-  await EasyLocalization.ensureInitialized();
   await AppLocales.init();
+  await EasyLocalization.ensureInitialized();
   await DioHelper.init();
   await ServiceLocator().init();
   await HiveService.init();
+
   // await FirebaseNotifications.initialize();
-  // NOTIFICATIONS
-  // await FirebaseNotifications.initialize();
-  // await LocalNotificationService.initialize();
+  // NOTIFICATIONSß
+  await FirebaseNotifications.initialize();
+  await LocalNotificationService.initialize();
+  // await SecureStorage.instance.deleteAll();
+
   // await OneSignalService().init("ee427f11-73ec-472d-830e-eb7983e32f5e");
 
   ErrorWidget.builder = (FlutterErrorDetails details) {
@@ -39,10 +47,10 @@ void main() async {
   runApp(
     EasyLocalization(
       path: 'assets/translations',
-      startLocale: AppLocales.currentLocale,
-      fallbackLocale: const Locale('ar', 'EG'),
-
+      fallbackLocale: AppLocales.supportedLocales.first,
       supportedLocales: AppLocales.supportedLocales,
+      startLocale: AppLocales.currentLocale,
+      saveLocale: false,
       child: const MainApplication(),
     ),
   );

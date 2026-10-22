@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:isnad_worker/core/constant/app_config.dart';
 import 'package:isnad_worker/core/network/remote/apis/logging_interc.dart';
 
@@ -19,7 +18,6 @@ class DioHelper {
         receiveDataWhenStatusError: true,
         validateStatus: (status) => status! < 500,
         connectTimeout: const Duration(seconds: 10),
-
         receiveTimeout: const Duration(seconds: 20),
         sendTimeout: const Duration(seconds: 20),
       ),
@@ -45,7 +43,7 @@ class DioHelper {
     final isFormData = data is FormData;
     dio!.options.headers =
         headers ?? (isFormData ? {} : {'Content-Type': 'application/json'});
-    print("Debug mode: $kDebugMode");
+    // print("Debug mode: $kDebugMode");
     return await dio!.post(
       url,
       data: data,
@@ -58,9 +56,15 @@ class DioHelper {
   Future<Response> get({
     required String url,
     Map<String, dynamic>? query,
+    Map<String, dynamic>? headers,
     data,
   }) async {
-    return await dio!.get(url, queryParameters: query, data: data);
+    return await dio!.get(
+      url,
+      queryParameters: query,
+      data: data,
+      options: headers != null ? Options(headers: headers) : null,
+    );
   }
 
   /// METHOD [DELETE] DATA FROM API

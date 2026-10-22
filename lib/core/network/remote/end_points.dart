@@ -20,10 +20,9 @@ String SEND_OTP_URL = '$BASE_URL/Authentication/SendOTP';
 String CHECK_OTP_URL = '$BASE_URL/Authentication/CheckOTP';
 String CONFIRM_FORGET_PASSWORD =
     '$BASE_URL/Authentication/ConfirmForgotPassword';
-String PROFILE_URL = '$BASE_URL/Account/Profile';
+String PROFILE_URL = '$BASE_URL/logistics/driver-app/me';
 String CHANGE_PASSWORD_URL = '$BASE_URL/Account/ChangeUserPassword';
 String REFRESH_TOKEN_URL = '$BASE_URL/Authentication/RefreshToken';
-
 String SOCIAL_REGISTER_URL = '$BASE_URL/Authentication/ExternalRegister';
 //Core
 String COUNTRIES_URL = '$BASE_URL/Countries/list-with-navigation';

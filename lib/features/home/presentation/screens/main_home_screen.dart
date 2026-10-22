@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isnad_worker/core/network/local/notifications/notification_navigator.dart';
 import 'package:isnad_worker/features/home/presentation/screens/home_screen.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/nav_bar.dart';
+import 'package:isnad_worker/features/profile/manager/profile_cubit/profile_cubit.dart';
 import 'package:isnad_worker/features/profile/presentation/screens/profile_screen/profile_screen.dart';
 import 'package:isnad_worker/features/trips_history/presentation/screens/trips_histrory_screen.dart';
 
@@ -15,6 +18,18 @@ class MainHomeScreen extends StatefulWidget {
 
 class _MainHomeScreenState extends State<MainHomeScreen> {
   int _selectedIndex = 0;
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _selectedIndex = widget.initialIndex ?? 0;
+    // if (!AuthGuard.isGuest()) {
+    context.read<ProfileCubit>().getProfile();
+    // }
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => NotificationNavigator.onHomeReady(),
+    );
+  }
+
   final List<Widget> _screens = [
     const HomeScreen(),
     const TripsHistoryScreen(),

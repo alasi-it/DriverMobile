@@ -55,8 +55,12 @@ class LoginFailureState extends AuthState {
 }
 
 class LoginNotAllowedState extends AuthState {
+  final LoginResponseModel data;
+
+  LoginNotAllowedState(this.data);
+
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [data];
 }
 
 class RegisterLoadingState extends AuthState {

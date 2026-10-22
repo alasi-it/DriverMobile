@@ -9,47 +9,48 @@
     "failed": "Failed to download the file. Please try again."
   },
   "core": {
-    "no_content": "No Content",
-    "error_title": "Something Went Wrong",
+    "no_content": "No content available",
+    "error_title": "Something went wrong",
     "error_desc": "An unexpected error occurred. Please try again or contact support if the problem persists.",
     "reload": "Reload",
-    "documents_and_photos": "Documents & Photos",
+    "documents_and_photos": "Documents and photos",
     "upload_tap_or_drag": "Tap to upload or drag and drop",
-    "upload_image": "Upload Image",
-    "upload_file": "Upload File"
+    "upload_image": "Upload image",
+    "upload_file": "Upload file"
   },
   "error_screen": {
-    "title": "Something Went Wrong",
-    "subtitle": "An unexpected error occurred.\nIt has been logged and our team will review it.",
-    "error_details": "Error Details",
-    "show_stack": "Show Stack Trace",
-    "hide_stack": "Hide Stack Trace",
-    "copy_report": "Copy Error Report",
+    "title": "Something went wrong",
+    "subtitle": "An unexpected error occurred and has been logged.\nOur team will review it.",
+    "error_details": "Error details",
+    "show_stack": "Show stack trace",
+    "hide_stack": "Hide stack trace",
+    "copy_report": "Copy error report",
     "copied": "Copied!",
-    "try_again": "Try Again",
-    "no_stack": "No Stack Trace Available",
+    "try_again": "Try again",
+    "no_stack": "No stack trace available",
     "inline_message": "An error occurred in this section"
   },
   "OnBoarding": {
     "skip": "Skip",
     "item1": {
-      "title": "Receive transport tasks and start your journey with confidence",
-      "body": "Easily receive new transport requests and view all task details, including the pickup location and destination."
+      "title": "Receive transfer tasks and start your trip with confidence",
+      "body": "Easily receive new transfer requests and view all task details, including the pickup location and destination."
     },
     "item2": {
       "title": "Track all your trips and tasks in one place",
-      "body": "View your daily trip schedule and monitor the status of each task in real time, with quick access to trip details and pickup and delivery information."
+      "body": "View your daily trip schedule, track the status of each task in real time, and quickly access trip details and pickup and delivery information."
     },
     "item3": {
-      "title": "Complete transport operations efficiently and arrive on time",
-      "body": "Carry out transport trips safely and easily, complete the delivery process in just a few simple steps, and instantly update the task status to ensure a professional and reliable operational experience."
+      "title": "Complete transfers efficiently and arrive on time",
+      "body": "Carry out transfer trips safely and easily, complete delivery in simple steps, and update the task status instantly for a professional and reliable experience."
     }
   },
   "auth": {
     "login": {
       "title": "You can log in using your phone number or your registered email",
+      "or": "Or",
       "subtitle": "Please enter your phone number",
-      "or_register_with_ID_number": "Or register with ID number",
+      "register_with_ID_number": "Register with ID number",
       "phone": {
         "title": "Phone number"
       },
@@ -59,7 +60,7 @@
       "login_with_ID_number": "Log in with ID number",
       "subtitle_with_ID_number": "Please enter your ID number and password",
       "email": {
-        "title": "Email or Username"
+        "title": "Email or username"
       },
       "button": "Log in",
       "forgot_password": "Forgot password?",
@@ -68,7 +69,7 @@
       "id": "ID number",
       "not_allowed": "This account is not authorized to sign in",
       "login_with_email": "Log in with email",
-      "login_with_phone": "Log in with phone number"
+      "login_with_phone": "Log in with mobile number"
     },
     "register": {
       "title": "Create a new account",
@@ -76,7 +77,8 @@
       "email": {
         "title": "Email"
       },
-      "button": "Confirm phone number",
+      "button": "Register",
+      "full_name": "Full name",
       "national_id": "National ID number",
       "gender": "Gender",
       "gender_hint": "Select gender",
@@ -85,7 +87,9 @@
     },
     "forgot_password": {
       "title": "Please enter your email",
+      "phone_title": "Please enter your phone number",
       "subtitle": "Enter your email to recover your password",
+      "phone_subtitle": "Enter your phone number to recover your password",
       "phone": {
         "title": "Phone number"
       },
@@ -98,17 +102,24 @@
       "password": "Password",
       "re_password": "Confirm password"
     },
-    "login_with": "Sign in with"
+    "verify_email": {
+      "title": "Confirm email",
+      "subtitle": "Please enter the verification code sent to your email address",
+      "no_code": "Didn't receive the code?",
+      "resend": "Resend",
+      "button_confirm": "Confirm code"
+    },
+    "login_with_google": "Sign in with Google"
   },
   "validators": {
     "required": "This field is required",
-    "full_name_two_words": "Name must consist of two words",
-    "name_invalid": "Name must contain letters only",
+    "full_name_two_words": "Please enter your first name and last name",
+    "name_invalid": "Please enter a valid name",
     "password_too_short": "Password must be more than 6 characters",
     "length": {
-      "min": "Length must not be less than {length} characters",
-      "max": "Length must not exceed {length} characters",
-      "exact": "Length must be exactly {length} characters"
+      "min": "Must be at least {length} characters",
+      "max": "Must not exceed {length} characters",
+      "exact": "Must be exactly {length} characters"
     },
     "stock_min_length": "Quantity must be greater than zero",
     "email": {
@@ -117,11 +128,11 @@
     },
     "email_or_username": {
       "required": "Email or username is required",
-      "pattern": "Please enter a valid email address"
+      "pattern": "Please enter a valid email"
     },
     "password": {
       "required": "Password is required",
-      "old_new_same": "The old password cannot be the same as the new one",
+      "old_new_same": "Old password cannot match the new password",
       "identical": "Passwords do not match"
     },
     "phone": {
@@ -132,11 +143,11 @@
       "invalid": "Invalid phone number"
     },
     "numbers": {
-      "only": "Number must contain digits only",
+      "only": "Must contain digits only",
       "exact_length": "Length must be exactly {length}",
-      "less_than": "Number must be less than {max}",
-      "range": "Number must be between {min} and {max}",
-      "greater_than": "Number must be greater than {min}"
+      "less_than": "Must be less than {max}",
+      "range": "Must be between {min} and {max}",
+      "greater_than": "Must be greater than {min}"
     },
     "OTP": {
       "required": "Verification code is required",
@@ -153,6 +164,19 @@
     "profile": "Profile"
   },
   "home": {
+    "how_can_help": "How can we help you today?",
+    "welcome": "Welcome",
+    "search": "Search",
+    "show_all": "Show all",
+    "available_services": "Available services",
+    "recruitment_service": "Recruitment service",
+    "labor_leasing": "Labor Leasing",
+    "complaints": "Complaints",
+    "sponsorship_transfer": "Sponsorship transfer",
+    "suggested_workers": "Suggested workers",
+    "welcome_with_name": "Welcome, {name}",
+    "service_all": "All",
+    "recruitingـworkers": "Recruiting workers",
     "order_card": {
       "requests": "Requests",
       "passengers": "Passengers",
@@ -172,26 +196,26 @@
   },
   "trips": {
     "details": {
-      "screen_title": "Trip Details",
-      "start_trip_button": "Start Trip",
-      "scheduled_date": "Scheduled Date",
-      "scheduled_time": "Scheduled Time",
-      "assigned_vehicle": "Assigned Vehicle",
-      "total_passengers": "Total Passengers",
+      "screen_title": "Trip details",
+      "start_trip_button": "Start trip",
+      "scheduled_date": "Scheduled date",
+      "scheduled_time": "Scheduled time",
+      "assigned_vehicle": "Assigned vehicle",
+      "total_passengers": "Total passengers",
       "cancelled": "Cancelled",
       "confirmed": "Confirmed",
-      "transfer_requests": "Transfer Requests"
+      "transfer_requests": "Transfer requests"
     },
     "request_item": {
-      "pickup_point": "Pickup Point",
+      "pickup_point": "Pickup point",
       "destination": "Destination",
-      "cancel_request": "Cancel Request",
-      "confirm_delivery": "Confirm Delivery",
-      "special_instructions": "Special Instructions",
-      "proof_data": "Proof Data",
+      "cancel_request": "Cancel request",
+      "confirm_delivery": "Confirm delivery",
+      "special_instructions": "Special instructions",
+      "proof_data": "Proof details",
       "otp_verified": "OTP verified",
-      "proof_image_label": "Attached proof photo",
-      "delivery_notes": "Delivery Notes",
+      "proof_image_label": "Attached proof image",
+      "delivery_notes": "Delivery notes",
       "status": {
         "unconfirmed": "Unconfirmed",
         "confirmed": "Confirmed",
@@ -199,11 +223,11 @@
       }
     },
     "cancel_sheet": {
-      "title": "Cancel Order",
-      "reason_title": "Cancellation Reason",
-      "notes_title": "Additional Notes",
+      "title": "Cancel request",
+      "reason_title": "Cancellation reason",
+      "notes_title": "Additional notes",
       "notes_hint": "Any additional details you'd like to mention...",
-      "confirm_button": "Cancel Order",
+      "confirm_button": "Cancel request",
       "reasons": {
         "passenger_absence": "Passenger absence",
         "vehicle_breakdown": "Vehicle breakdown",
@@ -214,27 +238,28 @@
       }
     },
     "delivery_sheet": {
-      "title": "Delivery Confirmation",
-      "otp_badge": "Verification Code (OTP)",
-      "otp_title": "Verification Code (OTP)",
+      "title": "Confirm delivery",
+      "otp_badge": "Verification code (OTP)",
+      "otp_title": "Verification code (OTP)",
       "otp_subtitle": "Enter the 4-digit verification code sent by the system to the worker",
-      "notes_title": "Delivery Notes (Optional)",
-      "notes_hint": "Add any notes related to the delivery process...",
-      "confirm_button": "Confirm Delivery",
+      "notes_title": "Delivery notes (optional)",
+      "notes_hint": "Add any notes about the delivery...",
+      "confirm_button": "Confirm delivery",
       "success_message": "Verified successfully"
     }
   },
   "trips_history": {
+    "Trips_History": "Trips history",
     "card": {
-      "multi_stop": "Multiple Stops",
-      "single_stop": "Single Stop",
+      "multi_stop": "Multi-stop",
+      "single_stop": "Single stop",
       "requests": "Requests",
       "passengers": "Passengers",
       "requests_progress": "Requests",
       "completed": "Completed",
       "status": {
         "completed": "Completed",
-        "partially_completed": "Partially Completed",
+        "partially_completed": "Partially completed",
         "cancelled": "Cancelled"
       }
     }
@@ -244,34 +269,122 @@
     "mark_as_read": "Mark as read"
   },
   "profile": {
-    "client_file": "Client File",
-    "change_photo": "Change Profile Photo",
-    "account_settings": "Account Settings",
-    "profile": "Personal Information",
-    "change_password": "Change Password",
-    "contact_us": "Contact Us",
-    "polices": "Service Policies",
-    "faq": "FAQ",
-    "assigned_vehicle": "Assigned Vehicle",
-    "plate_number": "Plate Number",
-    "brand_model": "Brand & Model",
+    "logout": "Log out",
+    "profile": "Personal information",
+    "no_addresses": "No addresses found",
+    "edit_profile": "Edit profile",
+    "edit_data": "Edit details",
+    "save_changes": "Save changes",
+    "full_name": "Full name",
+    "phone": "Mobile number",
+    "email": "Email",
+    "current_password": "Current password",
+    "new_password": "New password",
+    "confirm_new_password": "Confirm new password",
+    "change_password": "Change password",
+    "edit_notification_settings": "Notification settings",
+    "sms": "SMS messages",
+    "app_notification": "App notifications",
+    "account_settings": "Account settings",
+    "client_file": "Client file",
+    "registration_date": "Registration date",
+    "assigned_vehicle": "Assigned vehicle",
+    "plate_number": "Plate number",
+    "brand_model": "Brand & model",
     "vehicle_color": "Color",
     "vehicle_capacity": "Capacity",
-    "edit_notification_settings": "Notification Settings",
-    "sms": "SMS Messages",
-    "app_notification": "App Notifications",
-    "logout": "Logout",
-    "logout_alert": "Are you sure you want to logout?",
-    "cancel": "Cancel",
-    "Change_Profile_Photo": "Change Profile Photo",
     "Camera": "Camera",
     "Gallery": "Gallery",
-    "app_settings": "App Settings",
+    "Change_Profile_Photo": "Change profile photo",
+    "saved_addresses": "Saved addresses",
+    "add_new_address": "Add new address",
+    "edit_address": "Edit address",
+    "delete_address": "Delete address",
+    "default_address": "Default address",
+    "home": "Home",
+    "work": "Work",
+    "other": "Other",
+    "national_id": "National ID number",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save_address": "Save address",
+    "city": "City",
+    "street": "Street",
+    "country": "Country",
+    "building_number": "Building number / Apartment",
+    "address_type": "Address type",
+    "set_default_address": "Set default address",
+    "set_default_address_hint": "Use this address automatically for new orders",
+    "faq": "Frequently Asked Questions",
+    "polices": "Policies",
+    "saved_contacts": "Saved contacts",
+    "add_new_contact": "Add new contact",
+    "no_contacts": "No contacts found",
+    "edit_contact": "Edit",
+    "delete_contact": "Delete",
+    "deleted_successfully": "Contact deleted successfully",
+    "update_contact": "Update contact",
+    "save_contact": "Save contact",
+    "updated_successfully": "Updated successfully",
+    "added_successfully": "Added successfully",
+    "contatcs": "Contacts",
+    "contact_us": "Contact Us",
+    "name": "Name",
+    "change_photo": "Change profile photo",
+    "update_address": "Update address",
+    "logout_alert": "Are you sure you want to log out?",
     "language": "Language",
     "update_language": "Update",
     "theme": "Theme",
     "light_mode": "Light",
     "dark_mode": "Dark",
-    "update_theme": "Update"
+    "update_theme": "Update",
+    "app_settings": "App settings"
+  },
+  "contact_us": {
+    "send": "Send",
+    "full_name": "Full name",
+    "full_name_hint": "Enter your full name",
+    "full_name_required": "Full name is required",
+    "email": "Email",
+    "email_hint": "Enter your email",
+    "email_required": "Email is required",
+    "email_invalid": "Enter a valid email",
+    "phone": "Phone number (optional)",
+    "phone_hint": "Enter your phone number",
+    "subject": "Subject",
+    "subject_hint": "Message subject",
+    "subject_required": "Subject is required",
+    "message": "Message",
+    "message_hint": "Write your message here",
+    "message_required": "Message is required",
+    "success_title": "Sent Successfully",
+    "success_desc": "Thank you for contacting us, we will get back to you as soon as possible",
+    "done": "Done"
+  },
+  "failure": {
+    "no_internet": "No internet connection. Please check your connection and try again.",
+    "unexpected_error": "An unexpected error occurred. Please try again.",
+    "data_parsing_error": "We couldn't read the server response. Please try again.",
+    "code": {
+      "400": "The request is invalid. Please check your input.",
+      "401": "Your session has expired. Please log in again.",
+      "403": "You don't have permission to perform this action.",
+      "404": "The requested resource was not found.",
+      "500": "A server error occurred. Please try again later.",
+      "default": "Something went wrong. Please try again."
+    },
+    "dio": {
+      "connection_error": "Couldn't connect to the server. Please check your connection.",
+      "connection_timeout": "The connection timed out. Please try again.",
+      "send_timeout": "Sending the request took too long. Please try again.",
+      "receive_timeout": "The server took too long to respond. Please try again.",
+      "request_canceled": "The request was canceled.",
+      "unexpected_error": "An unexpected error occurred. Please try again.",
+      "ops_error": "Something went wrong. Please try again."
+    },
+    "server": {
+      "invalidLogin": "Incorrect username or password."
+    }
   }
 }

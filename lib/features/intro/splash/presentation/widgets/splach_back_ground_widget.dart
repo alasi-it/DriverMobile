@@ -16,10 +16,7 @@ class SplashBackground extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment(-0.95, -0.31),
           end: Alignment(0.95, 0.31),
-          colors: [
-            Color(0xFF2F959C),
-            Color(0xFF008F53),
-          ],
+          colors: [Color(0xFF2F959C), Color(0xFF008F53)],
           stops: [0.1311, 1.0],
         ),
       ),

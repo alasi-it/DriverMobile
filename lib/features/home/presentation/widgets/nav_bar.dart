@@ -74,10 +74,7 @@ Widget navItem(String icon, bool selected, {VoidCallback? onTap}) {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: selected ? AppColors.primary : Colors.transparent,
-            boxShadow: selected ? [
-                   
-                  ]
-                : [],
+            boxShadow: selected ? [] : [],
           ),
           child: SvgPicture.asset(
             icon,

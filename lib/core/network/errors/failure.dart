@@ -65,6 +65,11 @@ class ServerFailure extends Failure {
 
   factory ServerFailure.fromResponse(Response response) {
     final data = response.data;
+    final errorCode = data['errorCode'];
+    if (errorCode is String && 'failure.server.$errorCode'.trExists()) {
+      return ServerFailure('failure.server.$errorCode'.tr());
+    }
+
     final errors = data['errors'];
 
     if (errors == null ||

@@ -15,4 +15,8 @@ class CacheKeys {
   static const String fcmToken = 'fcm_token';
 
   static const String firstUse = 'first_use';
+  static const String guest = 'guest';
+
+  static const String smsNotificationEnabled = 'sms_notification_enabled';
+  static const String appNotificationEnabled = 'app_notification_enabled';
 }

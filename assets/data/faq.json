@@ -1,0 +1,481 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "question": {
+        "ar": "ما هي سياسة الخصوصية؟",
+        "en": "What is the privacy policy?"
+      },
+      "answer": {
+        "ar": "هي السياسة التي توضح كيفية جمع ومعالجة واستخدام وحماية بياناتك الشخصية، بالإضافة إلى حقوقك المتعلقة بهذه البيانات.",
+        "en": "It is the policy that explains how your personal data is collected, processed, used and protected, as well as your rights regarding this data."
+      },
+      "bullets": []
+    },
+    {
+      "id": 2,
+      "question": {
+        "ar": "من تنطبق عليه سياسة الخصوصية؟",
+        "en": "Who does the privacy policy apply to?"
+      },
+      "answer": {
+        "ar": "تنطبق السياسة على مستخدمي وزوار الموقع داخل المملكة العربية السعودية، بما في ذلك المواطنين والمقيمين والزوار.",
+        "en": "The policy applies to users and visitors of the website within the Kingdom of Saudi Arabia, including citizens, residents and visitors."
+      },
+      "bullets": []
+    },
+    {
+      "id": 3,
+      "question": {
+        "ar": "ما هي البيانات الشخصية التي يتم جمعها؟",
+        "en": "What personal data is collected?"
+      },
+      "answer": {
+        "ar": "قد يتم جمع بعض البيانات مثل:",
+        "en": "Some data may be collected, such as:"
+      },
+      "bullets": [
+        { "ar": "الاسم.", "en": "Name." },
+        { "ar": "رقم الجوال.", "en": "Mobile number." },
+        { "ar": "البريد الإلكتروني.", "en": "Email address." },
+        {
+          "ar": "رقم الهوية الوطنية أو الإقامة عند الحاجة.",
+          "en": "National ID or Iqama number when needed."
+        },
+        {
+          "ar": "تفضيلات واحتياجات الاستقدام.",
+          "en": "Recruitment preferences and needs."
+        },
+        {
+          "ar": "بيانات جواز السفر عند الحاجة لتقديمها عبر منصة مساند.",
+          "en": "Passport details when they need to be submitted through the Musaned platform."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "question": {
+        "ar": "هل يتم جمع البيانات المالية أو بيانات الدفع؟",
+        "en": "Is financial or payment data collected?"
+      },
+      "answer": {
+        "ar": "لا. لا يتم جمع البيانات المالية أو إجراء عمليات الدفع من خلال الموقع.",
+        "en": "No. Financial data is not collected and no payments are made through the website."
+      },
+      "bullets": []
+    },
+    {
+      "id": 5,
+      "question": {
+        "ar": "هل يتم الاحتفاظ ببيانات جواز السفر؟",
+        "en": "Are passport details retained?"
+      },
+      "answer": {
+        "ar": "تُستخدم بيانات جواز السفر عند الحاجة لتقديمها عبر منصة مساند، ولا يتم نسخها أو الاحتفاظ بها إلا إذا كان ذلك مطلوبًا نظامًا.",
+        "en": "Passport details are used when they need to be submitted through the Musaned platform, and they are not copied or retained unless required by law."
+      },
+      "bullets": []
+    },
+    {
+      "id": 6,
+      "question": {
+        "ar": "لماذا يتم جمع بياناتي الشخصية؟",
+        "en": "Why is my personal data collected?"
+      },
+      "answer": {
+        "ar": "تُستخدم البيانات لأغراض تشمل:",
+        "en": "The data is used for purposes including:"
+      },
+      "bullets": [
+        {
+          "ar": "الرد على الاستفسارات والتواصل معك.",
+          "en": "Responding to inquiries and communicating with you."
+        },
+        {
+          "ar": "إجراء المقابلات المرئية عند الحاجة.",
+          "en": "Conducting video interviews when needed."
+        },
+        { "ar": "متابعة طلباتك.", "en": "Following up on your requests." },
+        {
+          "ar": "تحسين الخدمات والموقع.",
+          "en": "Improving the services and the website."
+        },
+        {
+          "ar": "إرسال العروض أو المعلومات التسويقية عند الحصول على الموافقة المطلوبة.",
+          "en": "Sending offers or marketing information once the required consent is obtained."
+        },
+        {
+          "ar": "الالتزام بالمتطلبات والالتزامات النظامية.",
+          "en": "Complying with legal requirements and obligations."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "question": {
+        "ar": "هل أحتاج إلى الموافقة على معالجة بياناتي؟",
+        "en": "Do I need to consent to the processing of my data?"
+      },
+      "answer": {
+        "ar": "قد تُعتبر موافقتك قائمة عند استخدام الموقع أو تعبئة النماذج بالنسبة للبيانات العامة، بينما تتطلب البيانات الحساسة موافقة صريحة وفقًا للسياسة والأنظمة المعمول بها.",
+        "en": "For general data, your consent may be considered given when you use the website or fill in forms, while sensitive data requires explicit consent in accordance with the policy and applicable regulations."
+      },
+      "bullets": []
+    },
+    {
+      "id": 8,
+      "question": {
+        "ar": "هل يمكنني سحب موافقتي؟",
+        "en": "Can I withdraw my consent?"
+      },
+      "answer": {
+        "ar": "نعم، يمكنك سحب موافقتك على معالجة البيانات في الحالات التي تكون فيها المعالجة قائمة على الموافقة، مع مراعاة المتطلبات والاستثناءات النظامية.",
+        "en": "Yes, you can withdraw your consent to data processing where the processing is based on consent, subject to legal requirements and exceptions."
+      },
+      "bullets": []
+    },
+    {
+      "id": 9,
+      "question": {
+        "ar": "هل تتم مشاركة بياناتي مع جهات أخرى؟",
+        "en": "Is my data shared with other parties?"
+      },
+      "answer": {
+        "ar": "قد تتم مشاركة البيانات عند الحاجة مع جهات مثل:",
+        "en": "Data may be shared when needed with parties such as:"
+      },
+      "bullets": [
+        { "ar": "منصة مساند.", "en": "The Musaned platform." },
+        {
+          "ar": "الجهات الحكومية المختصة.",
+          "en": "The competent government authorities."
+        },
+        {
+          "ar": "الجهات القضائية والأمنية عند وجود متطلب نظامي.",
+          "en": "Judicial and security authorities when there is a legal requirement."
+        },
+        {
+          "ar": "مقدمي الخدمات المعتمدين مثل شركات السفر والتأمين والمراكز الطبية المعتمدة.",
+          "en": "Accredited service providers such as travel companies, insurance companies and accredited medical centers."
+        },
+        {
+          "ar": "مكاتب الاستقدام المرخصة عند الحاجة.",
+          "en": "Licensed recruitment offices when needed."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "question": {
+        "ar": "هل يمكن نقل بياناتي خارج المملكة؟",
+        "en": "Can my data be transferred outside the Kingdom?"
+      },
+      "answer": {
+        "ar": "قد يتم نقل بعض البيانات إلى مكاتب استقدام مرخصة خارج المملكة عند الحاجة، مع تطبيق الضوابط والضمانات النظامية واتخاذ التدابير اللازمة لحماية البيانات ونقل الحد الأدنى المطلوب منها.",
+        "en": "Some data may be transferred to licensed recruitment offices outside the Kingdom when needed, applying the legal controls and safeguards, taking the necessary measures to protect the data, and transferring only the minimum required."
+      },
+      "bullets": []
+    },
+    {
+      "id": 11,
+      "question": {
+        "ar": "هل يستخدم الموقع ملفات تعريف الارتباط (Cookies)؟",
+        "en": "Does the website use cookies?"
+      },
+      "answer": {
+        "ar": "نعم، قد يستخدم الموقع ملفات تعريف الارتباط والتقنيات المشابهة لتحسين تجربة الاستخدام، وتعزيز أمان الموقع، وتذكر تفضيلاتك.",
+        "en": "Yes, the website may use cookies and similar technologies to improve the user experience, enhance the website's security, and remember your preferences."
+      },
+      "bullets": []
+    },
+    {
+      "id": 12,
+      "question": {
+        "ar": "ما أنواع ملفات تعريف الارتباط المستخدمة؟",
+        "en": "What types of cookies are used?"
+      },
+      "answer": {
+        "ar": "تشمل:",
+        "en": "They include:"
+      },
+      "bullets": [
+        {
+          "ar": "ملفات تعريف الارتباط الضرورية لتشغيل الموقع.",
+          "en": "Cookies necessary to operate the website."
+        },
+        {
+          "ar": "ملفات تعريف الارتباط الوظيفية وتفضيلات المستخدم.",
+          "en": "Functional and user preference cookies."
+        },
+        {
+          "ar": "ملفات تعريف الارتباط الخاصة بالتحليلات.",
+          "en": "Analytics cookies."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "question": {
+        "ar": "ماذا يحدث إذا قمت بتعطيل ملفات تعريف الارتباط؟",
+        "en": "What happens if I disable cookies?"
+      },
+      "answer": {
+        "ar": "قد لا تعمل بعض أجزاء الموقع بشكل صحيح، وقد تفقد إمكانية استخدام بعض الخدمات والميزات المخصصة.",
+        "en": "Some parts of the website may not work properly, and you may lose access to some personalized services and features."
+      },
+      "bullets": []
+    },
+    {
+      "id": 14,
+      "question": {
+        "ar": "هل يستخدم الموقع ملفات تعريف ارتباط تابعة لجهات خارجية؟",
+        "en": "Does the website use third-party cookies?"
+      },
+      "answer": {
+        "ar": "نعم، قد يتم استخدام خدمات تابعة لجهات خارجية مثل YouTube لعرض المقابلات، وGoogle Maps لعرض مواقع الفروع، وأدوات مشاركة منصات التواصل الاجتماعي. وقد تضع هذه الجهات ملفات تعريف الارتباط الخاصة بها.",
+        "en": "Yes, third-party services may be used, such as YouTube to show interviews, Google Maps to show branch locations, and social media sharing tools. These parties may set their own cookies."
+      },
+      "bullets": []
+    },
+    {
+      "id": 15,
+      "question": {
+        "ar": "كيف يتم حماية بياناتي؟",
+        "en": "How is my data protected?"
+      },
+      "answer": {
+        "ar": "يتم تطبيق مجموعة من الإجراءات الأمنية والتقنية والإدارية لحماية البيانات من التسرب أو التلف أو الفقد أو الوصول غير المشروع، بما يتوافق مع المتطلبات والضوابط المعمول بها.",
+        "en": "A set of security, technical and administrative measures is applied to protect data from leakage, damage, loss or unauthorized access, in line with the applicable requirements and controls."
+      },
+      "bullets": []
+    },
+    {
+      "id": 16,
+      "question": {
+        "ar": "أين يتم تخزين بياناتي؟",
+        "en": "Where is my data stored?"
+      },
+      "answer": {
+        "ar": "يتم تخزين ومعالجة البيانات الشخصية والوثائق التي يتم جمعها عبر الموقع بشكل أساسي على خوادم آمنة داخل المملكة العربية السعودية، مع الاستضافة لدى مقدمي خدمات سحابية محليين معتمدين.",
+        "en": "Personal data and documents collected through the website are primarily stored and processed on secure servers within the Kingdom of Saudi Arabia, hosted by accredited local cloud service providers."
+      },
+      "bullets": []
+    },
+    {
+      "id": 17,
+      "question": {
+        "ar": "كم مدة الاحتفاظ ببياناتي؟",
+        "en": "How long is my data retained?"
+      },
+      "answer": {
+        "ar": "يتم الاحتفاظ بالبيانات فقط للمدة اللازمة لتحقيق الغرض الذي جُمعت من أجله أو للمدة التي تتطلبها الأنظمة، بما في ذلك الحالات المتعلقة بالالتزامات النظامية أو النزاعات القانونية.",
+        "en": "Data is retained only for as long as needed to fulfill the purpose it was collected for, or for the period required by law, including cases related to legal obligations or legal disputes."
+      },
+      "bullets": []
+    },
+    {
+      "id": 18,
+      "question": {
+        "ar": "هل يمكنني طلب نسخة من بياناتي؟",
+        "en": "Can I request a copy of my data?"
+      },
+      "answer": {
+        "ar": "نعم، يحق لك طلب الوصول إلى بياناتك الشخصية والحصول على نسخة منها وفقًا للضوابط المعمول بها.",
+        "en": "Yes, you have the right to request access to your personal data and obtain a copy of it in accordance with the applicable controls."
+      },
+      "bullets": []
+    },
+    {
+      "id": 19,
+      "question": {
+        "ar": "هل يمكنني تصحيح بياناتي؟",
+        "en": "Can I correct my data?"
+      },
+      "answer": {
+        "ar": "نعم، يمكنك طلب تصحيح أو تحديث بياناتك الشخصية إذا كانت غير دقيقة أو غير مكتملة.",
+        "en": "Yes, you can request that your personal data be corrected or updated if it is inaccurate or incomplete."
+      },
+      "bullets": []
+    },
+    {
+      "id": 20,
+      "question": {
+        "ar": "هل يمكنني طلب حذف بياناتي؟",
+        "en": "Can I request deletion of my data?"
+      },
+      "answer": {
+        "ar": "نعم، يمكنك طلب حذف بياناتك الشخصية في الحالات التي يسمح بها النظام، مع مراعاة الاستثناءات والمتطلبات النظامية.",
+        "en": "Yes, you can request deletion of your personal data where the law allows it, subject to legal exceptions and requirements."
+      },
+      "bullets": []
+    },
+    {
+      "id": 21,
+      "question": {
+        "ar": "هل يمكنني طلب تقييد معالجة بياناتي؟",
+        "en": "Can I request restriction of the processing of my data?"
+      },
+      "answer": {
+        "ar": "نعم، يمكنك طلب تقييد معالجة بياناتك في الحالات التي يسمح بها النظام.",
+        "en": "Yes, you can request restriction of the processing of your data where the law allows it."
+      },
+      "bullets": []
+    },
+    {
+      "id": 22,
+      "question": {
+        "ar": "هل تقديم طلبات حقوق البيانات مجاني؟",
+        "en": "Are data rights requests free of charge?"
+      },
+      "answer": {
+        "ar": "نعم، يتم تقديم طلبات ممارسة حقوقك دون رسوم، إلا في الحالات التي يسمح فيها النظام بفرض رسوم، مثل الطلبات المتكررة أو غير المعقولة أو التي تتطلب جهدًا استثنائيًا.",
+        "en": "Yes, requests to exercise your rights are free of charge, except where the law allows fees, such as repeated or unreasonable requests or those requiring exceptional effort."
+      },
+      "bullets": []
+    },
+    {
+      "id": 23,
+      "question": {
+        "ar": "كم يستغرق الرد على طلب متعلق ببياناتي؟",
+        "en": "How long does it take to respond to a request about my data?"
+      },
+      "answer": {
+        "ar": "تتم معالجة الطلبات والرد عليها خلال مدة تصل إلى 30 يومًا تقويميًا، وقد يتم تمديد المدة لمدة إضافية تصل إلى 30 يومًا عند الحاجة، مع إشعارك بذلك.",
+        "en": "Requests are processed and answered within up to 30 calendar days, and this may be extended by up to another 30 days when needed, in which case you will be notified."
+      },
+      "bullets": []
+    },
+    {
+      "id": 24,
+      "question": {
+        "ar": "هل يجب التحقق من هويتي عند طلب بياناتي؟",
+        "en": "Does my identity need to be verified when I request my data?"
+      },
+      "answer": {
+        "ar": "نعم، قد يُطلب منك تقديم ما يلزم للتحقق من هويتك قبل تنفيذ طلب متعلق ببياناتك الشخصية.",
+        "en": "Yes, you may be asked to provide what is needed to verify your identity before a request about your personal data is carried out."
+      },
+      "bullets": []
+    },
+    {
+      "id": 25,
+      "question": {
+        "ar": "كيف يمكنني تقديم شكوى؟",
+        "en": "How can I file a complaint?"
+      },
+      "answer": {
+        "ar": "يمكنك أولًا تقديم شكوى إلى إدارة الشكاوى، وفي حال عدم الرضا أو وجود مخالفة متعلقة بحماية البيانات، يمكنك تقديم شكوى رسمية إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) عبر منصة حوكمة البيانات الوطنية.",
+        "en": "You can first file a complaint with the complaints department. If you are not satisfied, or there is a data protection violation, you can file a formal complaint with the Saudi Data and Artificial Intelligence Authority (SDAIA) through the National Data Governance Platform."
+      },
+      "bullets": []
+    },
+    {
+      "id": 26,
+      "question": {
+        "ar": "خلال كم مدة يمكنني تقديم شكوى إلى سدايا؟",
+        "en": "Within what period can I file a complaint with SDAIA?"
+      },
+      "answer": {
+        "ar": "وفقًا للسياسة، يمكن تقديم الشكوى إلى سدايا خلال 90 يومًا من تاريخ الواقعة عبر منصة حوكمة البيانات الوطنية.",
+        "en": "According to the policy, a complaint can be filed with SDAIA within 90 days of the incident through the National Data Governance Platform."
+      },
+      "bullets": []
+    },
+    {
+      "id": 27,
+      "question": {
+        "ar": "هل يتم جمع بيانات الأطفال؟",
+        "en": "Is children's data collected?"
+      },
+      "answer": {
+        "ar": "الموقع لا يستهدف الأطفال ولا يسعى إلى جمع أو معالجة بياناتهم الشخصية بشكل مباشر. ويُقصد بالطفل أو ناقص الأهلية من لم يتجاوز 18 عامًا.",
+        "en": "The website does not target children and does not seek to directly collect or process their personal data. A child or person lacking full legal capacity means anyone under 18 years of age."
+      },
+      "bullets": []
+    },
+    {
+      "id": 28,
+      "question": {
+        "ar": "ماذا يحدث إذا احتاج الموقع إلى معالجة بيانات شخص أقل من 18 عامًا؟",
+        "en": "What happens if the website needs to process the data of someone under 18?"
+      },
+      "answer": {
+        "ar": "في الحالات الاستثنائية التي يسمح بها النظام، يتم التعامل مع بيانات الأطفال وفق الضوابط التنظيمية، بما في ذلك الحصول على موافقة ولي الأمر والتحقق منها واتخاذ التدابير اللازمة لحماية الطفل وبياناته.",
+        "en": "In exceptional cases permitted by law, children's data is handled according to regulatory controls, including obtaining and verifying the guardian's consent and taking the necessary measures to protect the child and their data."
+      },
+      "bullets": []
+    },
+    {
+      "id": 29,
+      "question": {
+        "ar": "هل يمكن أن تتغير سياسة الخصوصية؟",
+        "en": "Can the privacy policy change?"
+      },
+      "answer": {
+        "ar": "نعم، قد يتم تحديث سياسة الخصوصية من وقت لآخر. ويتم نشر التحديثات على السياسة، وفي حال وجود تغييرات جوهرية قد يتم إشعار المستخدمين بها قبل سريانها.",
+        "en": "Yes, the privacy policy may be updated from time to time. Updates are published to the policy, and if there are material changes, users may be notified before they take effect."
+      },
+      "bullets": []
+    },
+    {
+      "id": 30,
+      "question": {
+        "ar": "متى تصبح تحديثات سياسة الخصوصية سارية؟",
+        "en": "When do privacy policy updates take effect?"
+      },
+      "answer": {
+        "ar": "تدخل التحديثات حيز التنفيذ عند نشر السياسة المحدثة، ما لم يتم تحديد تاريخ آخر لسريانها.",
+        "en": "Updates take effect when the updated policy is published, unless another effective date is specified."
+      },
+      "bullets": []
+    },
+    {
+      "id": 31,
+      "question": {
+        "ar": "أين يمكنني معرفة آخر تحديث لسياسة الخصوصية؟",
+        "en": "Where can I find the last update date of the privacy policy?"
+      },
+      "answer": {
+        "ar": "يتم توضيح تاريخ آخر تحديث ضمن سياسة الخصوصية المنشورة.",
+        "en": "The last update date is stated in the published privacy policy."
+      },
+      "bullets": []
+    },
+    {
+      "id": 32,
+      "question": {
+        "ar": "كيف يمكنني التواصل بخصوص بياناتي الشخصية؟",
+        "en": "How can I get in touch about my personal data?"
+      },
+      "answer": {
+        "ar": "يمكنك التواصل مع الشركة من خلال بيانات الاتصال المخصصة لطلبات واستفسارات حماية البيانات، مثل البريد الإلكتروني المخصص لمسؤول حماية البيانات أو نموذج طلبات أصحاب البيانات، وفق بيانات التواصل الموضحة في سياسة الخصوصية.",
+        "en": "You can contact the company through the contact details dedicated to data protection requests and inquiries, such as the Data Protection Officer's email or the data subject request form, as listed in the privacy policy."
+      },
+      "bullets": []
+    },
+    {
+      "id": 33,
+      "question": {
+        "ar": "هل يمكنني الاعتراض على استخدام بياناتي للتسويق؟",
+        "en": "Can I object to my data being used for marketing?"
+      },
+      "answer": {
+        "ar": "نعم، بالنسبة للرسائل والعروض التسويقية التي تتطلب موافقة، يمكنك سحب موافقتك أو إلغاء الاشتراك وفق الآليات المتاحة.",
+        "en": "Yes, for marketing messages and offers that require consent, you can withdraw your consent or unsubscribe using the available methods."
+      },
+      "bullets": []
+    },
+    {
+      "id": 34,
+      "question": {
+        "ar": "هل الموقع يقوم بإتمام العقود أو المدفوعات؟",
+        "en": "Does the website complete contracts or payments?"
+      },
+      "answer": {
+        "ar": "الموقع مخصص للتعريف والتواصل، بينما يتم تنفيذ العقود والإجراءات القانونية والمالية المتعلقة بخدمات الاستقدام حصريًا من خلال منصة مساند.",
+        "en": "The website is for information and communication only, while contracts and legal and financial procedures related to recruitment services are carried out exclusively through the Musaned platform."
+      },
+      "bullets": []
+    }
+  ]
+}

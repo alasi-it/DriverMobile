@@ -87,7 +87,7 @@ class AuthCubit extends Cubit<AuthState> {
       },
       (model) {
         if (model.isNotAllowed) {
-          emit(LoginNotAllowedState());
+          emit(LoginNotAllowedState(model));
         } else {
           emit(LoginSuccessState(model));
         }
