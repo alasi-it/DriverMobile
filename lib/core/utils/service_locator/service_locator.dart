@@ -18,6 +18,10 @@ import 'package:isnad_worker/features/auth/domain/use_case/forget_password_use_c
 import 'package:isnad_worker/features/auth/domain/use_case/login_social_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/send_otp_use_case.dart';
+import 'package:isnad_worker/features/home/data/data_source/home_remote_data_source.dart';
+import 'package:isnad_worker/features/home/data/repo/home_repo_imp.dart';
+import 'package:isnad_worker/features/home/domain/repo/home_repo.dart';
+import 'package:isnad_worker/features/home/domain/use_case/get_home_trips_use_case.dart';
 import 'package:isnad_worker/features/profile/data/data_source/profile_remote_data_source.dart';
 import 'package:isnad_worker/features/profile/data/repo/profile_repo_imp.dart';
 import 'package:isnad_worker/features/profile/domain/repo/profile_repo.dart';
@@ -52,6 +56,9 @@ class ServiceLocator {
     sl.registerLazySingleton<ProfileRemoteDataSource>(
       () => ProfileRemoteDataSourceImpl(networkManager: sl()),
     );
+    sl.registerLazySingleton<HomeRemoteDataSource>(
+      () => HomeRemoteDataSourceImpl(networkManager: sl()),
+    );
     sl.registerLazySingleton<UploadFileUseCase>(
       () => UploadFileUseCase(repository: sl()),
     );
@@ -78,6 +85,9 @@ class ServiceLocator {
         networkInfo: sl(),
         socialAuthService: sl(),
       ),
+    );
+    sl.registerLazySingleton<HomeRepo>(
+      () => HomeRepoImp(homeRemoteDataSource: sl(), networkInfo: sl()),
     );
 
     // Auth use cases
@@ -118,6 +128,11 @@ class ServiceLocator {
     );
     sl.registerLazySingleton<ContactUsUseCase>(
       () => ContactUsUseCase(repository: sl()),
+    );
+
+    // Home use cases
+    sl.registerLazySingleton<GetHomeTripsUseCase>(
+      () => GetHomeTripsUseCase(repository: sl()),
     );
   }
 }

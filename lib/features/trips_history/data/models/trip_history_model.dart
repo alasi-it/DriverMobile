@@ -18,9 +18,9 @@ extension TripHistoryStatusX on TripHistoryStatus {
   Color get color {
     switch (this) {
       case TripHistoryStatus.completed:
-        return AppColors.successForeground;
+        return AppColors.green600;
       case TripHistoryStatus.partiallyCompleted:
-        return AppColors.warning2Color;
+        return AppColors.warningColor;
       case TripHistoryStatus.cancelled:
         return AppColors.errorForeground;
     }

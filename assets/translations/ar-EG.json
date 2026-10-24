@@ -177,14 +177,21 @@
     "welcome_with_name": "مرحباً، {name}",
     "service_all": "الكل",
     "recruitingـworkers": "استقدام العمالة",
-    "order_card": {
+    "no_trips": "لا توجد رحلات نشطة حالياً",
+    "retry": "إعادة المحاولة",
+    "trip_card": {
       "requests": "طلبات",
       "passengers": "راكب",
       "status": {
-        "active": "نشطة",
-        "pending": "قيد الانتظار",
+        "assigned": "مجدولة",
+        "in_progress": "نشطة",
         "completed": "مكتملة",
+        "partially_completed": "مكتملة جزئيًا",
         "cancelled": "ملغاة"
+      },
+      "trip_type": {
+        "single_drop": "محطة واحدة",
+        "multi_drop": "متعددة المحطات"
       },
       "timeline": {
         "shipped": "تم الشحن",
@@ -193,6 +200,16 @@
         "arrived": "تم الوصول"
       }
     }
+  },
+  "vehicle_category": {
+    "sedan": "سيدان",
+    "suv": "دفع رباعي",
+    "pickup": "بيك أب",
+    "van": "فان",
+    "bus": "حافلة",
+    "truck": "شاحنة",
+    "motorcycle": "دراجة نارية",
+    "other": "أخرى"
   },
   "trips": {
     "details": {

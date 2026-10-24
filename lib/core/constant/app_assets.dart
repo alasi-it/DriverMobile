@@ -5,6 +5,7 @@ class AppImages {
   static String errorImage = '$_images/error.png';
   static String defaultImage = '$_images/profile_def.png';
   static String emptyImage = '$_images/empty_icon.png';
+  static String noTrip = '$_images/no_trip.png';
   static String successImage = '$_images/succ.png';
   static String carImage = '$_images/car_image.png';
   static String onboarding3 = '$_images/onboarding3.png';
@@ -61,4 +62,13 @@ class AppIcons {
   static String navProfile = '$_icons/nav_pro.svg';
   static String navHome = '$_icons/nav_home.svg';
   static String navTrip = '$_icons/nav_trip.svg';
+}
+
+class AppLottie {
+  static final String _lottie = 'assets/lottie';
+
+  static String error = '$_lottie/error.json';
+  static String exit = '$_lottie/Exit.json';
+  static String mobileNotifications = '$_lottie/Mobile notifications.json';
+  static String wifiOff = '$_lottie/Wifiـoff.json';
 }

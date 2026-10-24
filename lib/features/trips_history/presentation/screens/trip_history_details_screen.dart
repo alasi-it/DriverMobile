@@ -7,7 +7,7 @@ import 'package:isnad_worker/core/style/app_dimensions.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/custom_app_bar.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/status_badge_widget.dart';
-import 'package:isnad_worker/features/home/data/models/order_card_model.dart';
+import 'package:isnad_worker/features/home/domain/enums/home_trip_status_enum.dart';
 import 'package:isnad_worker/features/trips/data/models/transfer_request_model.dart';
 import 'package:isnad_worker/features/trips_history/presentation/widgets/request_history_card_widget.dart';
 import 'package:isnad_worker/features/trips_history/presentation/widgets/trip_summary_card_widget.dart';
@@ -22,8 +22,8 @@ class TripHistoryDetailsScreen extends StatelessWidget {
         centerTitle: false,
         actions: [
           StatusBadgeWidget(
-            color: OrderStatus.active.color,
-            labelKey: OrderStatus.active.labelKey,
+            color: HomeTripStatus.inProgress.color,
+            labelKey: HomeTripStatus.inProgress.labelKey,
           ),
         ],
 

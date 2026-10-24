@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isnad_worker/core/network/local/notifications/notification_navigator.dart';
+import 'package:isnad_worker/core/utils/dialogs/exit_app_sheet.dart';
 import 'package:isnad_worker/features/home/presentation/screens/home_screen.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/nav_bar.dart';
 import 'package:isnad_worker/features/profile/manager/profile_cubit/profile_cubit.dart';
@@ -44,7 +44,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
         if (_selectedIndex != 0) {
           setState(() => _selectedIndex = 0);
         } else {
-          SystemNavigator.pop();
+          ExitAppSheet.show(context);
         }
       },
       child: Scaffold(

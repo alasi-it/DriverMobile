@@ -177,14 +177,21 @@
     "welcome_with_name": "Welcome, {name}",
     "service_all": "All",
     "recruitingـworkers": "Recruiting workers",
-    "order_card": {
+    "no_trips": "No active trips right now",
+    "retry": "Retry",
+    "trip_card": {
       "requests": "Requests",
       "passengers": "Passengers",
       "status": {
-        "active": "Active",
-        "pending": "Pending",
+        "assigned": "Scheduled",
+        "in_progress": "Active",
         "completed": "Completed",
+        "partially_completed": "Partially completed",
         "cancelled": "Cancelled"
+      },
+      "trip_type": {
+        "single_drop": "Single drop",
+        "multi_drop": "Multi drop"
       },
       "timeline": {
         "shipped": "Shipped",
@@ -193,6 +200,16 @@
         "arrived": "Arrived"
       }
     }
+  },
+  "vehicle_category": {
+    "sedan": "Sedan",
+    "suv": "SUV",
+    "pickup": "Pickup",
+    "van": "Van",
+    "bus": "Bus",
+    "truck": "Truck",
+    "motorcycle": "Motorcycle",
+    "other": "Other"
   },
   "trips": {
     "details": {

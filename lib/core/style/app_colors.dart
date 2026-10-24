@@ -133,6 +133,10 @@ class AppColors {
   static const Color errorColorDark = Color(0xFFFF6B6B);
   static const Color successColor = green700;
 
+  // Trip status (fixed, so they don't follow setPrimary)
+  static const Color tripStatusAssigned = Color(0xFF009FEF);
+  static const Color tripStatusInProgress = Color(0xFF2F959C);
+
   static const Color cardTitleColor = Color(0xFF8A6D43);
 
   // Legacy (used by AppTheme)

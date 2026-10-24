@@ -8,7 +8,7 @@ import 'package:isnad_worker/core/utils/widgets/buttons/custom_button.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_bottom_navigation_bar.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/custom_app_bar.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/status_badge_widget.dart';
-import 'package:isnad_worker/features/home/data/models/order_card_model.dart';
+import 'package:isnad_worker/features/home/domain/enums/home_trip_status_enum.dart';
 import 'package:isnad_worker/features/trips/data/models/transfer_request_model.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/canceled_sheet_widget.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/delivery_confirmation_sheet_widget.dart';
@@ -16,7 +16,8 @@ import 'package:isnad_worker/features/trips/presentation/widgets/transfer_reques
 import 'package:isnad_worker/features/trips/presentation/widgets/trip_schedule_summary_card.dart';
 
 class TripDetailsScreen extends StatelessWidget {
-  const TripDetailsScreen({super.key});
+  const TripDetailsScreen({super.key, required this.tripId});
+  final String tripId;
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +33,8 @@ class TripDetailsScreen extends StatelessWidget {
         centerTitle: false,
         actions: [
           StatusBadgeWidget(
-            color: OrderStatus.active.color,
-            labelKey: OrderStatus.active.labelKey,
+            color: HomeTripStatus.inProgress.color,
+            labelKey: HomeTripStatus.inProgress.labelKey,
           ),
         ],
 

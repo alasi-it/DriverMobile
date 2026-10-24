@@ -5,43 +5,63 @@ import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/status_badge_widget.dart';
-import 'package:isnad_worker/features/home/data/models/order_card_model.dart';
+import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
+import 'package:isnad_worker/features/home/domain/enums/home_trip_status_enum.dart';
+import 'package:isnad_worker/features/home/domain/enums/home_trip_type_enum.dart';
+import 'package:isnad_worker/features/home/domain/enums/vehicle_category_enum.dart';
 
-class OrderCardWidget extends StatelessWidget {
-  const OrderCardWidget({super.key, required this.order});
+class HomeTripCardWidget extends StatelessWidget {
+  const HomeTripCardWidget({super.key, required this.trip, this.onTap});
 
-  final OrderCardModel order;
+  final HomeTripModel trip;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.locale.languageCode;
+    final scheduledStart = trip.scheduledStart;
+    final vehicle = trip.vehicle;
+    final passengers =
+        '${trip.knownPassengerTotal}${trip.hasUnknownPassengerCount ? '+' : ''}';
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: order.onTap,
+        onTap: onTap,
         borderRadius: BorderRadius.circular(20.r),
         child: AppContainer(
           borderRadius: BorderRadius.circular(20.r),
           padding: EdgeInsets.all(16.w),
           border: BorderDirectional(
-            start: BorderSide(color: order.status.color, width: 4.w),
+            start: BorderSide(color: trip.status.color, width: 4.w),
           ),
 
           child: Column(
             spacing: 12.h,
             children: [
-              _Header(order: order),
+              _Header(trip: trip),
               Row(
                 children: [
                   Expanded(
                     child: _InfoChip(
                       icon: Icons.calendar_today_outlined,
-                      label: order.dateLabel,
+                      label: scheduledStart == null
+                          ? '-'
+                          : DateFormat(
+                              'dd MMMM, yyyy',
+                              locale,
+                            ).format(scheduledStart),
                     ),
                   ),
                   Expanded(
                     child: _InfoChip(
                       icon: Icons.access_time_rounded,
-                      label: order.timeLabel,
+                      label: scheduledStart == null
+                          ? '-'
+                          : DateFormat(
+                              'hh:mm a',
+                              locale,
+                            ).format(scheduledStart),
                     ),
                   ),
                 ],
@@ -57,7 +77,9 @@ class OrderCardWidget extends StatelessWidget {
 
                   Flexible(
                     child: Text(
-                      '${order.vehicleType}, ${order.plateNumber}',
+                      vehicle == null
+                          ? '-'
+                          : '${vehicle.category.labelKey.tr()}, ${vehicle.plateNumber ?? ''}',
                       style: AppTextStyles.font13Regular.copyWith(
                         color: AppColors.typographyBody,
                       ),
@@ -72,16 +94,16 @@ class OrderCardWidget extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _StatBox(
-                      value: order.passengersCount.toString(),
-                      labelKey: 'home.order_card.passengers',
+                      value: passengers,
+                      labelKey: 'home.trip_card.passengers',
                       backgroundColor: AppColors.primarySurface,
                       valueColor: AppColors.primaryText,
                     ),
                   ),
                   Expanded(
                     child: _StatBox(
-                      value: order.requestsCount.toString(),
-                      labelKey: 'home.order_card.requests',
+                      value: trip.requestCount.toString(),
+                      labelKey: 'home.trip_card.requests',
                       backgroundColor: AppColors.neutralSurface.withOpacity(
                         0.5,
                       ),
@@ -90,19 +112,22 @@ class OrderCardWidget extends StatelessWidget {
                   ),
                 ],
               ),
-              Row(
-                children: [
-                  Text(
-                    order.description,
-                    style: AppTextStyles.font13Regular.copyWith(
-                      color: AppColors.typographySubtitle,
+              if (trip.notes?.isNotEmpty ?? false)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        trip.notes!,
+                        style: AppTextStyles.font13Regular.copyWith(
+                          color: AppColors.typographySubtitle,
+                        ),
+                        textAlign: TextAlign.start,
+                      ),
                     ),
-                    textAlign: TextAlign.start,
-                  ),
-                ],
-              ),
+                  ],
+                ),
               Divider(height: 1.h, color: AppColors.divider),
-              _OrderTimeline(steps: order.steps),
+              // _TripTimeline(status: trip.status),
             ],
           ),
         ),
@@ -112,9 +137,9 @@ class OrderCardWidget extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.order});
+  const _Header({required this.trip});
 
-  final OrderCardModel order;
+  final HomeTripModel trip;
 
   @override
   Widget build(BuildContext context) {
@@ -128,13 +153,13 @@ class _Header extends StatelessWidget {
 
             children: [
               Text(
-                order.orderId,
+                trip.tripNumber,
                 style: AppTextStyles.font16Bold.copyWith(
                   color: AppColors.typographyHeading,
                 ),
               ),
               Text(
-                order.tripType,
+                trip.tripType.labelKey.tr(),
                 style: AppTextStyles.font12Regular.copyWith(
                   color: AppColors.typographySubtitle,
                 ),
@@ -144,8 +169,8 @@ class _Header extends StatelessWidget {
         ),
         SizedBox(width: 8.w),
         StatusBadgeWidget(
-          color: order.status.color,
-          labelKey: order.status.labelKey,
+          color: trip.status.color,
+          labelKey: trip.status.labelKey,
         ),
       ],
     );
@@ -218,23 +243,48 @@ class _StatBox extends StatelessWidget {
   }
 }
 
-class _OrderTimeline extends StatelessWidget {
-  const _OrderTimeline({required this.steps});
+/// The trips API has no timeline, so progress is derived from [HomeTripStatus].
+class _TripTimeline extends StatelessWidget {
+  const _TripTimeline({required this.status});
 
-  final List<OrderTimelineStepModel> steps;
+  final HomeTripStatus status;
+
+  static const _stepKeys = [
+    'home.trip_card.timeline.shipped',
+    'home.trip_card.timeline.loaded',
+    'home.trip_card.timeline.on_the_way',
+    'home.trip_card.timeline.arrived',
+  ];
+
+  int get _completedSteps {
+    switch (status) {
+      case HomeTripStatus.assigned:
+        return 1;
+      case HomeTripStatus.inProgress:
+        return 3;
+      case HomeTripStatus.completed:
+      case HomeTripStatus.partiallyCompleted:
+        return _stepKeys.length;
+      case HomeTripStatus.cancelled:
+        return 0;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (steps.isEmpty) return const SizedBox.shrink();
+    final completedSteps = _completedSteps;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (var index = 0; index < steps.length; index++) ...[
-          _StepNode(step: steps[index]),
-          if (index != steps.length - 1)
+        for (var index = 0; index < _stepKeys.length; index++) ...[
+          _StepNode(
+            labelKey: _stepKeys[index],
+            isCompleted: index < completedSteps,
+          ),
+          if (index != _stepKeys.length - 1)
             Expanded(
-              child: _StepConnector(isCompleted: steps[index + 1].isCompleted),
+              child: _StepConnector(isCompleted: index + 1 < completedSteps),
             ),
         ],
       ],
@@ -243,24 +293,25 @@ class _OrderTimeline extends StatelessWidget {
 }
 
 class _StepNode extends StatelessWidget {
-  const _StepNode({required this.step});
+  const _StepNode({required this.labelKey, required this.isCompleted});
 
-  final OrderTimelineStepModel step;
+  final String labelKey;
+  final bool isCompleted;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _StepDot(isCompleted: step.isCompleted),
+        _StepDot(isCompleted: isCompleted),
         SizedBox(height: 8.h),
         Text(
-          step.labelKey.tr(),
+          labelKey.tr(),
           textAlign: TextAlign.center,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.font10Regular.copyWith(
-            color: step.isCompleted
+            color: isCompleted
                 ? AppColors.typographyBody
                 : AppColors.typographySubtitle,
           ),
