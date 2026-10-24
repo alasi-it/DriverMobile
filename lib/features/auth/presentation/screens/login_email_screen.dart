@@ -104,7 +104,7 @@ class _LoginEmailScreenState extends State<LoginEmailScreen> {
               state.data.refreshToken ?? '',
             );
             // await AuthGuard.clearGuest();
-            AppNavigator.remove(const MainHomeScreen());
+            // AppNavigator.remove(const MainHomeScreen());
           }
         },
         builder: (context, state) {

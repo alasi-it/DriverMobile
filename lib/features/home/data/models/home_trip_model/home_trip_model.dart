@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_vehicle_model.dart';
-import 'package:isnad_worker/features/home/domain/enums/home_trip_status_enum.dart';
-import 'package:isnad_worker/features/home/domain/enums/home_trip_type_enum.dart';
 
 /// One item of `GET /logistics/driver-app/trips`.
 class HomeTripModel extends Equatable {

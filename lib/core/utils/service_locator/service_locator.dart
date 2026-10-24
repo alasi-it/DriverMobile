@@ -17,6 +17,7 @@ import 'package:isnad_worker/features/auth/domain/use_case/create_account_use_ca
 import 'package:isnad_worker/features/auth/domain/use_case/forget_password_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_social_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_use_case.dart';
+import 'package:isnad_worker/features/auth/domain/use_case/logout_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/send_otp_use_case.dart';
 import 'package:isnad_worker/features/home/data/data_source/home_remote_data_source.dart';
 import 'package:isnad_worker/features/home/data/repo/home_repo_imp.dart';
@@ -30,6 +31,14 @@ import 'package:isnad_worker/features/profile/domain/use_case/contact_us_use_cas
 import 'package:isnad_worker/features/profile/domain/use_case/get_profile_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/update_image_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/update_profile_use_case.dart';
+import 'package:isnad_worker/features/trips/data/data_source/trips_remote_data_source.dart';
+import 'package:isnad_worker/features/trips/data/repo/trips_repo_imp.dart';
+import 'package:isnad_worker/features/trips/domain/repo/trips_repo.dart';
+import 'package:isnad_worker/features/trips/domain/use_case/get_trip_details_use_case.dart';
+import 'package:isnad_worker/features/trips_history/data/data_source/trips_history_remote_data_source.dart';
+import 'package:isnad_worker/features/trips_history/data/repo/trips_history_repo_imp.dart';
+import 'package:isnad_worker/features/trips_history/domain/repo/trips_history_repo.dart';
+import 'package:isnad_worker/features/trips_history/domain/use_case/get_trips_counters_use_case.dart';
 
 final sl = GetIt.instance;
 
@@ -58,6 +67,12 @@ class ServiceLocator {
     );
     sl.registerLazySingleton<HomeRemoteDataSource>(
       () => HomeRemoteDataSourceImpl(networkManager: sl()),
+    );
+    sl.registerLazySingleton<TripsHistoryRemoteDataSource>(
+      () => TripsHistoryRemoteDataSourceImpl(networkManager: sl()),
+    );
+    sl.registerLazySingleton<TripsRemoteDataSource>(
+      () => TripsRemoteDataSourceImpl(networkManager: sl()),
     );
     sl.registerLazySingleton<UploadFileUseCase>(
       () => UploadFileUseCase(repository: sl()),
@@ -89,10 +104,22 @@ class ServiceLocator {
     sl.registerLazySingleton<HomeRepo>(
       () => HomeRepoImp(homeRemoteDataSource: sl(), networkInfo: sl()),
     );
+    sl.registerLazySingleton<TripsHistoryRepo>(
+      () => TripsHistoryRepoImp(
+        tripsHistoryRemoteDataSource: sl(),
+        networkInfo: sl(),
+      ),
+    );
+    sl.registerLazySingleton<TripsRepo>(
+      () => TripsRepoImp(tripsRemoteDataSource: sl(), networkInfo: sl()),
+    );
 
     // Auth use cases
     sl.registerLazySingleton<LoginUseCase>(
       () => LoginUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<LogoutUseCase>(
+      () => LogoutUseCase(repository: sl()),
     );
     sl.registerLazySingleton<LoginSocialUseCase>(
       () => LoginSocialUseCase(repository: sl()),
@@ -133,6 +160,16 @@ class ServiceLocator {
     // Home use cases
     sl.registerLazySingleton<GetHomeTripsUseCase>(
       () => GetHomeTripsUseCase(repository: sl()),
+    );
+
+    // Trips history use cases
+    sl.registerLazySingleton<GetTripsCountersUseCase>(
+      () => GetTripsCountersUseCase(repository: sl()),
+    );
+
+    // Trips use cases
+    sl.registerLazySingleton<GetTripDetailsUseCase>(
+      () => GetTripDetailsUseCase(repository: sl()),
     );
   }
 }

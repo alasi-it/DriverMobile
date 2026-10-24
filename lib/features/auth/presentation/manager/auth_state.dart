@@ -177,3 +177,13 @@ class ConfirmForgerPassWordFailureState extends AuthState {
   @override
   List<Object?> get props => [message];
 }
+
+class LogoutLoadingState extends AuthState {
+  @override
+  List<Object?> get props => [];
+}
+
+class LogoutSuccessState extends AuthState {
+  @override
+  List<Object?> get props => [];
+}

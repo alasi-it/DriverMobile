@@ -221,7 +221,13 @@
       "total_passengers": "Total passengers",
       "cancelled": "Cancelled",
       "confirmed": "Confirmed",
-      "transfer_requests": "Transfer requests"
+      "transfer_requests": "Transfer requests",
+      "seats_count": "{count} seats"
+    },
+    "passengers_count": "{count} passengers",
+    "request_type": {
+      "worker_transport": "Worker transport",
+      "other": "Transport request"
     },
     "request_item": {
       "pickup_point": "Pickup point",
@@ -267,6 +273,8 @@
   },
   "trips_history": {
     "Trips_History": "Trips history",
+    "no_trips": "No past trips yet",
+    "no_search_results": "No trips match your search",
     "card": {
       "multi_stop": "Multi-stop",
       "single_stop": "Single stop",

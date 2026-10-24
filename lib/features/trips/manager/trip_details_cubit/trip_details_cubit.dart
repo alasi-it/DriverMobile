@@ -1,0 +1,24 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isnad_worker/core/utils/service_locator/service_locator.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_details_model.dart';
+import 'package:isnad_worker/features/trips/domain/use_case/get_trip_details_use_case.dart';
+
+part 'trip_details_state.dart';
+
+class TripDetailsCubit extends Cubit<TripDetailsState> {
+  TripDetailsCubit({required this.tripId}) : super(TripDetailsLoading());
+
+  final String tripId;
+
+  Future<void> getTripDetails() async {
+    emit(TripDetailsLoading());
+    final result = await sl<GetTripDetailsUseCase>()(tripId);
+
+    result.fold(
+      (error) => emit(TripDetailsError(error.errMessage)),
+      (trip) => emit(TripDetailsLoaded(trip)),
+    );
+  }
+}

@@ -7,6 +7,7 @@ import 'package:isnad_worker/features/auth/domain/use_case/confirm_forget_passwo
 import 'package:isnad_worker/features/auth/domain/use_case/create_account_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/forget_password_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_use_case.dart';
+import 'package:isnad_worker/features/auth/domain/use_case/logout_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/send_otp_use_case.dart';
 
 abstract class AuthRepo {
@@ -27,4 +28,5 @@ abstract class AuthRepo {
   Future<Either<Failure, String>> confirmForgetPassword(
     ConfirmForgetPasswordUseCaseParams params,
   );
+  Future<Either<Failure, void>> logout(LogoutUseCaseParams params);
 }

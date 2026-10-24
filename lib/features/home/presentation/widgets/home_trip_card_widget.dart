@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
+import 'package:isnad_worker/core/utils/enums/vehicle_category_enum.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
+import 'package:isnad_worker/core/utils/widgets/layout/stat_box_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/status_badge_widget.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
-import 'package:isnad_worker/features/home/domain/enums/home_trip_status_enum.dart';
-import 'package:isnad_worker/features/home/domain/enums/home_trip_type_enum.dart';
-import 'package:isnad_worker/features/home/domain/enums/vehicle_category_enum.dart';
 
 class HomeTripCardWidget extends StatelessWidget {
   const HomeTripCardWidget({super.key, required this.trip, this.onTap});
@@ -93,7 +94,7 @@ class HomeTripCardWidget extends StatelessWidget {
                 spacing: 12.w,
                 children: [
                   Expanded(
-                    child: _StatBox(
+                    child: StatBoxWidget(
                       value: passengers,
                       labelKey: 'home.trip_card.passengers',
                       backgroundColor: AppColors.primarySurface,
@@ -101,7 +102,7 @@ class HomeTripCardWidget extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    child: _StatBox(
+                    child: StatBoxWidget(
                       value: trip.requestCount.toString(),
                       labelKey: 'home.trip_card.requests',
                       backgroundColor: AppColors.neutralSurface.withOpacity(
@@ -200,45 +201,6 @@ class _InfoChip extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _StatBox extends StatelessWidget {
-  const _StatBox({
-    required this.value,
-    required this.labelKey,
-    required this.backgroundColor,
-    required this.valueColor,
-  });
-
-  final String value;
-  final String labelKey;
-  final Color backgroundColor;
-  final Color valueColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppContainer(
-      padding: EdgeInsets.symmetric(vertical: 12.h),
-      color: backgroundColor,
-      boxShadow: [],
-      borderRadius: BorderRadius.circular(14.r),
-      child: Column(
-        spacing: 2.h,
-        children: [
-          Text(
-            value,
-            style: AppTextStyles.font18Bold.copyWith(color: valueColor),
-          ),
-          Text(
-            labelKey.tr(),
-            style: AppTextStyles.font12Regular.copyWith(
-              color: AppColors.typographySubtitle,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

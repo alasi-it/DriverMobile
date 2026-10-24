@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_scope_enum.dart';
 import 'package:isnad_worker/core/utils/service_locator/service_locator.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
-import 'package:isnad_worker/features/home/domain/enums/home_trip_scope_enum.dart';
 import 'package:isnad_worker/features/home/domain/use_case/get_home_trips_use_case.dart';
 
 part 'home_trips_state.dart';

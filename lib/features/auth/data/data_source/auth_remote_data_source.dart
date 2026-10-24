@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:isnad_worker/core/network/errors/exception.dart';
 import 'package:isnad_worker/core/network/remote/apis/dio_helper.dart';
 import 'package:isnad_worker/core/network/remote/apis/hanlders/remote_data_source_handler.dart';
@@ -10,6 +11,7 @@ import 'package:isnad_worker/features/auth/domain/use_case/create_account_use_ca
 import 'package:isnad_worker/features/auth/domain/use_case/forget_password_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_social_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_use_case.dart';
+import 'package:isnad_worker/features/auth/domain/use_case/logout_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/send_otp_use_case.dart';
 
 abstract class AuthRemoteDataSource {
@@ -22,6 +24,7 @@ abstract class AuthRemoteDataSource {
   Future<String> confirmForgotPassword(
     ConfirmForgetPasswordUseCaseParams params,
   );
+  Future<void> logout(LogoutUseCaseParams params);
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -106,5 +109,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     );
 
     return 'success' ?? (throw ServerException('Empty response'));
+  }
+
+  @override
+  Future<void> logout(LogoutUseCaseParams params) async {
+    try {
+      final response = await networkManager.get(
+        url: LOGOUT_URL,
+        headers: params.toHeaders(),
+      );
+      final statusCode = response.statusCode;
+      if (statusCode != 200 && statusCode != 201 && statusCode != 204) {
+        throw ServerException.fromResponse(response);
+      }
+    } on DioException catch (e) {
+      throw ServerException.fromDioError(e);
+    }
   }
 }

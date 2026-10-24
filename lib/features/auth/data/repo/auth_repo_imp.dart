@@ -15,6 +15,7 @@ import 'package:isnad_worker/features/auth/domain/use_case/create_account_use_ca
 import 'package:isnad_worker/features/auth/domain/use_case/forget_password_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_social_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_use_case.dart';
+import 'package:isnad_worker/features/auth/domain/use_case/logout_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/send_otp_use_case.dart';
 
 class AuthRepoImp implements AuthRepo {
@@ -90,6 +91,13 @@ class AuthRepoImp implements AuthRepo {
   ) async {
     return await RepoImplCallHandler<String>(networkInfo)(() async {
       return await authRemoteDataSource.confirmForgotPassword(params);
+    });
+  }
+
+  @override
+  Future<Either<Failure, void>> logout(LogoutUseCaseParams params) async {
+    return await RepoImplCallHandler<void>(networkInfo)(() async {
+      return await authRemoteDataSource.logout(params);
     });
   }
 }

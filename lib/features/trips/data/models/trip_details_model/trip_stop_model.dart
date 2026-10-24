@@ -1,0 +1,78 @@
+import 'package:equatable/equatable.dart';
+import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
+import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_location_model.dart';
+
+/// One item of `stops` in `GET /logistics/driver-app/trips/{id}`.
+class TripStopModel extends Equatable {
+  final int sequence;
+  final String transportationRequestId;
+  final String requestNumber;
+  final TripRequestType requestType;
+  final int numberOfPassengers;
+  final TripStopLocationModel? pickup;
+  final TripStopLocationModel? destination;
+  final String? specialInstructions;
+  final TripStopStatus status;
+  final bool isCancellationPending;
+  final bool canConfirmDelivery;
+  final String? confirmDeliveryBlocker;
+  final bool canRequestCancellation;
+  final String? cancellationBlocker;
+
+  const TripStopModel({
+    required this.sequence,
+    required this.transportationRequestId,
+    required this.requestNumber,
+    required this.requestType,
+    required this.status,
+    this.numberOfPassengers = 0,
+    this.pickup,
+    this.destination,
+    this.specialInstructions,
+    this.isCancellationPending = false,
+    this.canConfirmDelivery = false,
+    this.confirmDeliveryBlocker,
+    this.canRequestCancellation = false,
+    this.cancellationBlocker,
+  });
+
+  factory TripStopModel.fromJson(Map<String, dynamic> json) => TripStopModel(
+    sequence: json['sequence'] as int? ?? 0,
+    transportationRequestId: json['transportationRequestId'] as String? ?? '',
+    requestNumber: json['requestNumber'] as String? ?? '',
+    requestType: TripRequestTypeX.fromValue(json['requestType'] as String?),
+    status: TripStopStatusX.fromValue(json['status'] as String?),
+    numberOfPassengers: json['numberOfPassengers'] as int? ?? 0,
+    pickup: json['pickup'] == null
+        ? null
+        : TripStopLocationModel.fromJson(json['pickup']),
+    destination: json['destination'] == null
+        ? null
+        : TripStopLocationModel.fromJson(json['destination']),
+    specialInstructions: json['specialInstructions'] as String?,
+    isCancellationPending: json['isCancellationPending'] as bool? ?? false,
+    canConfirmDelivery: json['canConfirmDelivery'] as bool? ?? false,
+    confirmDeliveryBlocker: json['confirmDeliveryBlocker'] as String?,
+    canRequestCancellation: json['canRequestCancellation'] as bool? ?? false,
+    cancellationBlocker: json['cancellationBlocker'] as String?,
+  );
+
+  @override
+  List<Object?> get props => [
+    sequence,
+    transportationRequestId,
+    requestNumber,
+    requestType,
+    numberOfPassengers,
+    pickup,
+    destination,
+    specialInstructions,
+    status,
+    isCancellationPending,
+    canConfirmDelivery,
+    confirmDeliveryBlocker,
+    canRequestCancellation,
+    cancellationBlocker,
+  ];
+}

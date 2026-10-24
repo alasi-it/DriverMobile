@@ -22,6 +22,9 @@ String CONFIRM_FORGET_PASSWORD =
     '$BASE_URL/Authentication/ConfirmForgotPassword';
 String PROFILE_URL = '$BASE_URL/logistics/driver-app/me';
 String DRIVER_TRIPS_URL = '$BASE_URL/logistics/driver-app/trips';
+String DRIVER_TRIPS_COUNTERS_URL =
+    '$BASE_URL/logistics/driver-app/trips/counters';
+String driverTripDetailsUrl(String tripId) => '$DRIVER_TRIPS_URL/$tripId';
 String CHANGE_PASSWORD_URL = '$BASE_URL/Account/ChangeUserPassword';
 String REFRESH_TOKEN_URL = '$BASE_URL/Authentication/RefreshToken';
 String SOCIAL_REGISTER_URL = '$BASE_URL/Authentication/ExternalRegister';
@@ -39,6 +42,7 @@ String GETRESUMEWITHID_URL = '$BASE_URL/Catalog/mobile/resumes';
 String REQUESTCV_URL = '$BASE_URL/Request/mobile';
 String getRequestByIdUrl(String id) => '$BASE_URL/Request/$id';
 String CREATE_PRIVATE_RESUME_URL = '$BASE_URL/CV/CreatePrivateResume';
+String LOGOUT_URL = '$BASE_URL/Account/Logout';
 
 // Stage list
 String STAGE_LIST_URL = '$BASE_URL/ServiceFlowStages/list-with-navigation';

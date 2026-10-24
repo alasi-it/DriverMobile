@@ -1,5 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:isnad_worker/core/network/local/cache/cache_keys.dart';
+import 'package:isnad_worker/core/network/local/cache/secure_storage.dart';
 import 'package:isnad_worker/core/usecase/usecase.dart';
 import 'package:isnad_worker/core/utils/service_locator/service_locator.dart';
 import 'package:isnad_worker/features/auth/data/model/login_model/login_response_model.dart';
@@ -10,6 +12,7 @@ import 'package:isnad_worker/features/auth/domain/use_case/create_account_use_ca
 import 'package:isnad_worker/features/auth/domain/use_case/forget_password_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_social_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/login_use_case.dart';
+import 'package:isnad_worker/features/auth/domain/use_case/logout_use_case.dart';
 import 'package:isnad_worker/features/auth/domain/use_case/send_otp_use_case.dart';
 import 'package:meta/meta.dart';
 
@@ -169,5 +172,23 @@ class AuthCubit extends Cubit<AuthState> {
         emit(ConfirmForgerPassWordSuccessState(model));
       },
     );
+  }
+
+  Future<void> logout() async {
+    emit(LogoutLoadingState());
+    final refreshToken = await SecureStorage.instance.read(
+      CacheKeys.refreshtoken,
+    );
+    if (refreshToken != null && refreshToken.isNotEmpty) {
+      // Local session is cleared regardless of the server response.
+      await sl<LogoutUseCase>()(
+        LogoutUseCaseParams(refreshToken: refreshToken),
+      );
+    }
+
+    await SecureStorage.instance.delete(CacheKeys.token);
+    await SecureStorage.instance.delete(CacheKeys.refreshtoken);
+
+    emit(LogoutSuccessState());
   }
 }

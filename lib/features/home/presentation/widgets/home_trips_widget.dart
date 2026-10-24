@@ -2,16 +2,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isnad_worker/core/constant/app_assets.dart';
-import 'package:isnad_worker/core/routing/app_navigator.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/core/utils/helper/app_toast.dart';
 import 'package:isnad_worker/core/utils/widgets/status/custom_empty.dart';
 import 'package:isnad_worker/core/utils/widgets/status/error_widget_with_msg.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
-import 'package:isnad_worker/features/home/domain/enums/home_trip_status_enum.dart';
-import 'package:isnad_worker/features/home/domain/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/features/home/manager/home_trips_cubit/home_trips_cubit.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/home_trips_list_view.dart';
-import 'package:isnad_worker/features/trips/presentation/screens/trip_details_screen.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 /// Loads the driver's trips and renders the loading, error, empty and
@@ -66,7 +64,6 @@ class HomeTripsWidget extends StatelessWidget {
             trips: cubit.trips,
             isLoadingMore: cubit.isLoadingMore,
             onLoadMore: cubit.loadMore,
-            onTripTap: (_) => AppNavigator.push(const TripDetailsScreen()),
           );
         },
       ),

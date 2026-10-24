@@ -3,20 +3,32 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
+import 'package:isnad_worker/core/utils/enums/vehicle_category_enum.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
-import 'package:isnad_worker/features/trips_history/data/models/trip_history_model.dart';
+import 'package:isnad_worker/core/utils/widgets/layout/stat_box_widget.dart';
+import 'package:isnad_worker/core/utils/widgets/layout/status_badge_widget.dart';
+import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
 
 class TripHistoryCardWidget extends StatelessWidget {
-  const TripHistoryCardWidget({super.key, required this.trip});
+  const TripHistoryCardWidget({super.key, required this.trip, this.onTap});
 
-  final TripHistoryModel trip;
+  final HomeTripModel trip;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.locale.languageCode;
+    final scheduledStart = trip.scheduledStart;
+    final vehicle = trip.vehicle;
+    final passengers =
+        '${trip.knownPassengerTotal}${trip.hasUnknownPassengerCount ? '+' : ''}';
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: trip.onTap,
+        onTap: onTap,
         borderRadius: BorderRadius.circular(20.r),
         child: AppContainer(
           borderRadius: BorderRadius.circular(20.r),
@@ -33,13 +45,23 @@ class TripHistoryCardWidget extends StatelessWidget {
                   Expanded(
                     child: _InfoChip(
                       icon: Icons.calendar_today_outlined,
-                      label: trip.dateLabel,
+                      label: scheduledStart == null
+                          ? '-'
+                          : DateFormat(
+                              'dd MMMM, yyyy',
+                              locale,
+                            ).format(scheduledStart),
                     ),
                   ),
                   Expanded(
                     child: _InfoChip(
                       icon: Icons.access_time_rounded,
-                      label: trip.timeLabel,
+                      label: scheduledStart == null
+                          ? '-'
+                          : DateFormat(
+                              'hh:mm a',
+                              locale,
+                            ).format(scheduledStart),
                     ),
                   ),
                 ],
@@ -54,7 +76,9 @@ class TripHistoryCardWidget extends StatelessWidget {
                   SizedBox(width: 6.w),
                   Flexible(
                     child: Text(
-                      '${trip.vehicleType}, ${trip.plateNumber}',
+                      vehicle == null
+                          ? '-'
+                          : '${vehicle.category.labelKey.tr()}, ${vehicle.plateNumber ?? ''}',
                       style: AppTextStyles.font13Regular.copyWith(
                         color: AppColors.typographyBody,
                       ),
@@ -68,8 +92,8 @@ class TripHistoryCardWidget extends StatelessWidget {
                 spacing: 12.w,
                 children: [
                   Expanded(
-                    child: _StatBox(
-                      value: trip.requestsCount.toString(),
+                    child: StatBoxWidget(
+                      value: trip.requestCount.toString(),
                       labelKey: 'trips_history.card.requests',
                       backgroundColor: AppColors.neutralSurface.withValues(
                         alpha: 0.5,
@@ -78,8 +102,8 @@ class TripHistoryCardWidget extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    child: _StatBox(
-                      value: trip.passengersCount.toString(),
+                    child: StatBoxWidget(
+                      value: passengers,
                       labelKey: 'trips_history.card.passengers',
                       backgroundColor: AppColors.primarySurface,
                       valueColor: AppColors.primaryText,
@@ -99,7 +123,7 @@ class TripHistoryCardWidget extends StatelessWidget {
 class _Header extends StatelessWidget {
   const _Header({required this.trip});
 
-  final TripHistoryModel trip;
+  final HomeTripModel trip;
 
   @override
   Widget build(BuildContext context) {
@@ -112,13 +136,13 @@ class _Header extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                trip.orderId,
+                trip.tripNumber,
                 style: AppTextStyles.font16Bold.copyWith(
                   color: AppColors.typographyHeading,
                 ),
               ),
               Text(
-                trip.tripType,
+                trip.tripType.labelKey.tr(),
                 style: AppTextStyles.font12Regular.copyWith(
                   color: AppColors.typographySubtitle,
                 ),
@@ -127,31 +151,11 @@ class _Header extends StatelessWidget {
           ),
         ),
         SizedBox(width: 8.w),
-        _StatusBadge(status: trip.status),
+        StatusBadgeWidget(
+          color: trip.status.color,
+          labelKey: trip.status.labelKey,
+        ),
       ],
-    );
-  }
-}
-
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.status});
-
-  final TripHistoryStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppContainer(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
-      color: status.color.withValues(alpha: 0.1),
-      borderRadius: BorderRadius.circular(30.r),
-      border: Border.all(
-        color: status.color.withValues(alpha: 0.4),
-        width: 1.w,
-      ),
-      child: Text(
-        status.labelKey.tr(),
-        style: AppTextStyles.font12SemiBold.copyWith(color: status.color),
-      ),
     );
   }
 }
@@ -183,53 +187,15 @@ class _InfoChip extends StatelessWidget {
   }
 }
 
-class _StatBox extends StatelessWidget {
-  const _StatBox({
-    required this.value,
-    required this.labelKey,
-    required this.backgroundColor,
-    required this.valueColor,
-  });
-
-  final String value;
-  final String labelKey;
-  final Color backgroundColor;
-  final Color valueColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppContainer(
-      padding: EdgeInsets.symmetric(vertical: 12.h),
-      color: backgroundColor,
-      borderRadius: BorderRadius.circular(14.r),
-      child: Column(
-        spacing: 2.h,
-        children: [
-          Text(
-            value,
-            style: AppTextStyles.font18Bold.copyWith(color: valueColor),
-          ),
-          Text(
-            labelKey.tr(),
-            style: AppTextStyles.font12Regular.copyWith(
-              color: AppColors.typographySubtitle,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _RequestsProgress extends StatelessWidget {
   const _RequestsProgress({required this.trip});
 
-  final TripHistoryModel trip;
+  final HomeTripModel trip;
 
   @override
   Widget build(BuildContext context) {
-    final total = trip.requestsCount;
-    final completed = trip.completedRequestsCount;
+    final total = trip.requestCount;
+    final completed = trip.deliveredCount;
     final progress = total == 0 ? 0.0 : (completed / total).clamp(0.0, 1.0);
 
     return Column(

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:isnad_worker/features/home/domain/enums/vehicle_category_enum.dart';
+import 'package:isnad_worker/core/utils/enums/vehicle_category_enum.dart';
 
 class HomeTripVehicleModel extends Equatable {
   final String id;

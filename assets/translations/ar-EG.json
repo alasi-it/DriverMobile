@@ -221,7 +221,13 @@
       "total_passengers": "إجمالي الركاب",
       "cancelled": "ملغية",
       "confirmed": "مؤكدة",
-      "transfer_requests": "طلبات نقل"
+      "transfer_requests": "طلبات نقل",
+      "seats_count": "{count} مقعداً"
+    },
+    "passengers_count": "{count} راكب",
+    "request_type": {
+      "worker_transport": "نقل عمالة",
+      "other": "طلب نقل"
     },
     "request_item": {
       "pickup_point": "نقطة الالتقاط",
@@ -267,6 +273,8 @@
   },
   "trips_history": {
     "Trips_History": "سجل الرحلات",
+    "no_trips": "لا توجد رحلات سابقة",
+    "no_search_results": "لا توجد رحلات مطابقة للبحث",
     "card": {
       "multi_stop": "متعددة المحطات",
       "single_stop": "محطة واحدة",
