@@ -83,7 +83,7 @@ final class UpdateImageProfileLoadingState extends ProfileState {
 }
 
 final class UpdateImageProfileSuccessState extends ProfileState {
-  final ProfileModel model;
+  final DriverDocumentModel model;
 
   UpdateImageProfileSuccessState(this.model);
 

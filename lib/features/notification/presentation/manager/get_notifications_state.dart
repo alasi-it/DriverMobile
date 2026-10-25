@@ -1,0 +1,36 @@
+part of 'get_notifications_cubit.dart';
+
+abstract class GetNotificationsState extends Equatable {}
+
+class GetNotificationsInitial extends GetNotificationsState {
+  @override
+  List<Object?> get props => [];
+}
+
+class GetNotificationsLoadingState extends GetNotificationsState {
+  @override
+  List<Object?> get props => [];
+}
+
+class GetNotificationsLoadingMoreState extends GetNotificationsState {
+  @override
+  List<Object?> get props => [];
+}
+
+class GetNotificationsSuccessState extends GetNotificationsState {
+  final List<NotificationModel> notifications;
+
+  GetNotificationsSuccessState(this.notifications);
+
+  @override
+  List<Object?> get props => [notifications];
+}
+
+class GetNotificationsFailureState extends GetNotificationsState {
+  final String message;
+
+  GetNotificationsFailureState(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}

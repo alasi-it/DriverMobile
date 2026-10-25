@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isnad_worker/features/home/presentation/manager/home_trips_cubit/home_trips_cubit.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/home_topbar_widget.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/home_trips_widget.dart';
 
@@ -10,14 +12,27 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Column(
-        children: [
-          HomeTopBarWidget(),
-          Expanded(child: HomeTripsWidget()),
-        ],
+    return BlocProvider(
+      create: (_) => HomeTripsCubit()..getTrips(),
+      child: Scaffold(
+        body: Column(
+          children: [
+            HomeTopBarWidget(searchController: _searchController),
+            Expanded(
+              child: HomeTripsWidget(searchController: _searchController),
+            ),
+          ],
+        ),
       ),
     );
   }

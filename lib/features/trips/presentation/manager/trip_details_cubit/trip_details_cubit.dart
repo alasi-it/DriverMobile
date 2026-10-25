@@ -8,17 +8,17 @@ import 'package:isnad_worker/features/trips/domain/use_case/get_trip_details_use
 part 'trip_details_state.dart';
 
 class TripDetailsCubit extends Cubit<TripDetailsState> {
-  TripDetailsCubit({required this.tripId}) : super(TripDetailsLoading());
+  TripDetailsCubit() : super(TripDetailsLoading());
 
-  final String tripId;
+  TripDetailsModel? tripDetailsModel;
 
-  Future<void> getTripDetails() async {
+  Future<void> getTripDetails(String tripId) async {
     emit(TripDetailsLoading());
     final result = await sl<GetTripDetailsUseCase>()(tripId);
 
-    result.fold(
-      (error) => emit(TripDetailsError(error.errMessage)),
-      (trip) => emit(TripDetailsLoaded(trip)),
-    );
+    result.fold((error) => emit(TripDetailsError(error.errMessage)), (trip) {
+      tripDetailsModel = trip;
+      emit(TripDetailsLoaded(trip));
+    });
   }
 }

@@ -9,17 +9,16 @@ import 'package:isnad_worker/core/utils/helper/app_toast.dart';
 import 'package:isnad_worker/core/utils/widgets/status/custom_empty.dart';
 import 'package:isnad_worker/core/utils/widgets/status/error_widget_with_msg.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
-import 'package:isnad_worker/features/trips_history/manager/trips_counters_cubit/trips_counters_cubit.dart';
-import 'package:isnad_worker/features/trips_history/manager/trips_history_cubit/trips_history_cubit.dart';
+import 'package:isnad_worker/features/trips_history/presentation/manager/trips_counters_cubit/trips_counters_cubit.dart';
+import 'package:isnad_worker/features/trips_history/presentation/manager/trips_history_cubit/trips_history_cubit.dart';
 import 'package:isnad_worker/features/trips_history/presentation/widgets/trips_history_list_view.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-/// Renders the loading, error, empty and paginated list states of the
-/// history trips. Pull-to-refresh and retry re-fetch the counters as well.
 class TripsHistoryWidget extends StatelessWidget {
-  const TripsHistoryWidget({super.key});
+  const TripsHistoryWidget({super.key, required this.searchController});
 
-  /// Placeholder cards rendered under [Skeletonizer] while trips load.
+  final TextEditingController searchController;
+
   static final List<HomeTripModel> _skeletonTrips = List.generate(
     2,
     (index) => HomeTripModel(
@@ -40,7 +39,11 @@ class TripsHistoryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       color: AppColors.primary,
-      onRefresh: () => _refresh(context),
+      onRefresh: () {
+        searchController.clear();
+        context.read<TripsHistoryCubit>().clearSearch();
+        return _refresh(context);
+      },
       child: BlocConsumer<TripsHistoryCubit, TripsHistoryState>(
         listener: (context, state) {
           if (state is TripsHistoryLoadMoreError) {
@@ -55,9 +58,11 @@ class TripsHistoryWidget extends StatelessWidget {
               child: TripsHistoryListView(trips: _skeletonTrips),
             );
           } else if (state is TripsHistoryError) {
-            return ErrorWidgetWithMsg(
-              msg: state.message,
-              onRetry: () => _refresh(context),
+            return SingleChildScrollView(
+              child: ErrorWidgetWithMsg(
+                msg: state.message,
+                onRetry: () => _refresh(context),
+              ),
             );
           } else if (cubit.trips.isEmpty) {
             return SingleChildScrollView(

@@ -10,13 +10,16 @@ import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/widgets/images/cached_image_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
+import 'package:isnad_worker/features/home/presentation/manager/home_trips_cubit/home_trips_cubit.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/home_search_filed_widget.dart';
 import 'package:isnad_worker/features/notification/presentation/screens/notification_screen.dart';
-import 'package:isnad_worker/features/profile/manager/profile_cubit/profile_cubit.dart';
+import 'package:isnad_worker/features/profile/presentation/manager/profile_cubit/profile_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeTopBarWidget extends StatelessWidget {
-  const HomeTopBarWidget({super.key});
+  const HomeTopBarWidget({super.key, required this.searchController});
+
+  final TextEditingController searchController;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +96,10 @@ class HomeTopBarWidget extends StatelessWidget {
               ),
 
               SizedBox(height: 16.h),
-              HomeSearchFiledWidget(),
+              HomeSearchFiledWidget(
+                controller: searchController,
+                onChanged: context.read<HomeTripsCubit>().search,
+              ),
             ],
           ),
         ),

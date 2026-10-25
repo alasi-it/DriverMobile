@@ -17,6 +17,7 @@ class CustomSearchFiledWithFilterWidget extends StatelessWidget {
     this.onFilter,
     this.makefilter = false,
     this.onChanged,
+    this.controller,
     this.showAddIcon = true,
     this.onAddTap,
     this.padding,
@@ -34,6 +35,7 @@ class CustomSearchFiledWithFilterWidget extends StatelessWidget {
   final int? jobId;
   final Function(FilterModel? filter)? onFilter;
   final Function(String)? onChanged;
+  final TextEditingController? controller;
   final bool makefilter;
   final bool showAddIcon;
   final VoidCallback? onAddTap;
@@ -49,6 +51,7 @@ class CustomSearchFiledWithFilterWidget extends StatelessWidget {
         children: [
           Expanded(
             child: CustomFieldText(
+              controller: controller,
               onChanged: onChanged,
               hintText: hintText ?? 'home.search'.tr(),
               hintStyle: AppTextStyles.font13Regular,

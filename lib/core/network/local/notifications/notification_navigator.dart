@@ -1,14 +1,5 @@
-import 'package:flutter/widgets.dart';
-import 'package:isnad_worker/core/network/local/notifications/local_notifications.dart';
-import 'package:isnad_worker/core/routing/app_navigator.dart';
 import 'package:isnad_worker/core/utils/logger/logger.dart';
-// import 'package:isnad_worker/features/auth/presentation/screens/login_screen.dart';
-// import 'package:isnad_worker/features/my_orders/presentation/screens/labor_leasing_orders_screens/labor_leasing_request_details_screen.dart';
-// import 'package:isnad_worker/features/my_orders/presentation/screens/recruitment_orders_screens/recruitment_request_details_screen.dart';
-// import 'package:isnad_worker/features/my_orders/presentation/screens/sponsorship_transfer_order_screens/sponsorship_transfer_request_details_screen.dart';
-// import 'package:isnad_worker/features/notification/data/models/notification_model.dart';
-// import 'package:isnad_worker/features/notification/domain/enums/notification_module_enum.dart';
-import 'package:isnad_worker/features/notification/presentation/screens/notification_screen.dart';
+import 'package:isnad_worker/features/notification/data/models/notification_model.dart';
 
 class NotificationNavigator {
   NotificationNavigator._();
@@ -45,6 +36,24 @@ class NotificationNavigator {
   }
 
   static Future<void> _navigate(Map<String, dynamic> data) async {
+    if (_redirectedToLogin) {
+      AppLogger.warning(
+        '_navigate → still not logged in after login redirect, dropping notification',
+        _tag,
+      );
+      _redirectedToLogin = false;
+      return;
+
+      // AppLogger.warning(
+      //   '_navigate → not logged in, saving as pending and redirecting to login',
+      //   _tag,
+      // );
+      // _pendingData = data;
+      // _isHomeReady = false;
+      // _redirectedToLogin = true;
+      // AppNavigator.remove(const LoginPhoneScreen());
+      // return;
+    }
     _redirectedToLogin = false;
 
     final String? module = data['module']?.toString();
@@ -55,11 +64,11 @@ class NotificationNavigator {
       _tag,
     );
 
-    final screen = _screenFor(module: module, referenceId: referenceId);
-    if (screen == null) {
-      AppLogger.success('_navigate → opening NotificationScreen', _tag);
-    }
-    AppNavigator.push(screen ?? const NotificationScreen());
+    // final screen = _screenFor(module: module, referenceId: referenceId);
+    // if (screen == null) {
+    //   AppLogger.success('_navigate → opening NotificationScreen', _tag);
+    // }
+    // AppNavigator.push(screen ?? const NotificationScreen());
   }
 
   static void openNotification(NotificationModel notification) {
@@ -70,19 +79,19 @@ class NotificationNavigator {
     // if (screen != null) AppNavigator.push(screen);
   }
 
-  static Widget? _screenFor({String? module, String? referenceId}) {
-    // if (referenceId == null || referenceId.isEmpty) return null;
+  // static Widget? _screenFor({String? module, String? referenceId}) {
+  //   if (referenceId == null || referenceId.isEmpty) return null;
 
-    // return switch (NotificationModuleEnum.fromValue(module)) {
-    //   NotificationModuleEnum.sponsorshipTransfer =>
-    //     SponsorshipTransferRequestDetailsScreen(requestId: referenceId),
-    //   NotificationModuleEnum.laborLeasing => LaberLeasingRequestDetailsScreen(
-    //     requestId: referenceId,
-    //   ),
-    //   NotificationModuleEnum.recruitment => RecruitmentRequestDetailsScreen(
-    //     requestId: referenceId,
-    //   ),
-    //   null => null,
-    // };
-  }
+  //   return switch (NotificationModuleEnum.fromValue(module)) {
+  //     NotificationModuleEnum.sponsorshipTransfer =>
+  //       SponsorshipTransferRequestDetailsScreen(requestId: referenceId),
+  //     NotificationModuleEnum.laborLeasing => LaberLeasingRequestDetailsScreen(
+  //       requestId: referenceId,
+  //     ),
+  //     NotificationModuleEnum.recruitment => RecruitmentRequestDetailsScreen(
+  //       requestId: referenceId,
+  //     ),
+  //     null => null,
+  //   };
+  // }
 }

@@ -6,6 +6,7 @@ import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/vehicle_category_enum.dart';
+import 'package:isnad_worker/core/utils/helper/date_time_helper.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/stat_box_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/status_badge_widget.dart';
@@ -46,23 +47,13 @@ class HomeTripCardWidget extends StatelessWidget {
                   Expanded(
                     child: _InfoChip(
                       icon: Icons.calendar_today_outlined,
-                      label: scheduledStart == null
-                          ? '-'
-                          : DateFormat(
-                              'dd MMMM, yyyy',
-                              locale,
-                            ).format(scheduledStart),
+                      label: DateTimeHelper.formatDate(scheduledStart, locale),
                     ),
                   ),
                   Expanded(
                     child: _InfoChip(
                       icon: Icons.access_time_rounded,
-                      label: scheduledStart == null
-                          ? '-'
-                          : DateFormat(
-                              'hh:mm a',
-                              locale,
-                            ).format(scheduledStart),
+                      label: DateTimeHelper.formatTime(scheduledStart, locale),
                     ),
                   ),
                 ],

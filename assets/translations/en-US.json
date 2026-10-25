@@ -68,6 +68,7 @@
       "register_here": "Register here",
       "id": "ID number",
       "not_allowed": "This account is not authorized to sign in",
+      "not_driver": "This account is not a driver account",
       "login_with_email": "Log in with email",
       "login_with_phone": "Log in with mobile number"
     },
@@ -178,7 +179,9 @@
     "service_all": "All",
     "recruitingـworkers": "Recruiting workers",
     "no_trips": "No active trips right now",
+    "no_search_results": "No trips match your search",
     "retry": "Retry",
+    "profile_error": "Unable to load your profile. Please try again.",
     "trip_card": {
       "requests": "Requests",
       "passengers": "Passengers",
@@ -318,6 +321,16 @@
     "brand_model": "Brand & model",
     "vehicle_color": "Color",
     "vehicle_capacity": "Capacity",
+    "vehicle_type": "Vehicle type",
+    "model_year": "Model year",
+    "vehicle_status": "Vehicle status",
+    "assigned_since": "Assigned since",
+    "vehicle_statuses": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "maintenance": "Under maintenance",
+      "outOfService": "Out of service"
+    },
     "Camera": "Camera",
     "Gallery": "Gallery",
     "Change_Profile_Photo": "Change profile photo",
@@ -364,7 +377,36 @@
     "light_mode": "Light",
     "dark_mode": "Dark",
     "update_theme": "Update",
-    "app_settings": "App settings"
+    "app_settings": "App settings",
+    "user_name": "Username",
+    "branch": "Branch",
+    "driver_status": "Driver status",
+    "license_number": "License number",
+    "license_status": "License status",
+    "license_expiry_date": "License expiry date",
+    "shift": "Shift",
+    "shift_time": "Shift hours",
+    "working_days": "Working days",
+    "driver_statuses": {
+      "available": "Available",
+      "onTrip": "On trip",
+      "offline": "Offline"
+    },
+    "license_statuses": {
+      "active": "Active",
+      "expired": "Expired",
+      "suspended": "Suspended"
+    },
+    "days": {
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday"
+    }
+
   },
   "contact_us": {
     "send": "Send",

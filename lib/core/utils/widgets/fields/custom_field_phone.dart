@@ -158,6 +158,7 @@ class _CustomFieldPhoneState extends State<CustomFieldPhone> {
             GestureDetector(
               onTap: widget.enabled ? _openCountryPicker : null,
               child: AppContainer(
+                boxShadow: [],
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 color: inputBg,
                 borderRadius: BorderRadius.circular(8.r),

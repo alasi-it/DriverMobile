@@ -2,20 +2,23 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isnad_worker/core/constant/app_assets.dart';
+import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/core/utils/helper/app_toast.dart';
 import 'package:isnad_worker/core/utils/widgets/status/custom_empty.dart';
 import 'package:isnad_worker/core/utils/widgets/status/error_widget_with_msg.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
-import 'package:isnad_worker/features/home/manager/home_trips_cubit/home_trips_cubit.dart';
+import 'package:isnad_worker/features/home/presentation/manager/home_trips_cubit/home_trips_cubit.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/home_trips_list_view.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 /// Loads the driver's trips and renders the loading, error, empty and
 /// paginated list states.
 class HomeTripsWidget extends StatelessWidget {
-  const HomeTripsWidget({super.key});
+  const HomeTripsWidget({super.key, required this.searchController});
+
+  final TextEditingController searchController;
 
   /// Placeholder cards rendered under [Skeletonizer] while trips load.
   static final List<HomeTripModel> _skeletonTrips = List.generate(
@@ -32,8 +35,14 @@ class HomeTripsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => HomeTripsCubit()..getTrips(),
+    return RefreshIndicator(
+      color: AppColors.primary,
+      onRefresh: () {
+        final cubit = context.read<HomeTripsCubit>();
+        searchController.clear();
+        cubit.clearSearch();
+        return cubit.getTrips(forceRefresh: true);
+      },
       child: BlocConsumer<HomeTripsCubit, HomeTripsState>(
         listener: (context, state) {
           if (state is HomeTripsLoadMoreError) {
@@ -54,14 +63,18 @@ class HomeTripsWidget extends StatelessWidget {
             );
           } else if (cubit.trips.isEmpty) {
             return SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
               child: CustomEmpty(
                 image: AppImages.noTrip,
-                text: 'home.no_trips'.tr(),
+                text: cubit.filter.isEmpty
+                    ? 'home.no_trips'.tr()
+                    : 'home.no_search_results'.tr(),
               ),
             );
           }
           return HomeTripsListView(
             trips: cubit.trips,
+            physics: const AlwaysScrollableScrollPhysics(),
             isLoadingMore: cubit.isLoadingMore,
             onLoadMore: cubit.loadMore,
           );

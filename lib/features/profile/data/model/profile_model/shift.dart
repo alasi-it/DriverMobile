@@ -3,7 +3,7 @@ class Shift {
   String? name;
   String? startTime;
   String? endTime;
-  String? workingDays;
+  List<String>? workingDays;
   bool? isActive;
   bool? isOvernight;
 
@@ -22,7 +22,7 @@ class Shift {
     name: json['name'] as String?,
     startTime: json['startTime'] as String?,
     endTime: json['endTime'] as String?,
-    workingDays: json['workingDays'] as String?,
+    workingDays: _parseWorkingDays(json['workingDays']),
     isActive: json['isActive'] as bool?,
     isOvernight: json['isOvernight'] as bool?,
   );
@@ -36,4 +36,17 @@ class Shift {
     'isActive': isActive,
     'isOvernight': isOvernight,
   };
+
+  // API returns workingDays as a comma-separated string, e.g. "saturday, sunday"
+  static List<String>? _parseWorkingDays(dynamic value) {
+    if (value is List) return value.map((e) => e.toString()).toList();
+    if (value is String) {
+      return value
+          .split(',')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList();
+    }
+    return null;
+  }
 }

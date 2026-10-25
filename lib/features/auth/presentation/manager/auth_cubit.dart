@@ -1,8 +1,10 @@
 import 'package:bloc/bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:isnad_worker/core/network/local/cache/cache_keys.dart';
 import 'package:isnad_worker/core/network/local/cache/secure_storage.dart';
 import 'package:isnad_worker/core/usecase/usecase.dart';
+import 'package:isnad_worker/core/utils/helper/jwt_helper.dart';
 import 'package:isnad_worker/core/utils/service_locator/service_locator.dart';
 import 'package:isnad_worker/features/auth/data/model/login_model/login_response_model.dart';
 import 'package:isnad_worker/features/auth/data/model/register_model/register_model.dart';
@@ -91,6 +93,8 @@ class AuthCubit extends Cubit<AuthState> {
       (model) {
         if (model.isNotAllowed) {
           emit(LoginNotAllowedState(model));
+        } else if (!JwtHelper.hasRole(model.token, 'DRV')) {
+          emit(LoginFailureState('auth.login.not_driver'.tr()));
         } else {
           emit(LoginSuccessState(model));
         }

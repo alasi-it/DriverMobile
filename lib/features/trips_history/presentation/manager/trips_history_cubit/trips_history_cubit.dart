@@ -10,7 +10,6 @@ import 'package:isnad_worker/features/home/domain/use_case/get_home_trips_use_ca
 
 part 'trips_history_state.dart';
 
-/// Same `GET /logistics/driver-app/trips` endpoint as home, with `Scope=history`.
 class TripsHistoryCubit extends Cubit<TripsHistoryState> {
   TripsHistoryCubit() : super(TripsHistoryLoading());
 
@@ -24,7 +23,6 @@ class TripsHistoryCubit extends Cubit<TripsHistoryState> {
 
   bool get isLoadingMore => state is TripsHistoryLoadingMore;
 
-  /// Re-fetches the first page with [text] as the `Filter` once typing pauses.
   void search(String text) {
     _searchTimer?.cancel();
     _searchTimer = Timer(_searchDebounce, () {
@@ -33,6 +31,11 @@ class TripsHistoryCubit extends Cubit<TripsHistoryState> {
       filter = newFilter;
       getTrips();
     });
+  }
+
+  void clearSearch() {
+    _searchTimer?.cancel();
+    filter = '';
   }
 
   Future<void> getTrips() async {
@@ -45,7 +48,7 @@ class TripsHistoryCubit extends Cubit<TripsHistoryState> {
         maxResultCount: _pageSize,
       ),
     );
-    // A newer search started while this one was in flight.
+
     if (isClosed || requestFilter != filter) return;
 
     result.fold((error) => emit(TripsHistoryError(error.errMessage)), (trips) {

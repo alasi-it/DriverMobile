@@ -14,12 +14,17 @@ String REGISTER_URL = '$BASE_URL/Authentication/CustomerRegister';
 String FORGET_PASSWORD_URL = '$BASE_URL/Authentication/ForgotPassword';
 
 String SOCIAL_LOGIN_URL = '$BASE_URL/Authentication/ExternalLogin';
-String UPDATE_PROFILE_URL = '$BASE_URL/Account/Profile';
-String UPDATE_PROFILE_IMAGE_URL = '$BASE_URL/Account/Profile/ProfilePicture';
+String UPDATE_PROFILE_URL = '$BASE_URL/logistics/driver-app/me';
+String UPDATE_PROFILE_IMAGE_URL =
+    '$BASE_URL/logistics/driver-app/me/profile-photo';
 String SEND_OTP_URL = '$BASE_URL/Authentication/SendOTP';
 String CHECK_OTP_URL = '$BASE_URL/Authentication/CheckOTP';
 String CONFIRM_FORGET_PASSWORD =
     '$BASE_URL/Authentication/ConfirmForgotPassword';
+
+String get NOTIFICATION_LIST_URL => '$BASE_URL/NotificationCenter/list';
+String get NOTIFICATION_READ_URL =>
+    '$BASE_URL/NotificationCenter/ReadNotification';
 String PROFILE_URL = '$BASE_URL/logistics/driver-app/me';
 String DRIVER_TRIPS_URL = '$BASE_URL/logistics/driver-app/trips';
 String DRIVER_TRIPS_COUNTERS_URL =

@@ -10,11 +10,13 @@ class ProfileInfoItemWidget extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.value,
+    this.valueMaxLines = 1,
   });
 
   final String icon;
   final String title;
   final String value;
+  final int valueMaxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +46,7 @@ class ProfileInfoItemWidget extends StatelessWidget {
             style: AppTextStyles.font14Medium.copyWith(
               color: AppColors.typographySubtitle,
             ),
-            maxLines: 1,
+            maxLines: valueMaxLines,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.end,
           ),

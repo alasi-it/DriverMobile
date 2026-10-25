@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,12 +14,30 @@ class HomeTripsCubit extends Cubit<HomeTripsState> {
   HomeTripsCubit() : super(HomeTripsLoading());
 
   static const int _pageSize = 10;
+  static const Duration _searchDebounce = Duration(milliseconds: 500);
 
   List<HomeTripModel> trips = [];
   bool hasMore = true;
+  String filter = '';
   HomeTripScope _scope = HomeTripScope.active;
+  Timer? _searchTimer;
 
   bool get isLoadingMore => state is HomeTripsLoadingMore;
+
+  void search(String text) {
+    _searchTimer?.cancel();
+    _searchTimer = Timer(_searchDebounce, () {
+      final newFilter = text.trim();
+      if (newFilter == filter) return;
+      filter = newFilter;
+      getTrips(scope: _scope, forceRefresh: true);
+    });
+  }
+
+  void clearSearch() {
+    _searchTimer?.cancel();
+    filter = '';
+  }
 
   Future<void> getTrips({
     HomeTripScope scope = HomeTripScope.active,
@@ -26,10 +46,17 @@ class HomeTripsCubit extends Cubit<HomeTripsState> {
     if (!forceRefresh && scope == _scope && trips.isNotEmpty) return;
 
     _scope = scope;
+    final requestFilter = filter;
     emit(HomeTripsLoading());
     final result = await sl<GetHomeTripsUseCase>()(
-      GetHomeTripsUseCaseParams(scope: scope, maxResultCount: _pageSize),
+      GetHomeTripsUseCaseParams(
+        scope: scope,
+        filter: requestFilter,
+        maxResultCount: _pageSize,
+      ),
     );
+
+    if (isClosed || requestFilter != filter) return;
 
     result.fold((error) => emit(HomeTripsError(error.errMessage)), (trips) {
       this.trips = trips;
@@ -41,14 +68,17 @@ class HomeTripsCubit extends Cubit<HomeTripsState> {
   Future<void> loadMore() async {
     if (!hasMore || state is HomeTripsLoading || isLoadingMore) return;
 
+    final requestFilter = filter;
     emit(HomeTripsLoadingMore());
     final result = await sl<GetHomeTripsUseCase>()(
       GetHomeTripsUseCaseParams(
         scope: _scope,
+        filter: requestFilter,
         skipCount: trips.length,
         maxResultCount: _pageSize,
       ),
     );
+    if (isClosed || requestFilter != filter) return;
 
     result.fold((error) => emit(HomeTripsLoadMoreError(error.errMessage)), (
       newTrips,
@@ -57,5 +87,11 @@ class HomeTripsCubit extends Cubit<HomeTripsState> {
       hasMore = newTrips.length >= _pageSize;
       emit(HomeTripsLoaded(trips));
     });
+  }
+
+  @override
+  Future<void> close() {
+    _searchTimer?.cancel();
+    return super.close();
   }
 }

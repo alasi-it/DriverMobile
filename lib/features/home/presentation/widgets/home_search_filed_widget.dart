@@ -10,8 +10,15 @@ import 'package:isnad_worker/core/utils/widgets/fields/custom_field_text.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 
 class HomeSearchFiledWidget extends StatelessWidget {
-  const HomeSearchFiledWidget({super.key, this.enabled = false});
+  const HomeSearchFiledWidget({
+    super.key,
+    this.enabled = false,
+    this.controller,
+    this.onChanged,
+  });
   final bool enabled;
+  final TextEditingController? controller;
+  final Function(String)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +38,9 @@ class HomeSearchFiledWidget extends StatelessWidget {
           ),
         ),
         child: CustomFieldText(
-          enabled: false,
+          // enabled: false,
+          controller: controller,
+          onChanged: onChanged,
           borderColor: Colors.transparent,
 
           hintText: 'home.search'.tr(),

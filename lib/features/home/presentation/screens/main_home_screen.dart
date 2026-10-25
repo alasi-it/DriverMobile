@@ -4,7 +4,7 @@ import 'package:isnad_worker/core/network/local/notifications/notification_navig
 import 'package:isnad_worker/core/utils/dialogs/exit_app_sheet.dart';
 import 'package:isnad_worker/features/home/presentation/screens/home_screen.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/nav_bar.dart';
-import 'package:isnad_worker/features/profile/manager/profile_cubit/profile_cubit.dart';
+import 'package:isnad_worker/features/profile/presentation/manager/profile_cubit/profile_cubit.dart';
 import 'package:isnad_worker/features/profile/presentation/screens/profile_screen/profile_screen.dart';
 import 'package:isnad_worker/features/trips_history/presentation/screens/trips_histrory_screen.dart';
 

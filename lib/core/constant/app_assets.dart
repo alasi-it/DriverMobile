@@ -59,6 +59,10 @@ class AppIcons {
   static String plateIcon = '$_icons/solar_plate-linear.svg';
   static String vehicleModelIcon = '$_icons/mingcute_car-line.svg';
   static String vehicleColorIcon = '$_icons/fluent_color-20-regular.svg';
+  static String vehicleCapacityIcon = '$_icons/capacity.svg';
+  static String vehicleTypeIcon = '$_icons/vehicle_type.svg';
+  static String vehicleStatusIcon = '$_icons/vehicle_status.svg';
+  static String calendarTickIcon = '$_icons/calendar_tick.svg';
   static String navProfile = '$_icons/nav_pro.svg';
   static String navHome = '$_icons/nav_home.svg';
   static String navTrip = '$_icons/nav_trip.svg';

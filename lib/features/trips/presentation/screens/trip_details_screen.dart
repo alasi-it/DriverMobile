@@ -10,6 +10,7 @@ import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
 import 'package:isnad_worker/core/utils/enums/vehicle_category_enum.dart';
+import 'package:isnad_worker/core/utils/helper/date_time_helper.dart';
 import 'package:isnad_worker/core/utils/widgets/buttons/custom_button.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_bottom_navigation_bar.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/custom_app_bar.dart';
@@ -19,7 +20,7 @@ import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_details_model.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_location_model.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_model.dart';
-import 'package:isnad_worker/features/trips/manager/trip_details_cubit/trip_details_cubit.dart';
+import 'package:isnad_worker/features/trips/presentation/manager/trip_details_cubit/trip_details_cubit.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/delivery_confirmation_sheet_widget.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/transfer_request_card_widget.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/trip_schedule_summary_card.dart';
@@ -32,10 +33,11 @@ class TripDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => TripDetailsCubit(tripId: tripId)..getTripDetails(),
+      create: (_) => TripDetailsCubit()..getTripDetails(tripId),
       child: BlocBuilder<TripDetailsCubit, TripDetailsState>(
         builder: (context, state) {
-          final trip = state is TripDetailsLoaded ? state.trip : null;
+          final cubit = context.read<TripDetailsCubit>();
+          final trip = cubit.tripDetailsModel;
 
           return Scaffold(
             bottomNavigationBar: trip != null && trip.canStart
@@ -67,31 +69,30 @@ class TripDetailsScreen extends StatelessWidget {
                 ],
               ),
             ),
-            body: _buildBody(context, state),
+            body: _buildBody(cubit, state),
           );
         },
       ),
     );
   }
 
-  Widget _buildBody(BuildContext context, TripDetailsState state) {
-    if (state is TripDetailsLoaded) {
-      return _TripDetailsBody(trip: state.trip);
+  Widget _buildBody(TripDetailsCubit cubit, TripDetailsState state) {
+    if (state is TripDetailsLoading) {
+      return Skeletonizer(
+        ignorePointers: true,
+        child: _TripDetailsBody(trip: _skeletonTrip),
+      );
     } else if (state is TripDetailsError) {
       return Center(
         child: ErrorWidgetWithMsg(
           msg: state.message,
-          onRetry: context.read<TripDetailsCubit>().getTripDetails,
+          onRetry: () => cubit.getTripDetails(tripId),
         ),
       );
     }
-    return Skeletonizer(
-      ignorePointers: true,
-      child: _TripDetailsBody(trip: _skeletonTrip),
-    );
+    return _TripDetailsBody(trip: cubit.tripDetailsModel!);
   }
 
-  /// Placeholder trip rendered under [Skeletonizer] while the details load.
   static final TripDetailsModel _skeletonTrip = TripDetailsModel(
     id: '',
     tripNumber: 'TRIP-0000-000000',
@@ -147,12 +148,14 @@ class _TripDetailsBody extends StatelessWidget {
         spacing: 16.h,
         children: [
           TripScheduleSummaryCard(
-            scheduledDateLabel: scheduledStart == null
-                ? '-'
-                : DateFormat('dd MMMM, yyyy', locale).format(scheduledStart),
-            scheduledTimeLabel: scheduledStart == null
-                ? '-'
-                : DateFormat('hh:mm a', locale).format(scheduledStart),
+            scheduledDateLabel: DateTimeHelper.formatDate(
+              scheduledStart,
+              locale,
+            ),
+            scheduledTimeLabel: DateTimeHelper.formatTime(
+              scheduledStart,
+              locale,
+            ),
             assignedVehicleLabel: _vehicleLabel(trip.vehicle),
             totalPassengersLabel: 'trips.passengers_count'.tr(
               namedArgs: {'count': passengers},

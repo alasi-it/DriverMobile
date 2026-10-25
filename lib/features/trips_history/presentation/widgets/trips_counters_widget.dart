@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/statpill_widget.dart';
-import 'package:isnad_worker/features/trips_history/manager/trips_counters_cubit/trips_counters_cubit.dart';
+import 'package:isnad_worker/features/trips_history/presentation/manager/trips_counters_cubit/trips_counters_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 /// Completed / partially completed / cancelled counters of the history trips.

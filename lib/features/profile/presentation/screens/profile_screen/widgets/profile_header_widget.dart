@@ -16,6 +16,7 @@ class ProfileHeaderWidget extends StatelessWidget {
     required this.name,
     required this.phone,
     this.imageUrl,
+    this.fileId,
     this.fileImage,
     this.onImageChanged,
   });
@@ -23,6 +24,7 @@ class ProfileHeaderWidget extends StatelessWidget {
   final String name;
   final String phone;
   final String? imageUrl;
+  final String? fileId;
   final File? fileImage;
   final Function(File image)? onImageChanged;
 
@@ -87,7 +89,11 @@ class ProfileHeaderWidget extends StatelessWidget {
                         width: 120.w,
                         height: 120.h,
                       )
-                    : CachedImageWidget(imageUrl: imageUrl ?? ''),
+                    : CachedImageWidget(
+                        key: ValueKey(fileId),
+                        fileId: fileId,
+                        imageUrl: imageUrl ?? '',
+                      ),
               ),
             ),
 

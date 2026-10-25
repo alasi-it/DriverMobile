@@ -4,6 +4,7 @@ import 'package:isnad_worker/core/network/local/network_info.dart';
 import 'package:isnad_worker/core/network/remote/apis/hanlders/repo_impl_callhandler.dart';
 import 'package:isnad_worker/core/services/social_auth_service.dart';
 import 'package:isnad_worker/features/profile/data/data_source/profile_remote_data_source.dart';
+import 'package:isnad_worker/features/profile/data/model/driver_document_model.dart';
 import 'package:isnad_worker/features/profile/data/model/profile_model/profile_model.dart';
 import 'package:isnad_worker/features/profile/domain/repo/profile_repo.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/change_password_use_case.dart';
@@ -48,12 +49,14 @@ class ProfileRepoImp implements ProfileRepo {
   }
 
   @override
-  Future<Either<Failure, ProfileModel>> updateProfileImage(
+  Future<Either<Failure, DriverDocumentModel>> updateProfileImage(
     UpdateImageUseCaseParams params,
   ) async {
-    return await RepoImplCallHandler<ProfileModel>(networkInfo)(() async {
-      return await profileRemoteDataSource.updateProfileImage(params);
-    });
+    return await RepoImplCallHandler<DriverDocumentModel>(networkInfo)(
+      () async {
+        return await profileRemoteDataSource.updateProfileImage(params);
+      },
+    );
   }
 
   @override

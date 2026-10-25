@@ -68,6 +68,7 @@
       "register_here": "تسجيل هنا",
       "id": "رقم الهوية",
       "not_allowed": "هذا الحساب غير مصرح له بالدخول",
+      "not_driver": "هذا الحساب ليس حساب سائق",
       "login_with_email": "تسجيل الدخول بالبريد الإلكتروني",
       "login_with_phone": "تسجيل الدخول برقم الجوال"
     },
@@ -178,7 +179,9 @@
     "service_all": "الكل",
     "recruitingـworkers": "استقدام العمالة",
     "no_trips": "لا توجد رحلات نشطة حالياً",
+    "no_search_results": "لا توجد رحلات مطابقة للبحث",
     "retry": "إعادة المحاولة",
+    "profile_error": "تعذّر تحميل بيانات الملف الشخصي، يُرجى المحاولة مرة أخرى.",
     "trip_card": {
       "requests": "طلبات",
       "passengers": "راكب",
@@ -318,6 +321,16 @@
     "brand_model": "الماركة والموديل",
     "vehicle_color": "اللون",
     "vehicle_capacity": "السعة",
+    "vehicle_type": "نوع المركبة",
+    "model_year": "سنة الصنع",
+    "vehicle_status": "حالة المركبة",
+    "assigned_since": "تاريخ التخصيص",
+    "vehicle_statuses": {
+      "active": "نشطة",
+      "inactive": "غير نشطة",
+      "maintenance": "تحت الصيانة",
+      "outOfService": "خارج الخدمة"
+    },
     "Camera": "الكاميرا",
     "Gallery": "المعرض",
     "Change_Profile_Photo": "تغيير صورة الملف الشخصي",
@@ -364,7 +377,36 @@
     "light_mode": "فاتح",
     "dark_mode": "داكن",
     "update_theme": "تحديث",
-    "app_settings": "إعدادات التطبيق"
+    "app_settings": "إعدادات التطبيق",
+    "user_name": "اسم المستخدم",
+    "branch": "الفرع",
+    "driver_status": "حالة السائق",
+    "license_number": "رقم الرخصة",
+    "license_status": "حالة الرخصة",
+    "license_expiry_date": "تاريخ انتهاء الرخصة",
+    "shift": "الوردية",
+    "shift_time": "مواعيد الوردية",
+    "working_days": "أيام العمل",
+    "driver_statuses": {
+      "available": "متاح",
+      "onTrip": "في رحلة",
+      "offline": "غير متصل"
+    },
+    "license_statuses": {
+      "active": "سارية",
+      "expired": "منتهية",
+      "suspended": "موقوفة"
+    },
+    "days": {
+      "saturday": "السبت",
+      "sunday": "الأحد",
+      "monday": "الاثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس",
+      "friday": "الجمعة"
+    }
+
   },
   "contact_us": {
     "send": "إرسال",

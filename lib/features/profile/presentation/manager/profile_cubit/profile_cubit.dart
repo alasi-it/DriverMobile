@@ -4,8 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:isnad_worker/core/usecase/usecase.dart';
 import 'package:isnad_worker/core/utils/service_locator/service_locator.dart';
-import 'package:isnad_worker/features/auth/data/model/login_model/address_model.dart';
-import 'package:isnad_worker/features/auth/data/model/login_model/contact_model.dart';
+import 'package:isnad_worker/features/profile/data/model/driver_document_model.dart';
 import 'package:isnad_worker/features/profile/data/model/profile_model/profile_model.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/change_password_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/contact_us_use_case.dart';
@@ -35,32 +34,18 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   Future<void> updateProfile({
-    String? userId,
-    String? name,
+    String? fullName,
+    String? mobileCountryCode,
+    String? mobileNumber,
     String? email,
-    String? phoneNumber,
-    String? identityNumber,
-    String? gender,
-    File? profilePicture,
-    List<AddressModel>? addresses,
-
-    List<ContactModel>? contact,
-
-    String? dateOfBirth,
   }) async {
     emit(UpdateProfileLoadingState());
     final result = await sl<UpdateProfileUseCase>()(
       UpdateProfileUseCaseParams(
-        userId: userId,
-        nameAr: name,
+        fullName: fullName,
+        mobileCountryCode: mobileCountryCode,
+        mobileNumber: mobileNumber,
         email: email,
-        phoneNumber: phoneNumber,
-        gender: gender,
-        dateOfBirth: dateOfBirth,
-        profilePicture: profilePicture,
-        identityNumber: identityNumber,
-        addresses: addresses,
-        contact: contact,
       ),
     );
 
@@ -87,8 +72,8 @@ class ProfileCubit extends Cubit<ProfileState> {
         emit(UpdateImageProfileErrorState(error.errMessage));
       },
       (model) {
-        getProfile();
         emit(UpdateImageProfileSuccessState(model));
+        getProfile();
       },
     );
   }
