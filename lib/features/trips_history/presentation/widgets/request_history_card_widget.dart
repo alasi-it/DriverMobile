@@ -3,106 +3,97 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
+import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
+import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
 import 'package:isnad_worker/core/utils/widgets/cards/request_route_card_widgets.dart';
 import 'package:isnad_worker/core/utils/widgets/images/cached_image_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
-import 'package:isnad_worker/features/trips/data/models/transfer_request_model.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_model.dart';
 
 class RequestHistoryCardWidget extends StatelessWidget {
   const RequestHistoryCardWidget({
     super.key,
-    required this.orderId,
-    required this.sequenceNumber,
-    required this.subtitleLabel,
-    required this.status,
-    required this.pickupLocationName,
-    required this.pickupContactName,
-    required this.pickupContactPhone,
-    required this.destinationLocationName,
-    required this.destinationContactName,
-    required this.destinationContactPhone,
-    this.specialInstructions,
+    required this.stop,
     this.otpVerified = false,
     this.proofImageUrl,
     this.deliveryNotes,
   });
 
-  final String orderId;
-  final int sequenceNumber;
-  final String subtitleLabel;
-  final TransferRequestStatus status;
-  final String pickupLocationName;
-  final String pickupContactName;
-  final String pickupContactPhone;
-  final String destinationLocationName;
-  final String destinationContactName;
-  final String destinationContactPhone;
-  final String? specialInstructions;
+  final TripStopModel stop;
   final bool otpVerified;
   final String? proofImageUrl;
   final String? deliveryNotes;
 
+  bool get _hasProofOfDelivery => otpVerified || proofImageUrl != null;
+
   @override
   Widget build(BuildContext context) {
+    final pickup = stop.pickup;
+    final destination = stop.destination;
+    final specialInstructions = stop.specialInstructions;
+    final passengers = 'trips.passengers_count'.tr(
+      namedArgs: {'count': '${stop.numberOfPassengers}'},
+    );
+
     return AppContainer(
       padding: EdgeInsets.all(16.w),
       borderRadius: BorderRadius.circular(20.r),
       border: BorderDirectional(
-        start: BorderSide(color: status.color, width: 4.w),
+        start: BorderSide(color: stop.status.color, width: 4.w),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           RequestCardHeader(
-            orderId: orderId,
-            sequenceNumber: sequenceNumber,
-            subtitleLabel: subtitleLabel,
-            badgeColor: status.color,
-            badgeLabelKey: status.labelKey,
+            orderId: stop.requestNumber,
+            sequenceNumber: stop.sequence,
+            subtitleLabel: '${stop.requestType.labelKey.tr()} : $passengers',
+            badgeColor: stop.status.color,
+            badgeLabelKey: stop.status.labelKey,
           ),
           SizedBox(height: 16.h),
           Divider(height: 1.h, color: AppColors.divider),
           SizedBox(height: 16.h),
           RouteAddressesRow(
-            pickupLocationName: pickupLocationName,
-            destinationLocationName: destinationLocationName,
+            pickupLocationName: pickup?.locationName ?? '-',
+            destinationLocationName: destination?.locationName ?? '-',
           ),
           SizedBox(height: 16.h),
           const RouteConnector(),
           SizedBox(height: 16.h),
           RouteContactsRow(
-            pickupContactName: pickupContactName,
-            pickupContactPhone: pickupContactPhone,
-            destinationContactName: destinationContactName,
-            destinationContactPhone: destinationContactPhone,
+            pickupContactName: pickup?.contactName ?? '-',
+            pickupContactPhone: pickup?.contactNumber ?? '-',
+            destinationContactName: destination?.contactName ?? '-',
+            destinationContactPhone: destination?.contactNumber ?? '-',
           ),
-          if (specialInstructions != null) ...[
+          if (specialInstructions != null &&
+              specialInstructions.isNotEmpty) ...[
             SizedBox(height: 16.h),
-            _SpecialInstructions(text: specialInstructions!),
-            SizedBox(height: 16.h),
+            _SpecialInstructions(text: specialInstructions),
           ],
-
-          AppContainer(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-            width: double.infinity,
-            color: AppColors.neutralSurface,
-            borderRadius: BorderRadius.circular(8.r),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (otpVerified || proofImageUrl != null) ...[
-                  _ProofOfDelivery(
-                    otpVerified: otpVerified,
-                    proofImageUrl: proofImageUrl,
-                  ),
+          if (_hasProofOfDelivery || deliveryNotes != null) ...[
+            SizedBox(height: 16.h),
+            AppContainer(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+              width: double.infinity,
+              color: AppColors.neutralSurface,
+              borderRadius: BorderRadius.circular(8.r),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 16.h,
+                children: [
+                  if (_hasProofOfDelivery)
+                    _ProofOfDelivery(
+                      otpVerified: otpVerified,
+                      proofImageUrl: proofImageUrl,
+                    ),
+                  if (deliveryNotes != null)
+                    _DeliveryNotes(text: deliveryNotes!),
                 ],
-                if (deliveryNotes != null) ...[
-                  SizedBox(height: 16.h),
-                  _DeliveryNotes(text: deliveryNotes!),
-                ],
-              ],
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );

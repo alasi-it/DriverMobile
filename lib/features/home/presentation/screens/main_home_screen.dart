@@ -18,8 +18,9 @@ class MainHomeScreen extends StatefulWidget {
 
 class _MainHomeScreenState extends State<MainHomeScreen> {
   int _selectedIndex = 0;
+
+  @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _selectedIndex = widget.initialIndex ?? 0;
     // if (!AuthGuard.isGuest()) {

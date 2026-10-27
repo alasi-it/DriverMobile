@@ -65,14 +65,12 @@ class TripsHistoryWidget extends StatelessWidget {
               ),
             );
           } else if (cubit.trips.isEmpty) {
-            return SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: CustomEmpty(
-                image: AppImages.noTrip,
-                text: cubit.filter.isEmpty
-                    ? 'trips_history.no_trips'.tr()
-                    : 'trips_history.no_search_results'.tr(),
-              ),
+            return CustomEmpty(
+              scrollable: true,
+              image: AppImages.noTrip,
+              text: cubit.filter.isEmpty
+                  ? 'trips_history.no_trips'.tr()
+                  : 'trips_history.no_search_results'.tr(),
             );
           }
           return TripsHistoryListView(

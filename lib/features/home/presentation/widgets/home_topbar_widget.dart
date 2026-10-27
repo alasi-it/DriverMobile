@@ -12,6 +12,7 @@ import 'package:isnad_worker/core/utils/widgets/images/cached_image_widget.dart'
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 import 'package:isnad_worker/features/home/presentation/manager/home_trips_cubit/home_trips_cubit.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/home_search_filed_widget.dart';
+import 'package:isnad_worker/features/notification/presentation/manager/unread_notifications_count_cubit.dart';
 import 'package:isnad_worker/features/notification/presentation/screens/notification_screen.dart';
 import 'package:isnad_worker/features/profile/presentation/manager/profile_cubit/profile_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -38,63 +39,13 @@ class HomeTopBarWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              BlocConsumer<ProfileCubit, ProfileState>(
-                listener: (context, state) {
-                  // TODO: implement listener
-                },
-                builder: (context, state) {
-                  if (state is GetProfileLoadingState) {
-                    return Skeletonizer(
-                      ignorePointers: true,
-
-                      child: _TopBarWidget(
-                        image: AppImages.defaultImage,
-                        fullName: '',
-                      ),
-                    );
-                  } else if (state is GetProfileErrorState) {
-                    return Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'home.profile_error'.tr(),
-                            style: AppTextStyles.font13Regular,
-                          ),
-                          SizedBox(height: 12),
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.transparent,
-                            ),
-                            onPressed: () {
-                              context.read<ProfileCubit>().getProfile();
-                            },
-                            child: Text(
-                              'home.retry'.tr(),
-
-                              style: AppTextStyles.font13Regular,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  } else {
-                    var model = context.read<ProfileCubit>().userModel;
-
-                    return _TopBarWidget(
-                      image: AppImages.defaultImage,
-                      fullName: model.fullName ?? '',
-                    );
-                    // return _TopBarWidget(
-                    //   image: (model.profilePicture?.isNotEmpty ?? false)
-                    //       ? model.profilePicture!
-                    //       : AppImages.defaultImage,
-                    //   fullName: model.name ?? '',
-                    // );
-                  }
-                },
+              Row(
+                spacing: 6.w,
+                children: const [
+                  Expanded(child: _ProfileGreetingWidget()),
+                  _NotificationBellWidget(),
+                ],
               ),
-
               SizedBox(height: 16.h),
               HomeSearchFiledWidget(
                 controller: searchController,
@@ -108,25 +59,51 @@ class HomeTopBarWidget extends StatelessWidget {
   }
 }
 
-class _TopBarWidget extends StatelessWidget {
-  const _TopBarWidget({required this.fullName, required this.image});
+/// Avatar and greeting of the logged-in driver.
+class _ProfileGreetingWidget extends StatelessWidget {
+  const _ProfileGreetingWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        final cubit = context.read<ProfileCubit>();
+        if (state is GetProfileErrorState) {
+          return _ProfileErrorWidget(onRetry: cubit.getProfile);
+        }
+        final model = cubit.userModel;
+        return Skeletonizer(
+          enabled: state is GetProfileLoadingState,
+          ignorePointers: true,
+          child: _GreetingWidget(
+            fullName: model.fullName ?? '',
+            photoFileId: model.profilePhotoFileId,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _GreetingWidget extends StatelessWidget {
+  const _GreetingWidget({required this.fullName, this.photoFileId});
+
   final String fullName;
-  final String image;
+  final String? photoFileId;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       spacing: 6.w,
       children: [
-        GestureDetector(
-          onTap: () async {},
-          child: ClipOval(
-            child: CachedImageWidget(
-              imageUrl: image,
-              width: 48.w,
-              height: 48.w,
-              fit: BoxFit.cover,
-            ),
+        ClipOval(
+          child: CachedImageWidget(
+            key: ValueKey(photoFileId),
+            fileId: photoFileId,
+            imageUrl: AppImages.defaultImage,
+            width: 48.w,
+            height: 48.w,
+            fit: BoxFit.cover,
           ),
         ),
         Expanded(
@@ -135,9 +112,13 @@ class _TopBarWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'home.welcome_with_name'.tr(
-                  namedArgs: {'name': fullName ?? 'demo.user_first_name'.tr()},
-                ),
+                fullName.isEmpty
+                    ? 'home.welcome'.tr()
+                    : 'home.welcome_with_name'.tr(
+                        namedArgs: {'name': fullName},
+                      ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.font18Bold.copyWith(
                   color: AppColors.white,
                   height: 1.4,
@@ -155,42 +136,123 @@ class _TopBarWidget extends StatelessWidget {
             ],
           ),
         ),
-
-        const _NotificationBellWidget(),
       ],
     );
   }
 }
 
+/// Compact inline error: the shared error widget's illustration doesn't fit
+/// in the top bar.
+class _ProfileErrorWidget extends StatelessWidget {
+  const _ProfileErrorWidget({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8.h,
+      children: [
+        Text(
+          'home.profile_error'.tr(),
+          style: AppTextStyles.font13Regular.copyWith(color: AppColors.white),
+        ),
+        GestureDetector(
+          onTap: onRetry,
+          child: Text(
+            'home.retry'.tr(),
+            style: AppTextStyles.font13Bold.copyWith(
+              color: AppColors.white,
+              decoration: TextDecoration.underline,
+              decorationColor: AppColors.white,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Opens the notifications screen and shows the unread count badge, which is
+/// refreshed when the driver comes back.
 class _NotificationBellWidget extends StatelessWidget {
   const _NotificationBellWidget();
+
+  Future<void> _openNotifications(BuildContext context) async {
+    await AppNavigator.push(const NotificationScreen());
+    if (context.mounted) {
+      context.read<UnreadNotificationsCountCubit>().fetchUnreadCount();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        AppNavigator.push(NotificationScreen());
-      },
-      child: AppContainer(
-        padding: EdgeInsets.all(12.r),
-        boxShadow: [],
-        color: AppColors.notificationIconBackground,
-        shape: BoxShape.circle,
-        border: GradientBoxBorder(
-          width: .5.w,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-
-            colors: [Colors.white, Colors.transparent, Colors.white],
+      onTap: () => _openNotifications(context),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          AppContainer(
+            padding: EdgeInsets.all(12.r),
+            boxShadow: [],
+            color: AppColors.notificationIconBackground,
+            shape: BoxShape.circle,
+            border: GradientBoxBorder(
+              width: .5.w,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Colors.white, Colors.transparent, Colors.white],
+              ),
+            ),
+            child: SvgPicture.asset(
+              AppIcons.notificationBellIcon,
+              width: 24.w,
+              height: 24.h,
+            ),
           ),
-        ),
-        child: SvgPicture.asset(
-          AppIcons.notificationBellIcon,
-          width: 24.w,
-          height: 24.h,
-        ),
+          PositionedDirectional(
+            top: -2.h,
+            end: -2.w,
+            child: const _UnreadCountBadge(),
+          ),
+        ],
       ),
+    );
+  }
+}
+
+class _UnreadCountBadge extends StatelessWidget {
+  const _UnreadCountBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<
+      UnreadNotificationsCountCubit,
+      UnreadNotificationsCountState
+    >(
+      builder: (context, state) {
+        final count = state is UnreadNotificationsCountSuccessState
+            ? state.count
+            : 0;
+        if (count <= 0) return const SizedBox.shrink();
+
+        return Container(
+          padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.h),
+          constraints: BoxConstraints(minWidth: 18.w, minHeight: 18.w),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppColors.errorColor,
+            borderRadius: BorderRadius.circular(10.r),
+            border: Border.all(color: AppColors.white, width: 1.w),
+          ),
+          child: Text(
+            count > 99 ? '99+' : '$count',
+            style: AppTextStyles.font10Bold.copyWith(color: AppColors.white),
+          ),
+        );
+      },
     );
   }
 }

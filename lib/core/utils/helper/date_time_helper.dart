@@ -11,6 +11,10 @@ class DateTimeHelper {
   static String formatTime(DateTime? date, String locale) =>
       _format(date, 'hh:mm a', locale);
 
+  /// e.g. 04 August - 02:23 PM
+  static String formatDateTime(DateTime? date, String locale) =>
+      _format(date, 'dd MMMM - hh:mm a', locale);
+
   static String _format(DateTime? date, String pattern, String locale) {
     if (date == null) return _placeholder;
     return DateFormat(pattern, locale).format(date);

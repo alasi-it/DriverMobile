@@ -11,6 +11,7 @@ import 'package:isnad_worker/core/utils/widgets/status/error_widget_with_msg.dar
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
 import 'package:isnad_worker/features/home/presentation/manager/home_trips_cubit/home_trips_cubit.dart';
 import 'package:isnad_worker/features/home/presentation/widgets/home_trips_list_view.dart';
+import 'package:isnad_worker/features/notification/presentation/manager/unread_notifications_count_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 /// Loads the driver's trips and renders the loading, error, empty and
@@ -41,7 +42,10 @@ class HomeTripsWidget extends StatelessWidget {
         final cubit = context.read<HomeTripsCubit>();
         searchController.clear();
         cubit.clearSearch();
-        return cubit.getTrips(forceRefresh: true);
+        return Future.wait([
+          cubit.getTrips(forceRefresh: true),
+          context.read<UnreadNotificationsCountCubit>().fetchUnreadCount(),
+        ]);
       },
       child: BlocConsumer<HomeTripsCubit, HomeTripsState>(
         listener: (context, state) {
@@ -62,14 +66,12 @@ class HomeTripsWidget extends StatelessWidget {
               onRetry: () => cubit.getTrips(forceRefresh: true),
             );
           } else if (cubit.trips.isEmpty) {
-            return SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: CustomEmpty(
-                image: AppImages.noTrip,
-                text: cubit.filter.isEmpty
-                    ? 'home.no_trips'.tr()
-                    : 'home.no_search_results'.tr(),
-              ),
+            return CustomEmpty(
+              scrollable: true,
+              image: AppImages.noTrip,
+              text: cubit.filter.isEmpty
+                  ? 'home.no_trips'.tr()
+                  : 'home.no_search_results'.tr(),
             );
           }
           return HomeTripsListView(

@@ -1,53 +1,83 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
+import 'package:isnad_worker/core/utils/helper/date_time_helper.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/key_value_row.dart';
+import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_vehicle_model.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_details_model.dart';
 
 class TripSummaryCardWidget extends StatelessWidget {
-  const TripSummaryCardWidget({super.key});
+  const TripSummaryCardWidget({super.key, required this.trip});
+
+  final TripDetailsModel trip;
+
+  /// e.g. ABC 1234 - Toyota Hilux 2023
+  String _vehicleLabel(HomeTripVehicleModel? vehicle) {
+    if (vehicle == null) return '-';
+    final name = [
+      vehicle.make,
+      vehicle.model,
+      vehicle.modelYear?.toString(),
+    ].whereType<String>().where((part) => part.isNotEmpty).join(' ');
+    final label = [
+      vehicle.plateNumber ?? '',
+      name,
+    ].where((part) => part.isNotEmpty).join(' - ');
+    return label.isEmpty ? '-' : label;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.locale.languageCode;
+    final endedAt = trip.completedAt ?? trip.cancelledAt;
+
     return AppContainer(
       border: BorderDirectional(
-        start: BorderSide(color: AppColors.successForeground, width: 4.w),
+        start: BorderSide(color: trip.status.color, width: 4.w),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 16.h,
         children: [
-          Text('ملخص الرحلة', style: AppTextStyles.font16Bold),
+          Text(
+            'trips_history.summary.title'.tr(),
+            style: AppTextStyles.font16Bold,
+          ),
           KeyValueRowWidget(
-            title: 'الحالة النهائية',
-            value: 'مكتملة',
-            valueColor: AppColors.successForeground,
+            title: 'trips_history.summary.final_status'.tr(),
+            value: trip.status.labelKey.tr(),
+            valueColor: trip.status.color,
           ),
-          const KeyValueRowWidget(
-            title: 'موعد الجدول',
-            value: '04 أغسطس, 2026',
+          KeyValueRowWidget(
+            title: 'trips_history.summary.scheduled_date'.tr(),
+            value: DateTimeHelper.formatDate(trip.scheduledStart, locale),
           ),
-          const KeyValueRowWidget(title: 'وقت الجدول', value: '03:00 م'),
-          const KeyValueRowWidget(
-            title: 'موعد الانطلاق الفعلي',
-            value: '04 أغسطس, 2026',
+          KeyValueRowWidget(
+            title: 'trips_history.summary.scheduled_time'.tr(),
+            value: DateTimeHelper.formatTime(trip.scheduledStart, locale),
           ),
-          const KeyValueRowWidget(
-            title: 'وقت الانطلاق الفعلي',
-            value: '03:00 م',
+          KeyValueRowWidget(
+            title: 'trips_history.summary.actual_start_date'.tr(),
+            value: DateTimeHelper.formatDate(trip.actualStartAt, locale),
           ),
-          const KeyValueRowWidget(
-            title: 'موعد الاكتمال / الإلغاء',
-            value: '04 أغسطس, 2026',
+          KeyValueRowWidget(
+            title: 'trips_history.summary.actual_start_time'.tr(),
+            value: DateTimeHelper.formatTime(trip.actualStartAt, locale),
           ),
-          const KeyValueRowWidget(
-            title: 'وقت الاكتمال / الإلغاء',
-            value: '03:00 م',
+          KeyValueRowWidget(
+            title: 'trips_history.summary.end_date'.tr(),
+            value: DateTimeHelper.formatDate(endedAt, locale),
           ),
-          const KeyValueRowWidget(
-            title: 'تفاصيل المركبة',
-            value: 'أ ب ج 1234 - تويوتا هايلوكس 2023',
+          KeyValueRowWidget(
+            title: 'trips_history.summary.end_time'.tr(),
+            value: DateTimeHelper.formatTime(endedAt, locale),
+          ),
+          KeyValueRowWidget(
+            title: 'trips_history.summary.vehicle'.tr(),
+            value: _vehicleLabel(trip.vehicle),
           ),
         ],
       ),

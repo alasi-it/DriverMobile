@@ -274,7 +274,7 @@ class _loading extends StatelessWidget {
           ProfileHeaderWidget(
             name: 'Ahmed bin Abdulaziz',
             phone: '+966 50 123 4567',
-            imageUrl: 'assets/images/Profile Image.png',
+            imageUrl: AppImages.defaultImage,
             onImageChanged: (File image) {},
           ),
           24.verticalSpace,

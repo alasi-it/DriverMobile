@@ -290,11 +290,27 @@
         "partially_completed": "مكتملة جزئيًا",
         "cancelled": "ملغاة"
       }
+    },
+    "summary": {
+      "title": "ملخص الرحلة",
+      "final_status": "الحالة النهائية",
+      "scheduled_date": "موعد الجدول",
+      "scheduled_time": "وقت الجدول",
+      "actual_start_date": "موعد الانطلاق الفعلي",
+      "actual_start_time": "وقت الانطلاق الفعلي",
+      "end_date": "موعد الاكتمال / الإلغاء",
+      "end_time": "وقت الاكتمال / الإلغاء",
+      "vehicle": "تفاصيل المركبة"
     }
   },
   "notifications": {
     "title": "الإشعارات",
-    "mark_as_read": "تمييز كمقروءة"
+    "mark_as_read": "تمييز كمقروءة",
+    "no_notification": "لا توجد إشعارات",
+    "view_trip": "عرض الرحلة",
+    "close": "إغلاق",
+    "channel_description": "قناة الإشعارات الرئيسية",
+    "new_notification": "إشعار جديد"
   },
   "profile": {
     "logout": "تسجيل الخروج",

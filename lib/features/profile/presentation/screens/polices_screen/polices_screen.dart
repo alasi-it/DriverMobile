@@ -1,160 +1,197 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/custom_app_bar.dart';
+import 'package:isnad_worker/core/utils/widgets/status/error_widget_with_msg.dart';
+import 'package:isnad_worker/features/profile/data/model/localized_text_model.dart';
+import 'package:isnad_worker/features/profile/data/model/policy_section_model.dart';
+import 'package:isnad_worker/features/profile/presentation/manager/policies_cubit/policies_cubit.dart';
 
-class PoliciesScreen extends StatefulWidget {
+/// Renders the privacy policy loaded from `assets/data/policies.json`
+/// in the current app language.
+class PoliciesScreen extends StatelessWidget {
   const PoliciesScreen({super.key});
 
   @override
-  State<PoliciesScreen> createState() => _PoliciesScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => PoliciesCubit()..getPolicies(),
+      child: Scaffold(
+        appBar: CustomAppBar(title: 'profile.polices'.tr()),
+        body: BlocBuilder<PoliciesCubit, PoliciesState>(
+          builder: (context, state) {
+            if (state is PoliciesLoading) {
+              return Center(
+                child: CircularProgressIndicator(color: AppColors.primary),
+              );
+            } else if (state is PoliciesError) {
+              return Center(
+                child: ErrorWidgetWithMsg(
+                  msg: state.message,
+                  onRetry: context.read<PoliciesCubit>().getPolicies,
+                ),
+              );
+            }
+            return _PolicyBody(policy: (state as PoliciesLoaded).policy);
+          },
+        ),
+      ),
+    );
+  }
 }
 
-class _PoliciesScreenState extends State<PoliciesScreen> {
-  final List<Map<String, dynamic>> sections = [
-    {
-      'header': 'حقوق وواجبات العامل',
-      'lists': [
-        {
-          'title': 'واجبات عامل الخدمة المنزلية',
-          'bullets': [
-            'أن يؤدي العمل المتقن عليه وأن يدخل في ذلك عائلة الشخص المعتاد.',
-            'أن يشرح أوامر صاحب العمل والأسرة المتعلقة به بتنفيذ العمل المتقن عليه.',
-            'أن يحافظ على ممتلكات صاحب العمل وأفراد أسرته، ألا يؤدي أضرار للسيرة بسبب الأطفال وكبار السن.',
-            'أن يتقيد بالزي والفي المنزل، إلا يطلع على أشياء العمل أو بسبه والحتياجات المتعلقة به.',
-            'ألا يقبض العمل أو يترك الخدمة دون سبب مشروع، ألا يعمل لحساب الخاص.',
-            'ألا يبس كارثة صاحب العمل وأفراد أسرته، وألا يدخم الدين الباشي والمتطمة المعمول بها في نهابته والتجديد.',
-          ],
-        },
-        {
-          'title':
-              'عقوبات العامل المخالف لالئحة عمال الخدمة المنزلية ومن في حكمه',
-          'bullets': [
-            'غرامــة ماليــة ال تزيــد علــى ألفــي ريــال، أو بمنعــه مــن العمــل  فــي المملكــة نهائي ًّ ــا، أو بهمــا معــا ً .'
-                'تتعــدد الغرامــات بتعــدد المخالفــات المثبتــة علــى عامــل  الخدمــة المزليــة.',
-            'ويتحمــل عامــل الخدمــة المزليــة المخالــف تكاليــف عودتــه  إلــى بلــده، فــإن لــم يكــن لديــه مســتحقات ماليــة تفــي  بالغرامــات المقــررة عليــه، ي ُ رح ّ ــل إلــى بلــده علــى حســاب الدولة.',
-            'أن يحافــظ علــى األســرار الخاصــة بصاحــب العمــل وأفــراد األســرة واألشــخاص الذيــن فــي المــزل، الــي يطلــع عليهــا أثنــاء العمــل أو بســببه، وأال يفشــيها إلــى الغــر. ',
-            'أال يرفض العمل أو يرتك الخدمة دون سبب مشروع. أال يعمل لحسابه الخاص. ',
-            'أال يمس كرامة صاحب العمل وأفراد األسرة، وأال يتدخل فيما يخصهم.',
-            'أن يحــرتم الديــن اإلســامي، ويلــزم باألنظمــة المعمــول بهــا فــي المملكــة، وعــادات المجتمــع الســعودي وتقاليــده.',
-          ],
-        },
-      ],
-    },
-    {
-      'header': 'حقوق وواجبات صاحب العمل',
-      'lists': [
-        {
-          'title': 'واجبات صاحب العمل',
-          'bullets': [
-            'أن يؤدي العمل المتقن عليه وأن يدخل في ذلك عائلة الشخص المعتاد.',
-            'أن يشرح أوامر صاحب العمل والأسرة المتعلقة به بتنفيذ العمل المتقن عليه.',
-            'أن يحافظ على ممتلكات صاحب العمل وأفراد أسرته، ألا يؤدي أضرار للسيرة بسبب الأطفال وكبار السن.',
-          ],
-        },
-      ],
-    },
-  ];
+class _PolicyBody extends StatelessWidget {
+  const _PolicyBody({required this.policy});
+  final PrivacyPolicyModel policy;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(title: 'profile.polices'.tr()),
-      body: SingleChildScrollView(
-        padding: AppPadding.symmetric(),
+    final locale = context.locale.languageCode;
+
+    return SingleChildScrollView(
+      padding: AppPadding.symmetric(),
+      child: AppContainer(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppContainer(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-              child: ListView.separated(
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemBuilder: (context, sectionIndex) {
-                  final section = sections[sectionIndex];
-                  final lists = section['lists'] as List<Map<String, dynamic>>;
-
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        section['header']!,
-                        style: AppTextStyles.font20Bold.copyWith(
-                          color: AppColors.primaryTextStrong,
-                        ),
-                      ),
-                      SizedBox(height: 12.h),
-
-                      ListView.separated(
-                        physics: const NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        itemBuilder: (context, listIndex) {
-                          final list = lists[listIndex];
-                          final bullets = list['bullets'] as List<String>;
-
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                list['title']!,
-                                style: AppTextStyles.font14Medium,
-                              ),
-                              SizedBox(height: 8.h),
-
-                              ListView.builder(
-                                physics: const NeverScrollableScrollPhysics(),
-                                shrinkWrap: true,
-                                itemBuilder: (context, bulletIndex) {
-                                  return Padding(
-                                    padding: EdgeInsets.only(bottom: 8.h),
-                                    child: Row(
-                                      spacing: 4.w,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          width: 3.w,
-                                          height: 3.h,
-
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: AppColors.typographyHeading,
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Text(
-                                            bullets[bulletIndex],
-                                            style: AppTextStyles.font12Regular,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                                itemCount: bullets.length,
-                              ),
-                            ],
-                          );
-                        },
-                        separatorBuilder: (context, listIndex) =>
-                            SizedBox(height: 16.h),
-                        itemCount: lists.length,
-                      ),
-                    ],
-                  );
-                },
-                separatorBuilder: (context, sectionIndex) =>
-                    SizedBox(height: 20.h),
-                itemCount: sections.length,
+            Text(
+              policy.title.localized(locale),
+              style: AppTextStyles.font20Bold.copyWith(
+                color: AppColors.primaryTextStrong,
               ),
             ),
+            SizedBox(height: 4.h),
+            Text(
+              policy.lastUpdated.localized(locale),
+              style: AppTextStyles.font12Regular.copyWith(
+                color: AppColors.typographySubtitle,
+              ),
+            ),
+            for (final section in policy.sections) ...[
+              SizedBox(height: 20.h),
+              _PolicySection(section: section, locale: locale),
+            ],
           ],
         ),
       ),
+    );
+  }
+}
+
+class _PolicySection extends StatelessWidget {
+  const _PolicySection({required this.section, required this.locale});
+  final PolicySectionModel section;
+  final String locale;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          section.title.localized(locale),
+          style: AppTextStyles.font16Bold.copyWith(
+            color: AppColors.primaryTextStrong,
+          ),
+        ),
+        _Paragraphs(paragraphs: section.paragraphs, locale: locale),
+        for (final subsection in section.subsections) ...[
+          SizedBox(height: 12.h),
+          Text(
+            subsection.title.localized(locale),
+            style: AppTextStyles.font14Medium,
+          ),
+          _Paragraphs(paragraphs: subsection.paragraphs, locale: locale),
+          for (final bullet in subsection.bullets) ...[
+            SizedBox(height: 8.h),
+            _BulletText(child: _bulletText(bullet)),
+            for (final child in bullet.children) ...[
+              SizedBox(height: 6.h),
+              Padding(
+                padding: EdgeInsetsDirectional.only(start: 12.w),
+                child: _BulletText(
+                  child: Text(
+                    child.localized(locale),
+                    style: AppTextStyles.font12Regular,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ],
+      ],
+    );
+  }
+
+  /// Shows the bullet's label (if any) in bold before its text.
+  Widget _bulletText(PolicyBulletModel bullet) {
+    return Text.rich(
+      TextSpan(
+        style: AppTextStyles.font12Regular,
+        children: [
+          if (bullet.label != null)
+            TextSpan(
+              text: '${bullet.label!.localized(locale)}: ',
+              style: AppTextStyles.font12Bold,
+            ),
+          TextSpan(text: bullet.text.localized(locale)),
+        ],
+      ),
+    );
+  }
+}
+
+class _Paragraphs extends StatelessWidget {
+  const _Paragraphs({required this.paragraphs, required this.locale});
+  final List<LocalizedTextModel> paragraphs;
+  final String locale;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final paragraph in paragraphs) ...[
+          SizedBox(height: 8.h),
+          Text(
+            paragraph.localized(locale),
+            style: AppTextStyles.font12Regular,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _BulletText extends StatelessWidget {
+  const _BulletText({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      spacing: 6.w,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(top: 8.h),
+          child: Container(
+            width: 4.w,
+            height: 4.w,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.typographyHeading,
+            ),
+          ),
+        ),
+        Expanded(child: child),
+      ],
     );
   }
 }

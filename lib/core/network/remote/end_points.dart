@@ -30,7 +30,7 @@ String DRIVER_TRIPS_URL = '$BASE_URL/logistics/driver-app/trips';
 String DRIVER_TRIPS_COUNTERS_URL =
     '$BASE_URL/logistics/driver-app/trips/counters';
 String driverTripDetailsUrl(String tripId) => '$DRIVER_TRIPS_URL/$tripId';
-String CHANGE_PASSWORD_URL = '$BASE_URL/Account/ChangeUserPassword';
+String CHANGE_PASSWORD_URL = '$BASE_URL/me/change-password';
 String REFRESH_TOKEN_URL = '$BASE_URL/Authentication/RefreshToken';
 String SOCIAL_REGISTER_URL = '$BASE_URL/Authentication/ExternalRegister';
 //Core

@@ -34,3 +34,12 @@ class GetNotificationsFailureState extends GetNotificationsState {
   @override
   List<Object?> get props => [message];
 }
+
+class GetNotificationsLoadMoreFailureState extends GetNotificationsState {
+  final String message;
+
+  GetNotificationsLoadMoreFailureState(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}

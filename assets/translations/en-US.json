@@ -290,11 +290,27 @@
         "partially_completed": "Partially completed",
         "cancelled": "Cancelled"
       }
+    },
+    "summary": {
+      "title": "Trip summary",
+      "final_status": "Final status",
+      "scheduled_date": "Scheduled date",
+      "scheduled_time": "Scheduled time",
+      "actual_start_date": "Actual start date",
+      "actual_start_time": "Actual start time",
+      "end_date": "Completion / cancellation date",
+      "end_time": "Completion / cancellation time",
+      "vehicle": "Vehicle details"
     }
   },
   "notifications": {
     "title": "Notifications",
-    "mark_as_read": "Mark as read"
+    "mark_as_read": "Mark as read",
+    "no_notification": "No notifications yet",
+    "view_trip": "View trip",
+    "close": "Close",
+    "channel_description": "Main notification channel",
+    "new_notification": "New notification"
   },
   "profile": {
     "logout": "Log out",

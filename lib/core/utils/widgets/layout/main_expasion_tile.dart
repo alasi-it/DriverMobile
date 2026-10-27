@@ -10,12 +10,14 @@ class MainExpansionTile extends StatefulWidget {
   final Widget? leading;
   final Color backgroundColor;
   final bool initiallyExpanded;
+  final TextStyle? titleStyle;
 
   const MainExpansionTile({
     super.key,
     required this.title,
     this.children,
     this.enabled = true,
+    this.titleStyle,
     this.leading,
     this.backgroundColor = Colors.transparent,
     this.initiallyExpanded = false,
@@ -61,10 +63,12 @@ class _MainExpansionTileState extends State<MainExpansionTile> {
                       child: Text(
                         widget.title,
 
-                        style: TextStyle(
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style:
+                            widget.titleStyle ??
+                            TextStyle(
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w700,
+                            ),
                       ),
                     ),
                   AnimatedRotation(

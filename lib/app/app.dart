@@ -10,7 +10,6 @@ import 'package:isnad_worker/core/style/app_theme.dart';
 import 'package:isnad_worker/core/utils/controllers/locale/locale_cubit.dart';
 import 'package:isnad_worker/core/utils/controllers/theme/theme_cubit.dart';
 import 'package:isnad_worker/features/auth/presentation/manager/auth_cubit.dart';
-import 'package:isnad_worker/features/home/presentation/manager/home_trips_cubit/home_trips_cubit.dart';
 import 'package:isnad_worker/features/intro/splash/presentation/screens/splash_screen.dart';
 import 'package:isnad_worker/features/profile/presentation/manager/profile_cubit/profile_cubit.dart';
 
@@ -40,7 +39,6 @@ class MainApplication extends StatelessWidget {
               BlocProvider(create: (_) => LocaleCubit()),
               BlocProvider(create: (_) => AuthCubit()),
               BlocProvider(lazy: false, create: (_) => ProfileCubit()),
-              BlocProvider(create: (_) => HomeTripsCubit()..getTrips()),
               // BlocProvider(
               //   lazy: false,
               //   create: (_) => LookupsCubit()..loadAll(),

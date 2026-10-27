@@ -1,5 +1,6 @@
-import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isnad_worker/core/utils/helper/throttler.dart';
 import 'package:isnad_worker/core/utils/service_locator/service_locator.dart';
 import 'package:isnad_worker/features/notification/data/models/notification_model.dart';
 import 'package:isnad_worker/features/notification/domain/use_case/get_notifications_use_case.dart';
@@ -13,15 +14,14 @@ class GetNotificationsCubit extends Cubit<GetNotificationsState> {
   List<NotificationModel> notifications = [];
 
   final int _pageSize = 10;
+  static const Duration _loadMoreThrottle = Duration(milliseconds: 500);
+  final Throttler _loadMoreThrottler = Throttler(_loadMoreThrottle);
   bool hasMore = true;
   bool isLoadingMore = false;
 
   Future<void> fetchNotifications() async {
     if (notifications.isNotEmpty) return;
-    hasMore = true;
-    notifications = [];
-    emit(GetNotificationsLoadingState());
-    await _fetchPage(isLoadMore: false);
+    await refreshNotifications();
   }
 
   Future<void> refreshNotifications() async {
@@ -32,8 +32,16 @@ class GetNotificationsCubit extends Cubit<GetNotificationsState> {
     await _fetchPage(isLoadMore: false);
   }
 
-  Future<void> fetchNextPage() async {
-    if (!hasMore || isLoadingMore) return;
+  /// Called on every scroll frame near the end of the list, so requests are
+  /// throttled to one per [_loadMoreThrottle].
+  void fetchNextPage() {
+    if (!hasMore || isLoadingMore || state is GetNotificationsLoadingState) {
+      return;
+    }
+    _loadMoreThrottler.run(_fetchNextPage);
+  }
+
+  Future<void> _fetchNextPage() async {
     isLoadingMore = true;
     emit(GetNotificationsLoadingMoreState());
     await _fetchPage(isLoadMore: true);
@@ -46,11 +54,16 @@ class GetNotificationsCubit extends Cubit<GetNotificationsState> {
         maxResultCount: _pageSize,
       ),
     );
+    if (isClosed) return;
 
     result.fold(
       (failure) {
         isLoadingMore = false;
-        emit(GetNotificationsFailureState(failure.errMessage));
+        emit(
+          isLoadMore
+              ? GetNotificationsLoadMoreFailureState(failure.errMessage)
+              : GetNotificationsFailureState(failure.errMessage),
+        );
       },
       (newNotifications) {
         if (isLoadMore) {
@@ -70,6 +83,7 @@ class GetNotificationsCubit extends Cubit<GetNotificationsState> {
     if (index == -1 || notifications[index].isRead) return;
 
     final result = await sl<MarkNotificationAsReadUseCase>()(id);
+    if (isClosed) return;
 
     result.fold((_) {}, (_) {
       notifications[index] = notifications[index].copyWith(isRead: true);

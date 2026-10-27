@@ -35,7 +35,7 @@ class _LangScreenState extends State<LangScreen> {
     await AppLocales.setDeviceLocale(_selectedIndex);
     if (!mounted) return;
     // context.read<LookupsCubit>().clearAll();
-    AppNavigator.remove(MainHomeScreen(initialIndex: 3));
+    AppNavigator.remove(const MainHomeScreen(initialIndex: 2));
   }
 
   @override

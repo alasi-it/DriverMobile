@@ -46,6 +46,8 @@ class CachedImageWidget extends StatelessWidget {
   bool get _isSvg =>
       imageUrl != null && imageUrl!.toLowerCase().endsWith('.svg');
 
+  bool get _isAsset => imageUrl?.startsWith('assets/') ?? false;
+
   @override
   Widget build(BuildContext context) {
     Widget image;
@@ -63,6 +65,7 @@ class CachedImageWidget extends StatelessWidget {
     if (fileId != null && fileId!.isNotEmpty) {
       return _FileIdImage(
         fileId: fileId!,
+        fallbackAsset: _isAsset ? imageUrl : null,
         height: height,
         width: width,
         radius: radius,
@@ -82,16 +85,17 @@ class CachedImageWidget extends StatelessWidget {
         width: width,
         errorBuilder: (_, _, _) => Image.asset(AppImages.errorImage, fit: fit),
       );
-    } else if (_isSvg) {
-      image = _isNetwork
-          ? SvgPicture.network(
-              imageUrl!,
-              fit: fit,
-              height: height,
-              width: width,
-              placeholderBuilder: (_) => _shimmer(height, width, radius),
-            )
-          : SvgPicture.asset(imageUrl!, fit: fit, height: height, width: width);
+    } else if (_isAsset) {
+      image = _assetImage(imageUrl!, height, width, fit);
+    } else if (_isSvg && _isNetwork) {
+      image = SvgPicture.network(
+        imageUrl!,
+        fit: fit,
+        height: height,
+        width: width,
+        placeholderBuilder: (_) => _shimmer(height, width, radius),
+        errorBuilder: (_, _, _) => Image.asset(AppImages.errorImage, fit: fit),
+      );
     } else if (_isNetwork) {
       image = CachedNetworkImage(
         imageUrl: imageUrl!.startsWith('/uploads')
@@ -105,7 +109,8 @@ class CachedImageWidget extends StatelessWidget {
             Image.asset(AppImages.errorImage, fit: fit),
       );
     } else {
-      image = Image.asset(imageUrl!, fit: fit, height: height, width: width);
+      // Neither a bundled asset nor a URL: Image.asset would throw.
+      return _errorPlaceholder(height, width, radius, fit);
     }
 
     return ClipRRect(
@@ -125,6 +130,30 @@ Widget _shimmer(double? height, double? width, [double? radius]) {
       color: AppColors.shimmerBase,
       borderRadius: BorderRadius.circular(radius ?? 0),
     ),
+  );
+}
+
+/// Bundled svg or raster asset; a path missing from the bundle shows the error
+/// image instead of throwing.
+Widget _assetImage(String path, double? height, double? width, BoxFit fit) {
+  Widget error(BuildContext _, Object _, StackTrace? _) =>
+      Image.asset(AppImages.errorImage, fit: fit, height: height, width: width);
+
+  if (path.toLowerCase().endsWith('.svg')) {
+    return SvgPicture.asset(
+      path,
+      fit: fit,
+      height: height,
+      width: width,
+      errorBuilder: error,
+    );
+  }
+  return Image.asset(
+    path,
+    fit: fit,
+    height: height,
+    width: width,
+    errorBuilder: error,
   );
 }
 
@@ -148,6 +177,7 @@ Widget _errorPlaceholder(
 class _FileIdImage extends StatefulWidget {
   const _FileIdImage({
     required this.fileId,
+    this.fallbackAsset,
     this.height,
     this.width,
     this.radius,
@@ -155,6 +185,9 @@ class _FileIdImage extends StatefulWidget {
   });
 
   final String fileId;
+
+  /// Shown instead of the error image when the file can't be loaded.
+  final String? fallbackAsset;
   final double? height, width, radius;
   final BoxFit fit;
 
@@ -169,6 +202,22 @@ class _FileIdImageState extends State<_FileIdImage> {
   void initState() {
     super.initState();
     _future = loadFileBytes(widget.fileId);
+  }
+
+  Widget _fallback() {
+    final asset = widget.fallbackAsset;
+    if (asset == null) {
+      return _errorPlaceholder(
+        widget.height,
+        widget.width,
+        widget.radius,
+        widget.fit,
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(widget.radius ?? 0),
+      child: _assetImage(asset, widget.height, widget.width, widget.fit),
+    );
   }
 
   @override
@@ -190,15 +239,11 @@ class _FileIdImageState extends State<_FileIdImage> {
               height: widget.height,
               width: widget.width,
               fit: widget.fit,
+              errorBuilder: (_, _, _) => _fallback(),
             ),
           );
         }
-        return _errorPlaceholder(
-          widget.height,
-          widget.width,
-          widget.radius,
-          widget.fit,
-        );
+        return _fallback();
       },
     );
   }
@@ -260,17 +305,11 @@ class _DirectoryProfileImageState extends State<_DirectoryProfileImage> {
         }
         return ClipRRect(
           borderRadius: BorderRadius.circular(widget.radius ?? 0),
-          child: Image.asset(
-            'assets/images/Profile Image.png',
-            height: widget.height,
-            width: widget.width,
-            fit: widget.fit,
-            errorBuilder: (_, _, _) => Image.asset(
-              AppImages.defaultImage,
-              fit: widget.fit,
-              height: widget.height,
-              width: widget.width,
-            ),
+          child: _assetImage(
+            AppImages.defaultImage,
+            widget.height,
+            widget.width,
+            widget.fit,
           ),
         );
       },

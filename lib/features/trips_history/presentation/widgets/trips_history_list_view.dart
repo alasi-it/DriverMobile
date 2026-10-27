@@ -54,8 +54,9 @@ class TripsHistoryListView extends StatelessWidget {
               )
             : TripHistoryCardWidget(
                 trip: trips[index],
-                onTap: () =>
-                    AppNavigator.push(const TripHistoryDetailsScreen()),
+                onTap: () => AppNavigator.push(
+                  TripHistoryDetailsScreen(tripId: trips[index].id),
+                ),
               ),
       ),
     );

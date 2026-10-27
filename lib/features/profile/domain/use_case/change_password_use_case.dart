@@ -28,6 +28,7 @@ class ChangePasswordUseCaseParams {
     return {
       if (currentPassword != null) 'currentPassword': currentPassword,
       if (newPassword != null) 'newPassword': newPassword,
+      if (newPassword != null) 'confirmNewPassword': newPassword,
     };
   }
 }

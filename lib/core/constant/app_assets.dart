@@ -1,3 +1,5 @@
+import 'package:isnad_worker/core/style/app_colors.dart';
+
 class AppImages {
   static final String _images = 'assets/images';
 
@@ -5,7 +7,9 @@ class AppImages {
   static String errorImage = '$_images/error.png';
   static String defaultImage = '$_images/profile_def.png';
   static String emptyImage = '$_images/empty_icon.png';
-  static String noTrip = '$_images/no_trip.png';
+  static String get noTrip => AppColors.isDark()
+      ? '$_images/no_trip_dark.png'
+      : '$_images/no_trip.png';
   static String successImage = '$_images/succ.png';
   static String carImage = '$_images/car_image.png';
   static String onboarding3 = '$_images/onboarding3.png';

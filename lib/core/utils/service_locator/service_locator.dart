@@ -1,10 +1,22 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+import 'package:isnad_worker/core/file_management/data/data_source/file_management_remote_data_source.dart';
+import 'package:isnad_worker/core/file_management/data/repo/file_management_repo_imp.dart';
+import 'package:isnad_worker/core/file_management/domain/repo/file_management_repo.dart';
 import 'package:isnad_worker/core/file_management/domain/use_case/download_file_use_case.dart';
 import 'package:isnad_worker/core/file_management/domain/use_case/get_file_content_use_case.dart';
 import 'package:isnad_worker/core/file_management/domain/use_case/get_files_use_case.dart';
 import 'package:isnad_worker/core/file_management/domain/use_case/upload_file_use_case.dart';
+// import 'package:isnad_worker/core/lookups/data/data_source/lookups_remote_data_source.dart';
+// import 'package:isnad_worker/core/lookups/data/repo/lookups_repo_impl.dart';
+// import 'package:isnad_worker/core/lookups/domain/repo/lookups_repo.dart';
+// import 'package:isnad_worker/core/lookups/domain/use_case/get_cities_use_case.dart';
+// import 'package:isnad_worker/core/lookups/domain/use_case/get_countries_use_case.dart';
+// import 'package:isnad_worker/core/lookups/domain/use_case/get_job_titles_use_case.dart';
+// import 'package:isnad_worker/core/lookups/domain/use_case/get_languages_use_case.dart';
+// import 'package:isnad_worker/core/lookups/domain/use_case/get_private_services_use_case.dart';
+// import 'package:isnad_worker/core/lookups/domain/use_case/get_skills_use_case.dart';
 import 'package:isnad_worker/core/network/local/network_info.dart';
 import 'package:isnad_worker/core/network/remote/apis/dio_helper.dart';
 import 'package:isnad_worker/core/services/social_auth_service.dart';
@@ -23,6 +35,12 @@ import 'package:isnad_worker/features/home/data/data_source/home_remote_data_sou
 import 'package:isnad_worker/features/home/data/repo/home_repo_imp.dart';
 import 'package:isnad_worker/features/home/domain/repo/home_repo.dart';
 import 'package:isnad_worker/features/home/domain/use_case/get_home_trips_use_case.dart';
+import 'package:isnad_worker/features/notification/data/data_source/notification_remote_data_source.dart';
+import 'package:isnad_worker/features/notification/data/repo/notification_repo_impl.dart';
+import 'package:isnad_worker/features/notification/domain/repo/notification_repo.dart';
+import 'package:isnad_worker/features/notification/domain/use_case/get_notifications_use_case.dart';
+import 'package:isnad_worker/features/notification/domain/use_case/get_unread_notifications_count_use_case.dart';
+import 'package:isnad_worker/features/notification/domain/use_case/mark_notification_as_read_use_case.dart';
 import 'package:isnad_worker/features/profile/data/data_source/profile_remote_data_source.dart';
 import 'package:isnad_worker/features/profile/data/repo/profile_repo_imp.dart';
 import 'package:isnad_worker/features/profile/domain/repo/profile_repo.dart';
@@ -74,6 +92,15 @@ class ServiceLocator {
     sl.registerLazySingleton<TripsRemoteDataSource>(
       () => TripsRemoteDataSourceImpl(networkManager: sl()),
     );
+    sl.registerLazySingleton<NotificationRemoteDataSource>(
+      () => NotificationRemoteDataSourceImpl(networkManager: sl()),
+    );
+    sl.registerLazySingleton<FileManagementRemoteDataSource>(
+      () => FileManagementRemoteDataSourceImpl(networkManager: sl()),
+    );
+    // sl.registerLazySingleton<LookupsRemoteDataSource>(
+      // () => LookupsRemoteDataSourceImpl(networkManager: sl()),
+    // );
     sl.registerLazySingleton<UploadFileUseCase>(
       () => UploadFileUseCase(repository: sl()),
     );
@@ -113,6 +140,15 @@ class ServiceLocator {
     sl.registerLazySingleton<TripsRepo>(
       () => TripsRepoImp(tripsRemoteDataSource: sl(), networkInfo: sl()),
     );
+    sl.registerLazySingleton<NotificationRepo>(
+      () => NotificationRepoImpl(remoteDataSource: sl(), networkInfo: sl()),
+    );
+    sl.registerLazySingleton<FileManagementRepo>(
+      () => FileManagementRepoImp(remoteDataSource: sl(), networkInfo: sl()),
+    );
+    // sl.registerLazySingleton<LookupsRepo>(
+      // () => LookupsRepoImpl(remoteDataSource: sl(), networkInfo: sl()),
+    // );
 
     // Auth use cases
     sl.registerLazySingleton<LoginUseCase>(
@@ -171,5 +207,36 @@ class ServiceLocator {
     sl.registerLazySingleton<GetTripDetailsUseCase>(
       () => GetTripDetailsUseCase(repository: sl()),
     );
+
+    // Notification use cases
+    sl.registerLazySingleton<GetNotificationsUseCase>(
+      () => GetNotificationsUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<GetUnreadNotificationsCountUseCase>(
+      () => GetUnreadNotificationsCountUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<MarkNotificationAsReadUseCase>(
+      () => MarkNotificationAsReadUseCase(repository: sl()),
+    );
+
+    // Lookups use cases
+    // sl.registerLazySingleton<GetCountriesUseCase>(
+      // () => GetCountriesUseCase(repository: sl()),
+    // );
+    // sl.registerLazySingleton<GetCitiesUseCase>(
+      // () => GetCitiesUseCase(repository: sl()),
+    // );
+    // sl.registerLazySingleton<GetJobTitlesUseCase>(
+      // () => GetJobTitlesUseCase(repository: sl()),
+    // );
+    // sl.registerLazySingleton<GetSkillsUseCase>(
+      // () => GetSkillsUseCase(repository: sl()),
+    // );
+    // sl.registerLazySingleton<GetLanguagesUseCase>(
+      // () => GetLanguagesUseCase(repository: sl()),
+    // );
+    // sl.registerLazySingleton<GetPrivateServicesUseCase>(
+      // () => GetPrivateServicesUseCase(repository: sl()),
+    // );
   }
 }

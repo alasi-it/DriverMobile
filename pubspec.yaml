@@ -119,6 +119,7 @@ flutter:
     - assets/translations/
     - assets/fonts/
     - assets/lottie/
+    - assets/data/
 
 
   fonts:

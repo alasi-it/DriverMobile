@@ -1,5 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:isnad_worker/core/routing/app_navigator.dart';
 import 'package:isnad_worker/core/utils/logger/logger.dart';
 import 'package:isnad_worker/features/notification/data/models/notification_model.dart';
+import 'package:isnad_worker/features/notification/presentation/screens/notification_screen.dart';
+import 'package:isnad_worker/features/trips/presentation/screens/trip_details_screen.dart';
 
 class NotificationNavigator {
   NotificationNavigator._();
@@ -43,55 +47,32 @@ class NotificationNavigator {
       );
       _redirectedToLogin = false;
       return;
-
-      // AppLogger.warning(
-      //   '_navigate → not logged in, saving as pending and redirecting to login',
-      //   _tag,
-      // );
-      // _pendingData = data;
-      // _isHomeReady = false;
-      // _redirectedToLogin = true;
-      // AppNavigator.remove(const LoginPhoneScreen());
-      // return;
     }
     _redirectedToLogin = false;
 
-    final String? module = data['module']?.toString();
-    final String? referenceId = (data['referenceId'] ?? data['requestId'])
-        ?.toString();
-    AppLogger.debug(
-      '_navigate → logged in, module: "$module", referenceId: "$referenceId"',
-      _tag,
-    );
+    final String? referenceId = data['referenceId']?.toString();
+    AppLogger.debug('_navigate → referenceId: "$referenceId"', _tag);
 
-    // final screen = _screenFor(module: module, referenceId: referenceId);
-    // if (screen == null) {
-    //   AppLogger.success('_navigate → opening NotificationScreen', _tag);
-    // }
-    // AppNavigator.push(screen ?? const NotificationScreen());
+    final screen = _screenFor(referenceId);
+    if (screen == null) {
+      AppLogger.success('_navigate → opening NotificationScreen', _tag);
+    }
+    AppNavigator.push(screen ?? const NotificationScreen());
   }
+
+  /// Whether [notification] points to a screen [openNotification] can open.
+  static bool canOpen(NotificationModel notification) =>
+      _screenFor(notification.referenceId) != null;
 
   static void openNotification(NotificationModel notification) {
-    // final screen = _screenFor(
-    //   module: notification.module,
-    //   referenceId: notification.referenceId ?? notification.data.requestId,
-    // );
-    // if (screen != null) AppNavigator.push(screen);
+    final screen = _screenFor(notification.referenceId);
+    if (screen != null) AppNavigator.push(screen);
   }
 
-  // static Widget? _screenFor({String? module, String? referenceId}) {
-  //   if (referenceId == null || referenceId.isEmpty) return null;
-
-  //   return switch (NotificationModuleEnum.fromValue(module)) {
-  //     NotificationModuleEnum.sponsorshipTransfer =>
-  //       SponsorshipTransferRequestDetailsScreen(requestId: referenceId),
-  //     NotificationModuleEnum.laborLeasing => LaberLeasingRequestDetailsScreen(
-  //       requestId: referenceId,
-  //     ),
-  //     NotificationModuleEnum.recruitment => RecruitmentRequestDetailsScreen(
-  //       requestId: referenceId,
-  //     ),
-  //     null => null,
-  //   };
-  // }
+  /// Driver notifications reference the trip they are about through
+  /// `referenceId`.
+  static Widget? _screenFor(String? referenceId) {
+    if (referenceId == null || referenceId.isEmpty) return null;
+    return TripDetailsScreen(tripId: referenceId);
+  }
 }
