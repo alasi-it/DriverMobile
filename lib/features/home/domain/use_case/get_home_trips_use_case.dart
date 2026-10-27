@@ -34,7 +34,7 @@ class GetHomeTripsUseCaseParams {
 
   Map<String, dynamic> toMap() {
     return {
-      'Scope': scope.name,
+      'Scope': scope.queryValue,
       if (filter != null && filter!.isNotEmpty) 'Filter': filter,
       'SkipCount': skipCount,
       'MaxResultCount': maxResultCount,

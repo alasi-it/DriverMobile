@@ -22,4 +22,10 @@ class JwtHelper {
     if (claim is List) return claim.contains(role);
     return false;
   }
+
+  /// The claim arrives as a string ("true"/"false").
+  static bool isFirstLogin(String? token) {
+    final claim = decodePayload(token)?['isFirstLogin'];
+    return claim == true || claim?.toString().toLowerCase() == 'true';
+  }
 }

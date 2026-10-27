@@ -218,6 +218,7 @@
     "details": {
       "screen_title": "Trip details",
       "start_trip_button": "Start trip",
+      "trip_started_successfully": "Trip started successfully",
       "scheduled_date": "Scheduled date",
       "scheduled_time": "Scheduled time",
       "assigned_vehicle": "Assigned vehicle",
@@ -244,6 +245,7 @@
       "delivery_notes": "Delivery notes",
       "status": {
         "unconfirmed": "Unconfirmed",
+        "in_progress": "In progress",
         "confirmed": "Confirmed",
         "cancelled": "Cancelled"
       }
@@ -251,23 +253,21 @@
     "cancel_sheet": {
       "title": "Cancel request",
       "reason_title": "Cancellation reason",
+      "reason_hint": "Select the cancellation reason",
       "notes_title": "Additional notes",
       "notes_hint": "Any additional details you'd like to mention...",
       "confirm_button": "Cancel request",
-      "reasons": {
-        "passenger_absence": "Passenger absence",
-        "vehicle_breakdown": "Vehicle breakdown",
-        "emergency": "Emergency",
-        "customer_cancellation": "Customer cancellation",
-        "road_accident": "Road accident",
-        "other": "Other reasons"
-      }
+      "success": "Cancellation request sent successfully"
     },
     "delivery_sheet": {
       "title": "Confirm delivery",
       "otp_badge": "Verification code (OTP)",
       "otp_title": "Verification code (OTP)",
       "otp_subtitle": "Enter the 4-digit verification code sent by the system to the worker",
+      "photo_badge": "Photo proof",
+      "photo_title": "Delivery photo",
+      "photo_subtitle": "Take a photo that proves the delivery was completed",
+      "photo_pick": "Tap to take a photo",
       "notes_title": "Delivery notes (optional)",
       "notes_hint": "Add any notes about the delivery...",
       "confirm_button": "Confirm delivery",
@@ -326,6 +326,9 @@
     "new_password": "New password",
     "confirm_new_password": "Confirm new password",
     "change_password": "Change password",
+    "set_password": "Set password",
+    "first_login_password_hint": "This is your first login. Set a new password to continue.",
+    "password_set_successfully": "Password set successfully, please log in again",
     "edit_notification_settings": "Notification settings",
     "sms": "SMS messages",
     "app_notification": "App notifications",

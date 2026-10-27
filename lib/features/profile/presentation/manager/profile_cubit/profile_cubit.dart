@@ -8,6 +8,7 @@ import 'package:isnad_worker/features/profile/data/model/driver_document_model.d
 import 'package:isnad_worker/features/profile/data/model/profile_model/profile_model.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/change_password_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/contact_us_use_case.dart';
+import 'package:isnad_worker/features/profile/domain/use_case/first_login_reset_password_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/get_profile_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/update_image_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/update_profile_use_case.dart';
@@ -123,6 +124,24 @@ class ProfileCubit extends Cubit<ProfileState> {
 
         emit(ChangePasswordSuccessState(msg));
       },
+    );
+  }
+
+  Future<void> firstLoginResetPassword({
+    required String newPassword,
+    required String confirmNewPassword,
+  }) async {
+    emit(FirstLoginResetPasswordLoadingState());
+    final result = await sl<FirstLoginResetPasswordUseCase>()(
+      FirstLoginResetPasswordUseCaseParams(
+        newPassword: newPassword,
+        confirmNewPassword: confirmNewPassword,
+      ),
+    );
+
+    result.fold(
+      (error) => emit(FirstLoginResetPasswordErrorState(error.errMessage)),
+      (msg) => emit(FirstLoginResetPasswordSuccessState(msg)),
     );
   }
 }

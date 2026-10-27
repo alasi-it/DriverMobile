@@ -7,6 +7,7 @@ import 'package:isnad_worker/features/profile/data/model/driver_document_model.d
 import 'package:isnad_worker/features/profile/data/model/profile_model/profile_model.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/change_password_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/contact_us_use_case.dart';
+import 'package:isnad_worker/features/profile/domain/use_case/first_login_reset_password_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/update_image_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/update_profile_use_case.dart';
 
@@ -17,6 +18,9 @@ abstract class ProfileRemoteDataSource {
     UpdateImageUseCaseParams params,
   );
   Future<String> changePassword(ChangePasswordUseCaseParams params);
+  Future<String> firstLoginResetPassword(
+    FirstLoginResetPasswordUseCaseParams params,
+  );
   Future<String> contactUs(ContactUsUseCaseParams params);
 }
 
@@ -54,6 +58,20 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     );
 
     return 'change_password'.tr() ?? (throw ServerException('Empty response'));
+  }
+
+  @override
+  Future<String> firstLoginResetPassword(
+    FirstLoginResetPasswordUseCaseParams params,
+  ) async {
+    await RemoteDataSourceCallHandler().call<String>(
+      () => networkManager.post(
+        url: FIRST_LOGIN_RESET_PASSWORD_URL,
+        data: params.toMap(),
+      ),
+      (json) => json.toString(),
+    );
+    return 'success';
   }
 
   @override

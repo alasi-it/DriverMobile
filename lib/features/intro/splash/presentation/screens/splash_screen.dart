@@ -9,10 +9,12 @@ import 'package:isnad_worker/core/network/local/cache/cache_keys.dart';
 import 'package:isnad_worker/core/network/local/cache/secure_storage.dart';
 import 'package:isnad_worker/core/routing/app_navigator.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
+import 'package:isnad_worker/core/utils/helper/jwt_helper.dart';
 import 'package:isnad_worker/core/utils/logger/logger.dart';
 import 'package:isnad_worker/features/auth/presentation/screens/login_phone_screen.dart';
 import 'package:isnad_worker/features/home/presentation/screens/main_home_screen.dart';
 import 'package:isnad_worker/features/intro/onboarding/presentation/screens/on_boarding_screen.dart';
+import 'package:isnad_worker/features/profile/presentation/screens/first_login_password_screen/first_login_password_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -106,7 +108,11 @@ class _SplashScreenState extends State<SplashScreen>
       if (isFirstUse) {
         AppNavigator.remove(const OnBoardingScreen());
       } else if (token != null) {
-        AppNavigator.remove(const MainHomeScreen());
+        AppNavigator.remove(
+          JwtHelper.isFirstLogin(token)
+              ? const FirstLoginPasswordScreen()
+              : const MainHomeScreen(),
+        );
       } else {
         AppNavigator.remove(const LoginPhoneScreen());
       }

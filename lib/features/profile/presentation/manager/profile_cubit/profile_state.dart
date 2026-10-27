@@ -77,6 +77,29 @@ final class ChangePasswordErrorState extends ProfileState {
   List<Object?> get props => [errorMessage];
 }
 
+final class FirstLoginResetPasswordLoadingState extends ProfileState {
+  @override
+  List<Object?> get props => [];
+}
+
+final class FirstLoginResetPasswordSuccessState extends ProfileState {
+  final String msg;
+
+  FirstLoginResetPasswordSuccessState(this.msg);
+
+  @override
+  List<Object?> get props => [msg];
+}
+
+final class FirstLoginResetPasswordErrorState extends ProfileState {
+  final String errorMessage;
+
+  FirstLoginResetPasswordErrorState(this.errorMessage);
+
+  @override
+  List<Object?> get props => [errorMessage];
+}
+
 final class UpdateImageProfileLoadingState extends ProfileState {
   @override
   List<Object?> get props => [];

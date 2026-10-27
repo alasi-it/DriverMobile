@@ -1,36 +1,63 @@
-import 'package:dynamic_height_list_view/dynamic_height_view.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:isnad_worker/core/constant/app_assets.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
+import 'package:isnad_worker/core/utils/enums/cancellation_scope_enum.dart';
+import 'package:isnad_worker/core/utils/helper/app_toast.dart';
 import 'package:isnad_worker/core/utils/widgets/buttons/custom_button.dart';
+import 'package:isnad_worker/core/utils/widgets/fields/custom_field_dropdown.dart';
 import 'package:isnad_worker/core/utils/widgets/fields/custom_field_text.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
+import 'package:isnad_worker/core/utils/widgets/status/error_widget_with_msg.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_model.dart';
+import 'package:isnad_worker/features/trips/presentation/manager/trip_cancellation_cubit/trip_cancellation_cubit.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class CanceledSheetWidget extends StatelessWidget {
-  const CanceledSheetWidget({super.key});
+  const CanceledSheetWidget({
+    super.key,
+    required this.tripId,
+    required this.stop,
+  });
 
-  static Future<void> show(BuildContext context, {String? contractId}) {
-    return showModalBottomSheet(
+  final String tripId;
+  final TripStopModel stop;
+
+  /// Resolves to `true` once the cancellation request was sent.
+  static Future<bool?> show(
+    BuildContext context, {
+    required String tripId,
+    required TripStopModel stop,
+  }) {
+    return showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => CanceledSheetWidget(),
+      builder: (_) => CanceledSheetWidget(tripId: tripId, stop: stop),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return _CanceledSheetWidgetView();
+    return BlocProvider(
+      create: (_) =>
+          TripCancellationCubit()
+            ..getCancellationReasons(CancellationScope.transportationRequest),
+      child: _CanceledSheetWidgetView(tripId: tripId, stop: stop),
+    );
   }
 }
 
 class _CanceledSheetWidgetView extends StatefulWidget {
-  const _CanceledSheetWidgetView();
+  const _CanceledSheetWidgetView({required this.tripId, required this.stop});
+
+  final String tripId;
+  final TripStopModel stop;
 
   @override
   State<_CanceledSheetWidgetView> createState() =>
@@ -38,125 +65,156 @@ class _CanceledSheetWidgetView extends StatefulWidget {
 }
 
 class _CanceledSheetWidgetViewState extends State<_CanceledSheetWidgetView> {
-  static const List<String> _cancelReasonKeys = [
-    "trips.cancel_sheet.reasons.passenger_absence",
-    "trips.cancel_sheet.reasons.vehicle_breakdown",
-    "trips.cancel_sheet.reasons.emergency",
-    "trips.cancel_sheet.reasons.customer_cancellation",
-    "trips.cancel_sheet.reasons.road_accident",
-    "trips.cancel_sheet.reasons.other",
-  ];
+  final _formKey = GlobalKey<FormState>();
+  final TextEditingController _notesController = TextEditingController();
+  String? _selectedReasonId;
 
-  int? _selectedReasonIndex;
+  @override
+  void dispose() {
+    _notesController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    FocusScope.of(context).unfocus();
+    if (!_formKey.currentState!.validate() || _selectedReasonId == null) {
+      return;
+    }
+    final notes = _notesController.text.trim();
+    context.read<TripCancellationCubit>().requestCancellation(
+      tripId: widget.tripId,
+      scope: CancellationScope.transportationRequest,
+      transportationRequestId: widget.stop.transportationRequestId,
+      cancellationReasonId: _selectedReasonId!,
+      notes: notes.isEmpty ? null : notes,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: AppContainer(
-        padding: EdgeInsets.only(
-          left: 16.w,
-          right: 16.w,
-          top: 16.h,
-          bottom: 16.h + MediaQuery.of(context).viewInsets.bottom,
-        ),
-        boxShadow: [AppDimensions.sheetShadow],
-        color: Theme.of(context).scaffoldBackgroundColor,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 16.h,
-            children: [
-              Row(
-                spacing: 12.w,
-                children: [
-                  AppContainer(
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.all(8.r),
-                    shape: BoxShape.circle,
-                    color: AppColors.errorSurface,
-                    child: SvgPicture.asset(AppIcons.cancelIcon),
-                  ),
+    return BlocConsumer<TripCancellationCubit, TripCancellationState>(
+      listener: (context, state) {
+        if (state is RequestCancellationError) {
+          AppToast.error(state.message);
+        }
+        if (state is RequestCancellationSuccess) {
+          AppToast.success('trips.cancel_sheet.success'.tr());
+          Navigator.pop(context, true);
+        }
+      },
+      builder: (context, state) {
+        final cubit = context.read<TripCancellationCubit>();
 
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'trips.cancel_sheet.title'.tr(),
-                        style: AppTextStyles.font12Medium.copyWith(
-                          color: AppColors.typographySubtitle,
+        return SafeArea(
+          child: AppContainer(
+            padding: EdgeInsets.only(
+              left: 16.w,
+              right: 16.w,
+              top: 16.h,
+              bottom: 16.h + MediaQuery.of(context).viewInsets.bottom,
+            ),
+            boxShadow: [AppDimensions.sheetShadow],
+            color: Theme.of(context).scaffoldBackgroundColor,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+            child: SingleChildScrollView(
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 16.h,
+                  children: [
+                    Row(
+                      spacing: 12.w,
+                      children: [
+                        AppContainer(
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.all(8.r),
+                          shape: BoxShape.circle,
+                          color: AppColors.errorSurface,
+                          child: SvgPicture.asset(AppIcons.cancelIcon),
                         ),
-                      ),
-                      Text(
-                        "ORD-123456",
-                        style: AppTextStyles.font16Bold.copyWith(
-                          color: AppColors.typographyHeading,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
 
-              Text(
-                'trips.cancel_sheet.reason_title'.tr(),
-                style: AppTextStyles.font16Medium,
-              ),
-              DynamicHeightGridView(
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                crossAxisCount: 2,
-                mainAxisSpacing: 16.h,
-                crossAxisSpacing: 16.w,
-                itemCount: _cancelReasonKeys.length,
-                builder: (context, index) {
-                  final isSelected = _selectedReasonIndex == index;
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(8.r),
-                    onTap: () {
-                      setState(() => _selectedReasonIndex = index);
-                    },
-                    child: AppContainer(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 6.h,
-                        horizontal: 8.w,
-                      ),
-                      color: Colors.transparent,
-                      borderRadius: BorderRadius.circular(8.r),
-                      border: Border.all(
-                        color: isSelected
-                            ? Theme.of(context).colorScheme.primary
-                            : AppColors.border,
-                        width: 1.w,
-                      ),
-                      child: Center(
-                        child: Text(
-                          _cancelReasonKeys[index].tr(),
-                          style: AppTextStyles.font14Regular.copyWith(
-                            color: isSelected
-                                ? Theme.of(context).colorScheme.primary
-                                : AppColors.textMuted,
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'trips.cancel_sheet.title'.tr(),
+                              style: AppTextStyles.font12Medium.copyWith(
+                                color: AppColors.typographySubtitle,
+                              ),
+                            ),
+                            Text(
+                              widget.stop.requestNumber,
+                              style: AppTextStyles.font16Bold.copyWith(
+                                color: AppColors.typographyHeading,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
+                      ],
                     ),
-                  );
-                },
-              ),
 
-              CustomFieldText(
-                title: 'trips.cancel_sheet.notes_title'.tr(),
-                minLines: 2,
-                hintText: 'trips.cancel_sheet.notes_hint'.tr(),
+                    _buildReasons(cubit, state),
+
+                    CustomFieldText(
+                      title: 'trips.cancel_sheet.notes_title'.tr(),
+                      controller: _notesController,
+                      minLines: 2,
+                      hintText: 'trips.cancel_sheet.notes_hint'.tr(),
+                    ),
+                    CustomButton(
+                      title: 'trips.cancel_sheet.confirm_button'.tr(),
+                      bgColor: AppColors.errorColor,
+                      loading: state is RequestCancellationLoading,
+                      onTap: _submit,
+                    ),
+                  ],
+                ),
               ),
-              CustomButton(
-                title: 'trips.cancel_sheet.confirm_button'.tr(),
-                bgColor: AppColors.errorColor,
-              ),
-            ],
+            ),
           ),
+        );
+      },
+    );
+  }
+
+  Widget _buildReasons(
+    TripCancellationCubit cubit,
+    TripCancellationState state,
+  ) {
+    if (state is CancellationReasonsLoading) {
+      return Skeletonizer(ignorePointers: true, child: _reasonsDropdown([]));
+    } else if (state is CancellationReasonsError) {
+      return ErrorWidgetWithMsg(
+        msg: state.message,
+        onRetry: () => cubit.getCancellationReasons(
+          CancellationScope.transportationRequest,
         ),
-      ),
+      );
+    }
+    return _reasonsDropdown(
+      cubit.reasons
+          .map(
+            (reason) => DropdownItem(id: reason.id, label: reason.reasonName),
+          )
+          .toList(),
+      enabled: state is! RequestCancellationLoading,
+    );
+  }
+
+  Widget _reasonsDropdown(
+    List<DropdownItem<String>> items, {
+    bool enabled = true,
+  }) {
+    return CustomFieldDropdown<String>(
+      showInBottomSheet: true,
+      title: 'trips.cancel_sheet.reason_title'.tr(),
+      titleStyle: AppTextStyles.font16Medium,
+      hintText: 'trips.cancel_sheet.reason_hint'.tr(),
+      items: items,
+      enabled: enabled,
+      selected: _selectedReasonId,
+      onChanged: (id) => setState(() => _selectedReasonId = id),
     );
   }
 }

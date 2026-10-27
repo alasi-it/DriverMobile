@@ -16,7 +16,7 @@ class ProfileHeaderWidget extends StatelessWidget {
     required this.name,
     required this.phone,
     this.imageUrl,
-    this.fileId,
+    this.cacheKey,
     this.fileImage,
     this.onImageChanged,
   });
@@ -24,7 +24,7 @@ class ProfileHeaderWidget extends StatelessWidget {
   final String name;
   final String phone;
   final String? imageUrl;
-  final String? fileId;
+  final String? cacheKey;
   final File? fileImage;
   final Function(File image)? onImageChanged;
 
@@ -90,9 +90,9 @@ class ProfileHeaderWidget extends StatelessWidget {
                         height: 120.h,
                       )
                     : CachedImageWidget(
-                        key: ValueKey(fileId),
-                        fileId: fileId,
-                        imageUrl: imageUrl ?? '',
+                        imageUrl: imageUrl,
+                        cacheKey: cacheKey,
+                        fallbackAsset: AppImages.defaultImage,
                       ),
               ),
             ),

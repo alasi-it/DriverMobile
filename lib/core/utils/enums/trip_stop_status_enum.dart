@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 
-/// Values of the API's `stops[].status` field. Only `pending` is confirmed by
-/// a sample response; unknown values fall back to [TripStopStatus.pending].
-enum TripStopStatus { pending, delivered, cancelled }
+/// Values match the API's `stops[].status` field (`DriverAppStopStatus`)
+/// exactly. Unknown values fall back to [TripStopStatus.pending].
+enum TripStopStatus { pending, inProgress, delivered, cancelled }
 
 extension TripStopStatusX on TripStopStatus {
   static TripStopStatus fromValue(String? value) =>
@@ -13,6 +13,8 @@ extension TripStopStatusX on TripStopStatus {
     switch (this) {
       case TripStopStatus.pending:
         return 'trips.request_item.status.unconfirmed';
+      case TripStopStatus.inProgress:
+        return 'trips.request_item.status.in_progress';
       case TripStopStatus.delivered:
         return 'trips.request_item.status.confirmed';
       case TripStopStatus.cancelled:
@@ -24,6 +26,8 @@ extension TripStopStatusX on TripStopStatus {
     switch (this) {
       case TripStopStatus.pending:
         return AppColors.warning2Color;
+      case TripStopStatus.inProgress:
+        return AppColors.tripStatusInProgress;
       case TripStopStatus.delivered:
         return AppColors.successForeground;
       case TripStopStatus.cancelled:

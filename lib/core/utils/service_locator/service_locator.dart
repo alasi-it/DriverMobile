@@ -45,6 +45,7 @@ import 'package:isnad_worker/features/profile/data/data_source/profile_remote_da
 import 'package:isnad_worker/features/profile/data/repo/profile_repo_imp.dart';
 import 'package:isnad_worker/features/profile/domain/repo/profile_repo.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/change_password_use_case.dart';
+import 'package:isnad_worker/features/profile/domain/use_case/first_login_reset_password_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/contact_us_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/get_profile_use_case.dart';
 import 'package:isnad_worker/features/profile/domain/use_case/update_image_use_case.dart';
@@ -52,7 +53,10 @@ import 'package:isnad_worker/features/profile/domain/use_case/update_profile_use
 import 'package:isnad_worker/features/trips/data/data_source/trips_remote_data_source.dart';
 import 'package:isnad_worker/features/trips/data/repo/trips_repo_imp.dart';
 import 'package:isnad_worker/features/trips/domain/repo/trips_repo.dart';
+import 'package:isnad_worker/features/trips/domain/use_case/get_cancellation_reasons_use_case.dart';
 import 'package:isnad_worker/features/trips/domain/use_case/get_trip_details_use_case.dart';
+import 'package:isnad_worker/features/trips/domain/use_case/request_trip_cancellation_use_case.dart';
+import 'package:isnad_worker/features/trips/domain/use_case/start_trip_use_case.dart';
 import 'package:isnad_worker/features/trips_history/data/data_source/trips_history_remote_data_source.dart';
 import 'package:isnad_worker/features/trips_history/data/repo/trips_history_repo_imp.dart';
 import 'package:isnad_worker/features/trips_history/domain/repo/trips_history_repo.dart';
@@ -99,7 +103,7 @@ class ServiceLocator {
       () => FileManagementRemoteDataSourceImpl(networkManager: sl()),
     );
     // sl.registerLazySingleton<LookupsRemoteDataSource>(
-      // () => LookupsRemoteDataSourceImpl(networkManager: sl()),
+    // () => LookupsRemoteDataSourceImpl(networkManager: sl()),
     // );
     sl.registerLazySingleton<UploadFileUseCase>(
       () => UploadFileUseCase(repository: sl()),
@@ -147,7 +151,7 @@ class ServiceLocator {
       () => FileManagementRepoImp(remoteDataSource: sl(), networkInfo: sl()),
     );
     // sl.registerLazySingleton<LookupsRepo>(
-      // () => LookupsRepoImpl(remoteDataSource: sl(), networkInfo: sl()),
+    // () => LookupsRepoImpl(remoteDataSource: sl(), networkInfo: sl()),
     // );
 
     // Auth use cases
@@ -189,6 +193,9 @@ class ServiceLocator {
     sl.registerLazySingleton<ChangePasswordUseCase>(
       () => ChangePasswordUseCase(repository: sl()),
     );
+    sl.registerLazySingleton<FirstLoginResetPasswordUseCase>(
+      () => FirstLoginResetPasswordUseCase(repository: sl()),
+    );
     sl.registerLazySingleton<ContactUsUseCase>(
       () => ContactUsUseCase(repository: sl()),
     );
@@ -207,6 +214,15 @@ class ServiceLocator {
     sl.registerLazySingleton<GetTripDetailsUseCase>(
       () => GetTripDetailsUseCase(repository: sl()),
     );
+    sl.registerLazySingleton<StartTripUseCase>(
+      () => StartTripUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<GetCancellationReasonsUseCase>(
+      () => GetCancellationReasonsUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<RequestTripCancellationUseCase>(
+      () => RequestTripCancellationUseCase(repository: sl()),
+    );
 
     // Notification use cases
     sl.registerLazySingleton<GetNotificationsUseCase>(
@@ -221,22 +237,22 @@ class ServiceLocator {
 
     // Lookups use cases
     // sl.registerLazySingleton<GetCountriesUseCase>(
-      // () => GetCountriesUseCase(repository: sl()),
+    // () => GetCountriesUseCase(repository: sl()),
     // );
     // sl.registerLazySingleton<GetCitiesUseCase>(
-      // () => GetCitiesUseCase(repository: sl()),
+    // () => GetCitiesUseCase(repository: sl()),
     // );
     // sl.registerLazySingleton<GetJobTitlesUseCase>(
-      // () => GetJobTitlesUseCase(repository: sl()),
+    // () => GetJobTitlesUseCase(repository: sl()),
     // );
     // sl.registerLazySingleton<GetSkillsUseCase>(
-      // () => GetSkillsUseCase(repository: sl()),
+    // () => GetSkillsUseCase(repository: sl()),
     // );
     // sl.registerLazySingleton<GetLanguagesUseCase>(
-      // () => GetLanguagesUseCase(repository: sl()),
+    // () => GetLanguagesUseCase(repository: sl()),
     // );
     // sl.registerLazySingleton<GetPrivateServicesUseCase>(
-      // () => GetPrivateServicesUseCase(repository: sl()),
+    // () => GetPrivateServicesUseCase(repository: sl()),
     // );
   }
 }

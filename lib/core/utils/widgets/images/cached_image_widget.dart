@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:isnad_worker/core/constant/app_assets.dart';
 import 'package:isnad_worker/core/network/remote/end_points.dart';
@@ -18,6 +19,8 @@ class CachedImageWidget extends StatelessWidget {
     this.fileId,
     this.directoryId,
     this.localFile,
+    this.cacheKey,
+    this.fallbackAsset,
     this.fit = BoxFit.cover,
     this.height,
     this.width,
@@ -26,22 +29,31 @@ class CachedImageWidget extends StatelessWidget {
          imageUrl != null ||
              fileId != null ||
              localFile != null ||
-             directoryId != null,
-         'One of imageUrl, fileId, directoryId, or localFile must be provided',
+             directoryId != null ||
+             fallbackAsset != null,
+         'One of imageUrl, fileId, directoryId, localFile, or fallbackAsset must be provided',
        );
 
   final String? imageUrl;
   final String? fileId;
   final String? directoryId;
   final File? localFile;
+
+  /// Disk-cache key for [imageUrl]; pass a stable id when the url itself can
+  /// change between requests (e.g. signed urls) so the image isn't refetched.
+  final String? cacheKey;
+
+  /// Shown instead of the error image when [imageUrl] is empty or fails.
+  final String? fallbackAsset;
   final BoxFit fit;
   final double? height, width, radius;
 
-  bool get _isNetwork =>
-      imageUrl != null &&
-      (imageUrl!.startsWith('http://') ||
-          imageUrl!.startsWith('https://') ||
-          imageUrl!.startsWith('/'));
+  /// Absolute urls are used as-is; any other path is served from [BASEIMAGEURL].
+  String get _networkUrl {
+    final url = imageUrl!;
+    if (url.startsWith('http://') || url.startsWith('https://')) return url;
+    return url.startsWith('/') ? '$BASEIMAGEURL$url' : '$BASEIMAGEURL/$url';
+  }
 
   bool get _isSvg =>
       imageUrl != null && imageUrl!.toLowerCase().endsWith('.svg');
@@ -74,7 +86,7 @@ class CachedImageWidget extends StatelessWidget {
     }
 
     if ((imageUrl == null || imageUrl!.isEmpty) && localFile == null) {
-      return _errorPlaceholder(height, width, radius, fit);
+      return _fallback();
     }
 
     if (localFile != null) {
@@ -87,30 +99,28 @@ class CachedImageWidget extends StatelessWidget {
       );
     } else if (_isAsset) {
       image = _assetImage(imageUrl!, height, width, fit);
-    } else if (_isSvg && _isNetwork) {
+    } else if (_isSvg) {
       image = SvgPicture.network(
-        imageUrl!,
+        _networkUrl,
         fit: fit,
         height: height,
         width: width,
         placeholderBuilder: (_) => _shimmer(height, width, radius),
         errorBuilder: (_, _, _) => Image.asset(AppImages.errorImage, fit: fit),
       );
-    } else if (_isNetwork) {
+    } else {
       image = CachedNetworkImage(
-        imageUrl: imageUrl!.startsWith('/uploads')
-            ? (BASEIMAGEURL + imageUrl!)
-            : imageUrl!,
+        imageUrl: _networkUrl,
+        cacheKey: cacheKey,
+        cacheManager: cacheKey != null ? _stableKeyCacheManager : null,
         fit: fit,
         height: height,
         width: width,
         placeholder: (context, url) => _shimmer(height, width, radius),
-        errorWidget: (context, url, error) =>
-            Image.asset(AppImages.errorImage, fit: fit),
+        errorWidget: (context, url, error) => fallbackAsset != null
+            ? _assetImage(fallbackAsset!, height, width, fit)
+            : Image.asset(AppImages.errorImage, fit: fit),
       );
-    } else {
-      // Neither a bundled asset nor a URL: Image.asset would throw.
-      return _errorPlaceholder(height, width, radius, fit);
     }
 
     return ClipRRect(
@@ -118,6 +128,55 @@ class CachedImageWidget extends StatelessWidget {
       child: image,
     );
   }
+
+  Widget _fallback() {
+    if (fallbackAsset == null) {
+      return _errorPlaceholder(height, width, radius, fit);
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius ?? 0),
+      child: _assetImage(fallbackAsset!, height, width, fit),
+    );
+  }
+}
+
+/// The image server answers with `no-cache`, which makes the default cache
+/// refetch on every view. Images under a stable [CachedImageWidget.cacheKey]
+/// (e.g. a file id, which changes whenever the image does) are kept instead.
+final _stableKeyCacheManager = CacheManager(
+  Config('stableKeyImageCache', fileService: _LongLivedFileService()),
+);
+
+class _LongLivedFileService extends HttpFileService {
+  @override
+  Future<FileServiceResponse> get(
+    String url, {
+    Map<String, String>? headers,
+  }) async => _LongLivedResponse(await super.get(url, headers: headers));
+}
+
+class _LongLivedResponse implements FileServiceResponse {
+  _LongLivedResponse(this._response);
+
+  final FileServiceResponse _response;
+
+  @override
+  DateTime get validTill => DateTime.now().add(const Duration(days: 30));
+
+  @override
+  Stream<List<int>> get content => _response.content;
+
+  @override
+  int? get contentLength => _response.contentLength;
+
+  @override
+  int get statusCode => _response.statusCode;
+
+  @override
+  String? get eTag => _response.eTag;
+
+  @override
+  String get fileExtension => _response.fileExtension;
 }
 
 Widget _shimmer(double? height, double? width, [double? radius]) {

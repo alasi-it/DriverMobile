@@ -10,6 +10,7 @@ import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
 import 'package:isnad_worker/core/utils/enums/vehicle_category_enum.dart';
+import 'package:isnad_worker/core/utils/helper/app_toast.dart';
 import 'package:isnad_worker/core/utils/helper/date_time_helper.dart';
 import 'package:isnad_worker/core/utils/widgets/buttons/custom_button.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_bottom_navigation_bar.dart';
@@ -21,6 +22,8 @@ import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_location_model.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_model.dart';
 import 'package:isnad_worker/features/trips/presentation/manager/trip_details_cubit/trip_details_cubit.dart';
+import 'package:isnad_worker/features/trips/presentation/manager/trip_updates_cubit/trip_updates_cubit.dart';
+import 'package:isnad_worker/features/trips/presentation/widgets/canceled_sheet_widget.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/delivery_confirmation_sheet_widget.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/transfer_request_card_widget.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/trip_schedule_summary_card.dart';
@@ -34,17 +37,29 @@ class TripDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => TripDetailsCubit()..getTripDetails(tripId),
-      child: BlocBuilder<TripDetailsCubit, TripDetailsState>(
+      child: BlocConsumer<TripDetailsCubit, TripDetailsState>(
+        listener: (context, state) {
+          if (state is StartTripError) {
+            AppToast.error(state.message);
+          }
+          if (state is StartTripSuccess) {
+            AppToast.success('trips.details.trip_started_successfully'.tr());
+            context.read<TripUpdatesCubit>().tripUpdated(tripId);
+          }
+        },
         builder: (context, state) {
           final cubit = context.read<TripDetailsCubit>();
           final trip = cubit.tripDetailsModel;
 
           return Scaffold(
-            bottomNavigationBar: trip != null && trip.canStart
+            bottomNavigationBar:
+                trip != null && trip.canStart && trip.hasActiveStops
                 ? AppBottomActionBar(
                     child: CustomButton(
                       title: 'trips.details.start_trip_button'.tr(),
                       icon: AppIcons.startActionIcon,
+                      loading: state is StartTripLoading,
+                      onTap: () => cubit.startTrip(tripId),
                     ),
                   )
                 : null,
@@ -109,13 +124,12 @@ class TripDetailsScreen extends StatelessWidget {
         status: TripStopStatus.pending,
         pickup: const TripStopLocationModel(
           locationName: 'Loading pickup location',
-          contactName: 'Loading contact',
+          address: 'Loading pickup address',
           contactNumber: '+966 00 000 0000',
         ),
         destination: const TripStopLocationModel(
           locationName: 'Loading destination',
-          contactName: 'Loading contact',
-          contactNumber: '+966 00 000 0000',
+          address: 'Loading destination address',
         ),
       ),
     ),
@@ -170,7 +184,19 @@ class _TripDetailsBody extends StatelessWidget {
               onConfirm: () => DeliveryConfirmationSheetWidget.show(
                 context,
                 orderId: stop.requestNumber,
+                podMethod: stop.podMethod,
               ),
+              onCancel: () async {
+                final cancelled = await CanceledSheetWidget.show(
+                  context,
+                  tripId: trip.id,
+                  stop: stop,
+                );
+                if (cancelled == true && context.mounted) {
+                  context.read<TripDetailsCubit>().getTripDetails(trip.id);
+                  context.read<TripUpdatesCubit>().tripUpdated(trip.id);
+                }
+              },
             ),
         ],
       ),

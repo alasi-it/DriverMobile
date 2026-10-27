@@ -54,6 +54,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
+  flutter_cache_manager: ^3.4.1
   flutter_card_swiper: ^7.2.0
   flutter_colorpicker: ^1.1.0
   flutter_intl_phone_field: ^0.0.7

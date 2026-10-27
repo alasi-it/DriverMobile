@@ -25,3 +25,16 @@ final class TripDetailsError extends TripDetailsState {
   @override
   List<Object?> get props => [message];
 }
+
+final class StartTripLoading extends TripDetailsState {}
+
+final class StartTripSuccess extends TripDetailsState {}
+
+final class StartTripError extends TripDetailsState {
+  final String message;
+
+  StartTripError(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}

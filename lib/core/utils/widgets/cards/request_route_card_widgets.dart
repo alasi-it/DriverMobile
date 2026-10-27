@@ -88,10 +88,14 @@ class RouteAddressesRow extends StatelessWidget {
     super.key,
     required this.pickupLocationName,
     required this.destinationLocationName,
+    this.pickupAddress,
+    this.destinationAddress,
   });
 
   final String pickupLocationName;
   final String destinationLocationName;
+  final String? pickupAddress;
+  final String? destinationAddress;
 
   @override
   Widget build(BuildContext context) {
@@ -99,24 +103,61 @@ class RouteAddressesRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: Text(
-            pickupLocationName,
-            textAlign: TextAlign.start,
-            style: AppTextStyles.font14Bold.copyWith(
-              color: AppColors.typographyHeading,
-            ),
+          child: AddressColumn(
+            locationName: pickupLocationName,
+            address: pickupAddress,
+            alignment: CrossAxisAlignment.start,
           ),
         ),
         SizedBox(width: 16.w),
         Expanded(
-          child: Text(
-            destinationLocationName,
-            textAlign: TextAlign.end,
-            style: AppTextStyles.font14Bold.copyWith(
-              color: AppColors.typographyHeading,
-            ),
+          child: AddressColumn(
+            locationName: destinationLocationName,
+            address: destinationAddress,
+            alignment: CrossAxisAlignment.end,
           ),
         ),
+      ],
+    );
+  }
+}
+
+class AddressColumn extends StatelessWidget {
+  const AddressColumn({
+    super.key,
+    required this.locationName,
+    required this.alignment,
+    this.address,
+  });
+
+  final String locationName;
+  final String? address;
+  final CrossAxisAlignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final textAlign = alignment == CrossAxisAlignment.start
+        ? TextAlign.start
+        : TextAlign.end;
+    return Column(
+      crossAxisAlignment: alignment,
+      spacing: 4.h,
+      children: [
+        Text(
+          locationName,
+          textAlign: textAlign,
+          style: AppTextStyles.font14Bold.copyWith(
+            color: AppColors.typographyHeading,
+          ),
+        ),
+        if (address != null && address!.isNotEmpty)
+          Text(
+            address!,
+            textAlign: textAlign,
+            style: AppTextStyles.font12Regular.copyWith(
+              color: AppColors.typographySubtitle,
+            ),
+          ),
       ],
     );
   }
@@ -200,16 +241,12 @@ class DashedLinePainter extends CustomPainter {
 class RouteContactsRow extends StatelessWidget {
   const RouteContactsRow({
     super.key,
-    required this.pickupContactName,
-    required this.pickupContactPhone,
-    required this.destinationContactName,
-    required this.destinationContactPhone,
+    this.pickupContactPhone,
+    this.destinationContactPhone,
   });
 
-  final String pickupContactName;
-  final String pickupContactPhone;
-  final String destinationContactName;
-  final String destinationContactPhone;
+  final String? pickupContactPhone;
+  final String? destinationContactPhone;
 
   @override
   Widget build(BuildContext context) {
@@ -219,7 +256,6 @@ class RouteContactsRow extends StatelessWidget {
         Expanded(
           child: ContactColumn(
             labelKey: 'trips.request_item.pickup_point',
-            name: pickupContactName,
             phone: pickupContactPhone,
             alignment: CrossAxisAlignment.start,
           ),
@@ -228,7 +264,6 @@ class RouteContactsRow extends StatelessWidget {
         Expanded(
           child: ContactColumn(
             labelKey: 'trips.request_item.destination',
-            name: destinationContactName,
             phone: destinationContactPhone,
             alignment: CrossAxisAlignment.end,
           ),
@@ -242,14 +277,12 @@ class ContactColumn extends StatelessWidget {
   const ContactColumn({
     super.key,
     required this.labelKey,
-    required this.name,
-    required this.phone,
     required this.alignment,
+    this.phone,
   });
 
   final String labelKey;
-  final String name;
-  final String phone;
+  final String? phone;
   final CrossAxisAlignment alignment;
 
   @override
@@ -268,18 +301,14 @@ class ContactColumn extends StatelessWidget {
             color: AppColors.typographySubtitle,
           ),
         ),
-        Text(
-          name,
-          textAlign: textAlign,
-          style: AppTextStyles.font14Bold.copyWith(color: AppColors.primary700),
-        ),
-        Text(
-          phone,
-          textAlign: textAlign,
-          style: AppTextStyles.font13Regular.copyWith(
-            color: AppColors.typographyBody,
+        if (phone != null && phone!.isNotEmpty)
+          Text(
+            phone!,
+            textAlign: textAlign,
+            style: AppTextStyles.font13Regular.copyWith(
+              color: AppColors.typographyBody,
+            ),
           ),
-        ),
       ],
     );
   }

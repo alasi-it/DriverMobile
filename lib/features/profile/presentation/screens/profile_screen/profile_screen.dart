@@ -106,8 +106,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ProfileHeaderWidget(
                     name: profileModel.fullName ?? 'أحمد بن عبد العزيز',
                     phone: profileModel.mobileNumber ?? '',
-                    imageUrl: AppImages.defaultImage,
-                    fileId: profileModel.profilePhotoFileId,
+                    imageUrl: profileModel.imageUrl,
+                    cacheKey: profileModel.profilePhotoFileId,
                     fileImage: image,
                     onImageChanged: (img) {
                       setState(() {

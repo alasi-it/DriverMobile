@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
+import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_vehicle_model.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_model.dart';
 
@@ -79,6 +80,10 @@ class TripDetailsModel extends Equatable {
             .map((e) => TripStopModel.fromJson(e as Map<String, dynamic>))
             .toList(),
       );
+
+  /// False when every stop is cancelled, so there is nothing left to start.
+  bool get hasActiveStops =>
+      stops.any((stop) => stop.status != TripStopStatus.cancelled);
 
   static DateTime? _parseDate(dynamic value) =>
       value == null ? null : DateTime.tryParse(value as String);

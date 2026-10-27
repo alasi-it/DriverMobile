@@ -77,6 +77,7 @@ class _ProfileGreetingWidget extends StatelessWidget {
           ignorePointers: true,
           child: _GreetingWidget(
             fullName: model.fullName ?? '',
+            imageUrl: model.imageUrl,
             photoFileId: model.profilePhotoFileId,
           ),
         );
@@ -86,9 +87,14 @@ class _ProfileGreetingWidget extends StatelessWidget {
 }
 
 class _GreetingWidget extends StatelessWidget {
-  const _GreetingWidget({required this.fullName, this.photoFileId});
+  const _GreetingWidget({
+    required this.fullName,
+    this.imageUrl,
+    this.photoFileId,
+  });
 
   final String fullName;
+  final String? imageUrl;
   final String? photoFileId;
 
   @override
@@ -98,9 +104,9 @@ class _GreetingWidget extends StatelessWidget {
       children: [
         ClipOval(
           child: CachedImageWidget(
-            key: ValueKey(photoFileId),
-            fileId: photoFileId,
-            imageUrl: AppImages.defaultImage,
+            imageUrl: imageUrl,
+            cacheKey: photoFileId,
+            fallbackAsset: AppImages.defaultImage,
             width: 48.w,
             height: 48.w,
             fit: BoxFit.cover,
@@ -244,7 +250,8 @@ class _UnreadCountBadge extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.errorColor,
-            borderRadius: BorderRadius.circular(10.r),
+            shape: BoxShape.circle,
+            // borderRadius: BorderRadius.circular(10.r),
             border: Border.all(color: AppColors.white, width: 1.w),
           ),
           child: Text(

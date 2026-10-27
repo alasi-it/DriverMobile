@@ -57,15 +57,15 @@ class RequestHistoryCardWidget extends StatelessWidget {
           RouteAddressesRow(
             pickupLocationName: pickup?.locationName ?? '-',
             destinationLocationName: destination?.locationName ?? '-',
+            pickupAddress: pickup?.address,
+            destinationAddress: destination?.address,
           ),
           SizedBox(height: 16.h),
           const RouteConnector(),
           SizedBox(height: 16.h),
           RouteContactsRow(
-            pickupContactName: pickup?.contactName ?? '-',
-            pickupContactPhone: pickup?.contactNumber ?? '-',
-            destinationContactName: destination?.contactName ?? '-',
-            destinationContactPhone: destination?.contactNumber ?? '-',
+            pickupContactPhone: pickup?.contactNumber,
+            destinationContactPhone: destination?.contactNumber,
           ),
           if (specialInstructions != null &&
               specialInstructions.isNotEmpty) ...[

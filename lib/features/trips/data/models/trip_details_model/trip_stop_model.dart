@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:isnad_worker/core/utils/enums/pod_method_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_location_model.dart';
@@ -14,7 +15,9 @@ class TripStopModel extends Equatable {
   final TripStopLocationModel? destination;
   final String? specialInstructions;
   final TripStopStatus status;
+  final PodMethod podMethod;
   final bool isCancellationPending;
+  final bool canSendOtp;
   final bool canConfirmDelivery;
   final String? confirmDeliveryBlocker;
   final bool canRequestCancellation;
@@ -30,7 +33,9 @@ class TripStopModel extends Equatable {
     this.pickup,
     this.destination,
     this.specialInstructions,
+    this.podMethod = PodMethod.otpVerification,
     this.isCancellationPending = false,
+    this.canSendOtp = false,
     this.canConfirmDelivery = false,
     this.confirmDeliveryBlocker,
     this.canRequestCancellation = false,
@@ -51,12 +56,25 @@ class TripStopModel extends Equatable {
         ? null
         : TripStopLocationModel.fromJson(json['destination']),
     specialInstructions: json['specialInstructions'] as String?,
+    podMethod: PodMethodX.fromValue(json['podMethod'] as String?),
     isCancellationPending: json['isCancellationPending'] as bool? ?? false,
+    canSendOtp: json['canSendOtp'] as bool? ?? false,
     canConfirmDelivery: json['canConfirmDelivery'] as bool? ?? false,
     confirmDeliveryBlocker: json['confirmDeliveryBlocker'] as String?,
     canRequestCancellation: json['canRequestCancellation'] as bool? ?? false,
     cancellationBlocker: json['cancellationBlocker'] as String?,
   );
+
+  /// OTP stops are gated by [canSendOtp], photo-proof stops by
+  /// [canConfirmDelivery].
+  bool get canStartDelivery {
+    switch (podMethod) {
+      case PodMethod.otpVerification:
+        return canSendOtp;
+      case PodMethod.photoProof:
+        return canConfirmDelivery;
+    }
+  }
 
   @override
   List<Object?> get props => [
@@ -69,7 +87,9 @@ class TripStopModel extends Equatable {
     destination,
     specialInstructions,
     status,
+    podMethod,
     isCancellationPending,
+    canSendOtp,
     canConfirmDelivery,
     confirmDeliveryBlocker,
     canRequestCancellation,

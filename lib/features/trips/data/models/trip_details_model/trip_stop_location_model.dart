@@ -4,13 +4,11 @@ import 'package:equatable/equatable.dart';
 class TripStopLocationModel extends Equatable {
   final String? locationName;
   final String? address;
-  final String? contactName;
   final String? contactNumber;
 
   const TripStopLocationModel({
     this.locationName,
     this.address,
-    this.contactName,
     this.contactNumber,
   });
 
@@ -18,15 +16,9 @@ class TripStopLocationModel extends Equatable {
       TripStopLocationModel(
         locationName: json['locationName'] as String?,
         address: json['address'] as String?,
-        contactName: json['contactName'] as String?,
         contactNumber: json['contactNumber'] as String?,
       );
 
   @override
-  List<Object?> get props => [
-    locationName,
-    address,
-    contactName,
-    contactNumber,
-  ];
+  List<Object?> get props => [locationName, address, contactNumber];
 }

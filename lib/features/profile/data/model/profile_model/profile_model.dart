@@ -16,6 +16,7 @@ class ProfileModel {
   Shift? shift;
   Vehicle? vehicle;
   String? userName;
+  String? imageUrl;
 
   ProfileModel({
     this.driverId,
@@ -31,6 +32,7 @@ class ProfileModel {
     this.licenseStatus,
     this.shift,
     this.vehicle,
+    this.imageUrl,
     this.userName,
   });
 
@@ -46,6 +48,7 @@ class ProfileModel {
     licenseNumber: json['licenseNumber'] as String?,
     licenseExpiryDate: json['licenseExpiryDate'] as String?,
     licenseStatus: json['licenseStatus'] as String?,
+    imageUrl: json['imageUrl'] as String?,
     shift: json['shift'] == null
         ? null
         : Shift.fromJson(json['shift'] as Map<String, dynamic>),

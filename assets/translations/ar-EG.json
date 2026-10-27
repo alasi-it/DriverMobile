@@ -218,6 +218,7 @@
     "details": {
       "screen_title": "تفاصيل الرحلة",
       "start_trip_button": "بدء تنفيذ الرحلة",
+      "trip_started_successfully": "تم بدء الرحلة بنجاح",
       "scheduled_date": "التاريخ المجدول",
       "scheduled_time": "الوقت المجدول",
       "assigned_vehicle": "المركبة المخصصة",
@@ -244,6 +245,7 @@
       "delivery_notes": "ملاحظات التسليم",
       "status": {
         "unconfirmed": "غير مؤكد",
+        "in_progress": "قيد التنفيذ",
         "confirmed": "مؤكد",
         "cancelled": "ملغي"
       }
@@ -251,23 +253,21 @@
     "cancel_sheet": {
       "title": "إلغاء الطلب",
       "reason_title": "سبب الإلغاء",
+      "reason_hint": "اختر سبب الإلغاء",
       "notes_title": "ملاحظات إضافية",
       "notes_hint": "أي تفاصيل إضافية تود ذكرها...",
       "confirm_button": "إلغاء الطلب",
-      "reasons": {
-        "passenger_absence": "غياب الركاب",
-        "vehicle_breakdown": "تعطل المركبة",
-        "emergency": "ظروف طارئة",
-        "customer_cancellation": "إلغاء العميل",
-        "road_accident": "حادث على الطريق",
-        "other": "أسباب أخرى"
-      }
+      "success": "تم إرسال طلب الإلغاء بنجاح"
     },
     "delivery_sheet": {
       "title": "تأكيد التسليم",
       "otp_badge": "رمز التحقق (OTP)",
       "otp_title": "رمز التحقق (OTP)",
       "otp_subtitle": "أدخل رمز التحقق المكوّن من 4 أرقام الذي أرسله النظام للعامل",
+      "photo_badge": "إثبات بالصورة",
+      "photo_title": "صورة التسليم",
+      "photo_subtitle": "التقط صورة تثبت إتمام عملية التسليم",
+      "photo_pick": "اضغط لالتقاط صورة",
       "notes_title": "ملاحظات التسليم(اختياري)",
       "notes_hint": "أضف أي ملاحظات تتعلق بعملية التسليم...",
       "confirm_button": "تأكيد التسليم",
@@ -326,6 +326,9 @@
     "new_password": "كلمة المرور الجديدة",
     "confirm_new_password": "تأكيد كلمة المرور الجديدة",
     "change_password": "تغيير كلمة المرور",
+    "set_password": "تعيين كلمة المرور",
+    "first_login_password_hint": "هذا أول تسجيل دخول لك، يرجى تعيين كلمة مرور جديدة للمتابعة.",
+    "password_set_successfully": "تم تعيين كلمة المرور بنجاح، يرجى تسجيل الدخول مرة أخرى",
     "edit_notification_settings": "إعدادات الإشعارات",
     "sms": "رسائل SMS",
     "app_notification": "تنبيهات التطبيق",

@@ -13,11 +13,13 @@ import 'package:isnad_worker/core/utils/validators/app_validators.dart';
 import 'package:isnad_worker/core/utils/widgets/buttons/custom_button.dart';
 import 'package:isnad_worker/core/utils/widgets/fields/custom_field_phone.dart';
 import 'package:isnad_worker/core/utils/widgets/fields/custom_field_text.dart';
+import 'package:isnad_worker/core/utils/helper/jwt_helper.dart';
 import 'package:isnad_worker/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:isnad_worker/features/auth/presentation/screens/login_email_screen.dart';
 import 'package:isnad_worker/features/auth/presentation/widgets/auth_header_widget.dart';
 import 'package:isnad_worker/features/auth/presentation/widgets/auth_log_widget.dart';
 import 'package:isnad_worker/features/home/presentation/screens/main_home_screen.dart';
+import 'package:isnad_worker/features/profile/presentation/screens/first_login_password_screen/first_login_password_screen.dart';
 
 class LoginPhoneScreen extends StatefulWidget {
   const LoginPhoneScreen({super.key});
@@ -106,7 +108,11 @@ class _LoginPhoneScreenState extends State<LoginPhoneScreen> {
               state.data.refreshToken ?? '',
             );
             // await AuthGuard.clearGuest();
-            AppNavigator.remove(const MainHomeScreen());
+            AppNavigator.remove(
+              JwtHelper.isFirstLogin(state.data.token)
+                  ? const FirstLoginPasswordScreen()
+                  : const MainHomeScreen(),
+            );
           }
         },
 

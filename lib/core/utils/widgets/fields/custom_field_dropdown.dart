@@ -8,6 +8,7 @@ import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/validators/app_validators.dart';
+import 'package:isnad_worker/core/utils/widgets/filters/filter_sheet_header_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 
 class DropdownItem<T> {
@@ -33,6 +34,7 @@ class CustomFieldDropdown<T> extends StatelessWidget {
     this.titleStyle,
     this.formFieldKey,
     this.menuHeight,
+    this.showInBottomSheet = false,
   });
 
   final T? selected;
@@ -51,6 +53,10 @@ class CustomFieldDropdown<T> extends StatelessWidget {
   /// Without this, long lists (e.g. countries) expand to fit every item,
   /// pushing the menu off-screen instead of staying anchored under the field.
   final double? menuHeight;
+
+  /// Opens the items in a modal bottom sheet titled with [title] instead of
+  /// a menu anchored under the field.
+  final bool showInBottomSheet;
 
   String? get _selectedLabel {
     if (selected == null) return null;
@@ -136,6 +142,8 @@ class CustomFieldDropdown<T> extends StatelessWidget {
                   enabled: enabled,
                   hintText: hintText,
                   menuHeight: menuHeight,
+                  showInBottomSheet: showInBottomSheet,
+                  sheetTitle: title,
                   heading: heading,
                   placeholder: placeholder,
                   inputBg: inputBg,
@@ -226,6 +234,8 @@ class _ItemsDropdownSearch<T> extends StatelessWidget {
     required this.enabled,
     required this.hintText,
     required this.menuHeight,
+    required this.showInBottomSheet,
+    required this.sheetTitle,
     required this.heading,
     required this.placeholder,
     required this.inputBg,
@@ -238,6 +248,8 @@ class _ItemsDropdownSearch<T> extends StatelessWidget {
   final bool enabled;
   final String? hintText;
   final double? menuHeight;
+  final bool showInBottomSheet;
+  final String? sheetTitle;
   final Color heading;
   final Color placeholder;
   final Color inputBg;
@@ -269,57 +281,92 @@ class _ItemsDropdownSearch<T> extends StatelessWidget {
         placeholder: placeholder,
         inputBg: inputBg,
       ),
-      popupProps: PopupProps.menu(
-        showSearchBox: canSearch,
-        fit: FlexFit.loose,
-        constraints: BoxConstraints(
-          maxHeight: menuHeight ?? MediaQuery.of(context).size.height * 0.4,
-        ),
-        menuProps: MenuProps(
-          backgroundColor: inputBg,
-          elevation: 4,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.r),
-          ),
-        ),
-        searchFieldProps: TextFieldProps(
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: inputBg,
-            hintStyle: AppTextStyles.font13Regular.copyWith(color: placeholder),
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 12.w,
-              vertical: 12.h,
-            ),
-            border: AppDimensions.border(),
-            enabledBorder: AppDimensions.enabledBorder(),
-            focusedBorder: AppDimensions.focusedBorder(),
-          ),
-          style: AppTextStyles.font13Regular.copyWith(color: heading),
-        ),
-        emptyBuilder: (context, searchEntry) => Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-          child: Text(
-            'core.no_content'.tr(),
-            textAlign: TextAlign.center,
-            style: AppTextStyles.font14Regular.copyWith(color: placeholder),
-          ),
-        ),
-        itemBuilder: (context, item, isDisabled, isSelected) => Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          child: Row(
-            children: [
-              if (item.icon != null) ...[item.icon!, SizedBox(width: 8.w)],
-              Expanded(
-                child: Text(
-                  item.label,
-                  style: AppTextStyles.font14Regular.copyWith(color: heading),
+      popupProps: showInBottomSheet
+          ? PopupProps.modalBottomSheet(
+              showSearchBox: canSearch,
+              fit: FlexFit.loose,
+              title: sheetTitle == null
+                  ? null
+                  : Padding(
+                      padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
+                      child: FilterSheetHeader(title: sheetTitle!),
+                    ),
+              constraints: BoxConstraints(
+                maxHeight:
+                    menuHeight ?? MediaQuery.of(context).size.height * 0.6,
+              ),
+              modalBottomSheetProps: ModalBottomSheetProps(
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(20.r),
+                  ),
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
+              searchFieldProps: _searchFieldProps(),
+              emptyBuilder: _buildEmpty,
+              itemBuilder: _buildItem,
+            )
+          : PopupProps.menu(
+              showSearchBox: canSearch,
+              fit: FlexFit.loose,
+              constraints: BoxConstraints(
+                maxHeight:
+                    menuHeight ?? MediaQuery.of(context).size.height * 0.4,
+              ),
+              menuProps: MenuProps(
+                backgroundColor: inputBg,
+                elevation: 4,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+              ),
+              searchFieldProps: _searchFieldProps(),
+              emptyBuilder: _buildEmpty,
+              itemBuilder: _buildItem,
+            ),
     );
   }
+
+  TextFieldProps _searchFieldProps() => TextFieldProps(
+    decoration: InputDecoration(
+      filled: true,
+      fillColor: inputBg,
+      hintStyle: AppTextStyles.font13Regular.copyWith(color: placeholder),
+      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+      border: AppDimensions.border(),
+      enabledBorder: AppDimensions.enabledBorder(),
+      focusedBorder: AppDimensions.focusedBorder(),
+    ),
+    style: AppTextStyles.font13Regular.copyWith(color: heading),
+  );
+
+  Widget _buildEmpty(BuildContext context, String searchEntry) => Padding(
+    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+    child: Text(
+      'core.no_content'.tr(),
+      textAlign: TextAlign.center,
+      style: AppTextStyles.font14Regular.copyWith(color: placeholder),
+    ),
+  );
+
+  Widget _buildItem(
+    BuildContext context,
+    DropdownItem<T> item,
+    bool isDisabled,
+    bool isSelected,
+  ) => Padding(
+    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+    child: Row(
+      children: [
+        if (item.icon != null) ...[item.icon!, SizedBox(width: 8.w)],
+        Expanded(
+          child: Text(
+            item.label,
+            style: AppTextStyles.font14Regular.copyWith(color: heading),
+          ),
+        ),
+      ],
+    ),
+  );
 }

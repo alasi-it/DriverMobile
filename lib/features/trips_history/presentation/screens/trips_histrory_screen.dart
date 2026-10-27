@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
 import 'package:isnad_worker/core/utils/widgets/filters/custom_search_filed_with_filter_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/custom_app_bar.dart';
+import 'package:isnad_worker/features/trips/presentation/manager/trip_updates_cubit/trip_updates_cubit.dart';
 import 'package:isnad_worker/features/trips_history/presentation/manager/trips_counters_cubit/trips_counters_cubit.dart';
 import 'package:isnad_worker/features/trips_history/presentation/manager/trips_history_cubit/trips_history_cubit.dart';
 import 'package:isnad_worker/features/trips_history/presentation/widgets/trips_counters_widget.dart';
@@ -33,26 +34,34 @@ class _TripsHistoryScreenState extends State<TripsHistoryScreen> {
         BlocProvider(create: (_) => TripsCountersCubit()..getCounters()),
         BlocProvider(create: (_) => TripsHistoryCubit()..getTrips()),
       ],
-      child: Scaffold(
-        appBar: CustomAppBar(title: 'trips_history.Trips_History'.tr()),
-        body: Padding(
-          padding: AppPadding.symmetric(),
-          child: Column(
-            spacing: 32.h,
-            children: [
-              const TripsCountersWidget(),
-              // Builder gives a context below the MultiBlocProvider.
-              Builder(
-                builder: (context) => CustomSearchFiledWithFilterWidget(
-                  padding: EdgeInsets.only(bottom: 16.h),
-                  controller: _searchController,
-                  onChanged: context.read<TripsHistoryCubit>().search,
+      child: BlocListener<TripUpdatesCubit, TripUpdatesState>(
+        listener: (context, _) {
+          context.read<TripsCountersCubit>().getCounters();
+          context.read<TripsHistoryCubit>().getTrips();
+        },
+        child: Scaffold(
+          appBar: CustomAppBar(title: 'trips_history.Trips_History'.tr()),
+          body: Padding(
+            padding: AppPadding.symmetric(),
+            child: Column(
+              spacing: 32.h,
+              children: [
+                const TripsCountersWidget(),
+                // Builder gives a context below the MultiBlocProvider.
+                Builder(
+                  builder: (context) => CustomSearchFiledWithFilterWidget(
+                    padding: EdgeInsets.only(bottom: 16.h),
+                    controller: _searchController,
+                    onChanged: context.read<TripsHistoryCubit>().search,
+                  ),
                 ),
-              ),
-              Expanded(
-                child: TripsHistoryWidget(searchController: _searchController),
-              ),
-            ],
+                Expanded(
+                  child: TripsHistoryWidget(
+                    searchController: _searchController,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
