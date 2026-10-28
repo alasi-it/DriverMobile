@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:isnad_worker/core/utils/enums/pod_method_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_delivery_model.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_location_model.dart';
 
 /// One item of `stops` in `GET /logistics/driver-app/trips/{id}`.
@@ -22,6 +23,7 @@ class TripStopModel extends Equatable {
   final String? confirmDeliveryBlocker;
   final bool canRequestCancellation;
   final String? cancellationBlocker;
+  final TripStopDeliveryModel? delivery;
 
   const TripStopModel({
     required this.sequence,
@@ -40,6 +42,7 @@ class TripStopModel extends Equatable {
     this.confirmDeliveryBlocker,
     this.canRequestCancellation = false,
     this.cancellationBlocker,
+    this.delivery,
   });
 
   factory TripStopModel.fromJson(Map<String, dynamic> json) => TripStopModel(
@@ -63,6 +66,9 @@ class TripStopModel extends Equatable {
     confirmDeliveryBlocker: json['confirmDeliveryBlocker'] as String?,
     canRequestCancellation: json['canRequestCancellation'] as bool? ?? false,
     cancellationBlocker: json['cancellationBlocker'] as String?,
+    delivery: json['delivery'] == null
+        ? null
+        : TripStopDeliveryModel.fromJson(json['delivery']),
   );
 
   /// OTP stops are gated by [canSendOtp], photo-proof stops by
@@ -94,5 +100,6 @@ class TripStopModel extends Equatable {
     confirmDeliveryBlocker,
     canRequestCancellation,
     cancellationBlocker,
+    delivery,
   ];
 }

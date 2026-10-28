@@ -11,26 +11,20 @@ import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_model.dart';
 
 class RequestHistoryCardWidget extends StatelessWidget {
-  const RequestHistoryCardWidget({
-    super.key,
-    required this.stop,
-    this.otpVerified = false,
-    this.proofImageUrl,
-    this.deliveryNotes,
-  });
+  const RequestHistoryCardWidget({super.key, required this.stop});
 
   final TripStopModel stop;
-  final bool otpVerified;
-  final String? proofImageUrl;
-  final String? deliveryNotes;
-
-  bool get _hasProofOfDelivery => otpVerified || proofImageUrl != null;
 
   @override
   Widget build(BuildContext context) {
     final pickup = stop.pickup;
     final destination = stop.destination;
     final specialInstructions = stop.specialInstructions;
+    final delivery = stop.delivery;
+    final otpVerified = delivery?.otpVerified ?? false;
+    final proofFileIds = delivery?.proofFileIds ?? const <String>[];
+    final hasProofOfDelivery = otpVerified || proofFileIds.isNotEmpty;
+    final deliveryNotes = delivery?.notes?.trim() ?? '';
     final passengers = 'trips.passengers_count'.tr(
       namedArgs: {'count': '${stop.numberOfPassengers}'},
     );
@@ -74,10 +68,10 @@ class RequestHistoryCardWidget extends StatelessWidget {
             SizedBox(height: 16.h),
             _SpecialInstructions(text: specialInstructions),
           ],
-          if (_hasProofOfDelivery || deliveryNotes != null) ...[
+          if (hasProofOfDelivery || deliveryNotes.isNotEmpty) ...[
             SizedBox(height: 16.h),
             AppContainer(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+              padding: EdgeInsets.all(16.w),
               width: double.infinity,
               color: AppColors.neutralSurface,
               borderRadius: BorderRadius.circular(8.r),
@@ -85,13 +79,13 @@ class RequestHistoryCardWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 16.h,
                 children: [
-                  if (_hasProofOfDelivery)
+                  if (hasProofOfDelivery)
                     _ProofOfDelivery(
                       otpVerified: otpVerified,
-                      proofImageUrl: proofImageUrl,
+                      proofFileIds: proofFileIds,
                     ),
-                  if (deliveryNotes != null)
-                    _DeliveryNotes(text: deliveryNotes!),
+                  if (deliveryNotes.isNotEmpty)
+                    _DeliveryNotes(text: deliveryNotes),
                 ],
               ),
             ),
@@ -137,10 +131,15 @@ class _SpecialInstructions extends StatelessWidget {
 }
 
 class _ProofOfDelivery extends StatelessWidget {
-  const _ProofOfDelivery({required this.otpVerified, this.proofImageUrl});
+  const _ProofOfDelivery({
+    required this.otpVerified,
+    required this.proofFileIds,
+  });
 
   final bool otpVerified;
-  final String? proofImageUrl;
+
+  /// Shown instead of the OTP row when the stop was confirmed by photo.
+  final List<String> proofFileIds;
 
   @override
   Widget build(BuildContext context) {
@@ -154,29 +153,28 @@ class _ProofOfDelivery extends StatelessWidget {
             color: AppColors.typographySubtitle,
           ),
         ),
-        if (proofImageUrl != null) ...[
+        if (proofFileIds.isNotEmpty) ...[
           Text(
             'trips.request_item.proof_image_label'.tr(),
             style: AppTextStyles.font13Regular.copyWith(
               color: AppColors.typographyBody,
             ),
           ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12.r),
-            child: CachedImageWidget(
-              imageUrl: proofImageUrl,
-              height: 160.h,
+          for (final fileId in proofFileIds)
+            CachedImageWidget(
+              key: ValueKey(fileId),
+              fileId: fileId,
+              height: 180.h,
               width: double.infinity,
-              fit: BoxFit.cover,
+              radius: 12.r,
             ),
-          ),
         ] else if (otpVerified)
           Row(
             mainAxisSize: MainAxisSize.min,
             spacing: 6.w,
             children: [
               Icon(
-                Icons.check_circle,
+                Icons.check_circle_outline,
                 size: 18.sp,
                 color: AppColors.successForeground,
               ),

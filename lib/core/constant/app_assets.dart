@@ -42,6 +42,7 @@ class AppIcons {
   static String mageFilter = '$_icons/mage_filter.svg';
   static String licencesIcon = '$_icons/licences.svg';
   static String warningTriangleIcon = '$_icons/warning_triangle_icon.svg';
+  static String deliveryConfirmIcon = '$_icons/delivery_confirm_icon.svg';
   static String profileCallIcon = '$_icons/call.svg';
 
   static String profileIcon = '$_icons/profile.svg';

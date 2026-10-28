@@ -8,16 +8,10 @@ import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 
 class PhotoProofSection extends StatelessWidget {
-  const PhotoProofSection({
-    super.key,
-    required this.onPick,
-    this.image,
-    this.uploading = false,
-  });
+  const PhotoProofSection({super.key, required this.onPick, this.image});
 
   final VoidCallback? onPick;
   final File? image;
-  final bool uploading;
 
   @override
   Widget build(BuildContext context) {
@@ -51,16 +45,8 @@ class PhotoProofSection extends StatelessWidget {
             child: image != null
                 ? ClipRRect(
                     borderRadius: BorderRadius.circular(12.r),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Image.file(image!, fit: BoxFit.cover),
-                        if (uploading)
-                          const ColoredBox(
-                            color: Colors.black38,
-                            child: Center(child: CircularProgressIndicator()),
-                          ),
-                      ],
+                    child: SizedBox.expand(
+                      child: Image.file(image!, fit: BoxFit.cover),
                     ),
                   )
                 : Column(

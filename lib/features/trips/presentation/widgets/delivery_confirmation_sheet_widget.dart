@@ -4,8 +4,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
+import 'package:isnad_worker/core/utils/dialogs/image_source_sheet.dart';
 import 'package:isnad_worker/core/utils/enums/pod_method_enum.dart';
 import 'package:isnad_worker/core/utils/helper/app_toast.dart';
 import 'package:isnad_worker/core/utils/validators/app_validators.dart';
@@ -94,13 +94,13 @@ class _DeliveryConfirmationSheetViewState
   }
 
   Future<void> _pickProofImage() async {
-    final file = await ImagePicker().pickImage(
-      source: ImageSource.camera,
-      imageQuality: 85,
+    final image = await ImageSourceSheet.pick(
+      context,
+      title: 'trips.delivery_sheet.photo_title'.tr(),
       maxWidth: 1280,
     );
-    if (file == null || !mounted) return;
-    setState(() => _proofImage = File(file.path));
+    if (image == null || !mounted) return;
+    setState(() => _proofImage = image);
   }
 
   void _submit() {
@@ -179,7 +179,6 @@ class _DeliveryConfirmationSheetViewState
                       PodMethod.photoProof => [
                         PhotoProofSection(
                           image: _proofImage,
-                          uploading: loading,
                           onPick: loading ? null : _pickProofImage,
                         ),
                       ],

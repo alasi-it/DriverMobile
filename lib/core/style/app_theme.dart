@@ -280,7 +280,7 @@ class AppTheme {
       unselectedItemColor: AppColors.typographySubtitleDark,
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: AppColors.backgroundSecondaryDark,
+      backgroundColor: AppColors.cardBackgroundDark,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(12.r)),
       ),

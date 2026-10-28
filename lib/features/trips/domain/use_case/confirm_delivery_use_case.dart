@@ -27,11 +27,15 @@ class ConfirmDeliveryUseCaseParams {
   /// Set for photo-proof stops.
   final List<String>? proofFileIds;
 
+  /// Optional; sent empty when the driver adds none.
+  final String note;
+
   ConfirmDeliveryUseCaseParams({
     required this.tripId,
     required this.transportationRequestId,
     this.code,
     this.proofFileIds,
+    this.note = '',
   });
 
   /// [tripId] and [transportationRequestId] go in the URL, not the body.
@@ -39,6 +43,7 @@ class ConfirmDeliveryUseCaseParams {
     return {
       if (code != null) 'code': code,
       if (proofFileIds != null) 'proofFileIds': proofFileIds,
+      'note': note,
     };
   }
 }

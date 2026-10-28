@@ -67,7 +67,6 @@ class FileManagementRemoteDataSourceImpl
       () => networkManager.post(
         url: FILE_UPLOAD_URL,
         query: {'directoryId': directoryId},
-        headers: {'Content-Type': 'multipart/form-data'},
         data: formData,
         onSendProgress: onSendProgress,
       ),

@@ -95,6 +95,8 @@ class DioHelper {
     Map<String, dynamic>? query,
     dynamic data,
   }) async {
+    dio!.options.headers =
+        data is FormData ? {} : {'Content-Type': 'application/json'};
     return await dio!.put(url, data: data, queryParameters: query);
   }
 

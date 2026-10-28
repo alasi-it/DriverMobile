@@ -18,6 +18,11 @@
     "upload_image": "Upload image",
     "upload_file": "Upload file"
   },
+  "exit_app": {
+    "title": "Are you sure you want to exit the app?",
+    "cancel": "Cancel",
+    "exit": "Exit"
+  },
   "error_screen": {
     "title": "Something went wrong",
     "subtitle": "An unexpected error occurred and has been logged.\nOur team will review it.",
@@ -268,7 +273,7 @@
       "photo_badge": "Photo proof",
       "photo_title": "Delivery photo",
       "photo_subtitle": "Take a photo that proves the delivery was completed",
-      "photo_pick": "Tap to take a photo",
+      "photo_pick": "Tap to add a photo",
       "photo_required": "Take a delivery photo first",
       "notes_title": "Delivery notes (optional)",
       "notes_hint": "Add any notes about the delivery...",

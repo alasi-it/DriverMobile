@@ -32,10 +32,10 @@ class DeliverySheetHeaderRow extends StatelessWidget {
               padding: EdgeInsets.all(8.r),
               shape: BoxShape.circle,
               boxShadow: [],
-              color: AppColors.errorSurface,
+              // color: AppColors.errorSurface,
               child: SvgPicture.asset(
-                AppIcons.warningTriangleIcon,
-                color: AppColors.errorForeground,
+                AppIcons.deliveryConfirmIcon,
+                // color: AppColors.errorForeground,
               ),
             ),
             Column(
