@@ -148,6 +148,9 @@ class AppColors {
   //notifications icon background
   static const Color notificationIconBackground = Color(0x331D585E);
 
+  //home search field & filter button background
+  static const Color searchFieldBackground = Color(0x331C585C);
+
   // OnBoarding Button
   static Color get onboardingButton => secondary600;
   static const Color dotColor = Color(0xff3CBFC8);

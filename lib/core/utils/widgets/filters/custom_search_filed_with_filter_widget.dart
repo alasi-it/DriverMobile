@@ -105,14 +105,15 @@ class CustomSearchFiledWithFilterWidget extends StatelessWidget {
               onTap: onAddTap,
               child: AppContainer(
                 boxShadow: [],
-                padding: EdgeInsets.all(12.r),
+                padding: EdgeInsets.all(10.r),
                 shape: BoxShape.circle,
                 color: AppColors.cardBackground,
                 border: Border.all(color: AppColors.border),
                 child: SvgPicture.asset(
                   AppIcons.mageFilter,
-                  height: 22.h,
-                  width: 22.w,
+                  color: AppColors.grey100,
+                  height: 20.h,
+                  width: 20.w,
                 ),
               ),
             ),

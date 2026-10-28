@@ -35,7 +35,7 @@ class HomeTopBarWidget extends StatelessWidget {
       ),
       child: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0.h),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
