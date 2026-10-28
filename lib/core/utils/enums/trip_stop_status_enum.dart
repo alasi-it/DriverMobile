@@ -12,11 +12,11 @@ extension TripStopStatusX on TripStopStatus {
   String get labelKey {
     switch (this) {
       case TripStopStatus.pending:
-        return 'trips.request_item.status.unconfirmed';
+        return 'trips.request_item.status.pending';
       case TripStopStatus.inProgress:
         return 'trips.request_item.status.in_progress';
       case TripStopStatus.delivered:
-        return 'trips.request_item.status.confirmed';
+        return 'trips.request_item.status.delivered';
       case TripStopStatus.cancelled:
         return 'trips.request_item.status.cancelled';
     }

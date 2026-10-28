@@ -40,6 +40,7 @@ import 'package:isnad_worker/features/notification/data/repo/notification_repo_i
 import 'package:isnad_worker/features/notification/domain/repo/notification_repo.dart';
 import 'package:isnad_worker/features/notification/domain/use_case/get_notifications_use_case.dart';
 import 'package:isnad_worker/features/notification/domain/use_case/get_unread_notifications_count_use_case.dart';
+import 'package:isnad_worker/features/notification/domain/use_case/mark_all_notifications_as_read_use_case.dart';
 import 'package:isnad_worker/features/notification/domain/use_case/mark_notification_as_read_use_case.dart';
 import 'package:isnad_worker/features/profile/data/data_source/profile_remote_data_source.dart';
 import 'package:isnad_worker/features/profile/data/repo/profile_repo_imp.dart';
@@ -53,9 +54,12 @@ import 'package:isnad_worker/features/profile/domain/use_case/update_profile_use
 import 'package:isnad_worker/features/trips/data/data_source/trips_remote_data_source.dart';
 import 'package:isnad_worker/features/trips/data/repo/trips_repo_imp.dart';
 import 'package:isnad_worker/features/trips/domain/repo/trips_repo.dart';
+import 'package:isnad_worker/features/trips/domain/use_case/confirm_delivery_use_case.dart';
+import 'package:isnad_worker/features/trips/domain/use_case/create_proof_directory_use_case.dart';
 import 'package:isnad_worker/features/trips/domain/use_case/get_cancellation_reasons_use_case.dart';
 import 'package:isnad_worker/features/trips/domain/use_case/get_trip_details_use_case.dart';
 import 'package:isnad_worker/features/trips/domain/use_case/request_trip_cancellation_use_case.dart';
+import 'package:isnad_worker/features/trips/domain/use_case/send_delivery_otp_use_case.dart';
 import 'package:isnad_worker/features/trips/domain/use_case/start_trip_use_case.dart';
 import 'package:isnad_worker/features/trips_history/data/data_source/trips_history_remote_data_source.dart';
 import 'package:isnad_worker/features/trips_history/data/repo/trips_history_repo_imp.dart';
@@ -223,6 +227,15 @@ class ServiceLocator {
     sl.registerLazySingleton<RequestTripCancellationUseCase>(
       () => RequestTripCancellationUseCase(repository: sl()),
     );
+    sl.registerLazySingleton<CreateProofDirectoryUseCase>(
+      () => CreateProofDirectoryUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<SendDeliveryOtpUseCase>(
+      () => SendDeliveryOtpUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<ConfirmDeliveryUseCase>(
+      () => ConfirmDeliveryUseCase(repository: sl()),
+    );
 
     // Notification use cases
     sl.registerLazySingleton<GetNotificationsUseCase>(
@@ -233,6 +246,9 @@ class ServiceLocator {
     );
     sl.registerLazySingleton<MarkNotificationAsReadUseCase>(
       () => MarkNotificationAsReadUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<MarkAllNotificationsAsReadUseCase>(
+      () => MarkAllNotificationsAsReadUseCase(repository: sl()),
     );
 
     // Lookups use cases

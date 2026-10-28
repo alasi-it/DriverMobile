@@ -66,6 +66,8 @@ class RequestHistoryCardWidget extends StatelessWidget {
           RouteContactsRow(
             pickupContactPhone: pickup?.contactNumber,
             destinationContactPhone: destination?.contactNumber,
+            pickupContactName: pickup?.contactName,
+            destinationContactName: destination?.contactName,
           ),
           if (specialInstructions != null &&
               specialInstructions.isNotEmpty) ...[

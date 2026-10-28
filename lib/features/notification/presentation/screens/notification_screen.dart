@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
+import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/helper/app_toast.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/custom_app_bar.dart';
 import 'package:isnad_worker/core/utils/widgets/status/custom_empty.dart';
@@ -20,9 +22,50 @@ class NotificationScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => GetNotificationsCubit()..fetchNotifications(),
       child: Scaffold(
-        appBar: CustomAppBar(title: 'notifications.title'.tr()),
+        appBar: CustomAppBar(
+          title: 'notifications.title'.tr(),
+          actions: const [_MarkAllAsReadButton()],
+        ),
         body: const _NotificationsBody(),
       ),
+    );
+  }
+}
+
+/// Shown only while some loaded notification is still unread.
+class _MarkAllAsReadButton extends StatelessWidget {
+  const _MarkAllAsReadButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<GetNotificationsCubit, GetNotificationsState>(
+      builder: (context, state) {
+        final cubit = context.read<GetNotificationsCubit>();
+        if (state is GetNotificationsMarkingAllAsReadState) {
+          return SizedBox(
+            width: 20.w,
+            height: 20.w,
+            child: CircularProgressIndicator(
+              strokeWidth: 2.w,
+              color: AppColors.primary,
+            ),
+          );
+        }
+        if (!cubit.notifications.any((n) => !n.isRead)) {
+          return const SizedBox.shrink();
+        }
+        return GestureDetector(
+          onTap: cubit.markAllAsRead,
+          child: Text(
+            'notifications.mark_all_as_read'.tr(),
+            style: AppTextStyles.font14Regular.copyWith(
+              color: AppColors.primary,
+              decoration: TextDecoration.underline,
+              decorationColor: AppColors.primary,
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -57,6 +100,8 @@ class _NotificationsBody extends StatelessWidget {
       child: BlocConsumer<GetNotificationsCubit, GetNotificationsState>(
         listener: (context, state) {
           if (state is GetNotificationsLoadMoreFailureState) {
+            AppToast.error(state.message);
+          } else if (state is GetNotificationsMarkAllAsReadFailureState) {
             AppToast.error(state.message);
           }
         },

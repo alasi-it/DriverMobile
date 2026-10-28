@@ -51,13 +51,13 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     return response.data ?? (throw ServerException('Empty response'));
   }
 
+  @override
   Future<String> changePassword(ChangePasswordUseCaseParams params) async {
-    final data = await RemoteDataSourceCallHandler().call<String>(
+    await RemoteDataSourceCallHandler().call<bool>(
       () => networkManager.post(url: CHANGE_PASSWORD_URL, data: params.toMap()),
-      (json) => (json),
+      (json) => json == true,
     );
-
-    return 'change_password'.tr() ?? (throw ServerException('Empty response'));
+    return 'profile.password_updated_successfully'.tr();
   }
 
   @override

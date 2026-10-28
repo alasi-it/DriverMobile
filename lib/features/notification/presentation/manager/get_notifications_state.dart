@@ -43,3 +43,17 @@ class GetNotificationsLoadMoreFailureState extends GetNotificationsState {
   @override
   List<Object?> get props => [message];
 }
+
+class GetNotificationsMarkingAllAsReadState extends GetNotificationsState {
+  @override
+  List<Object?> get props => [];
+}
+
+class GetNotificationsMarkAllAsReadFailureState extends GetNotificationsState {
+  final String message;
+
+  GetNotificationsMarkAllAsReadFailureState(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}

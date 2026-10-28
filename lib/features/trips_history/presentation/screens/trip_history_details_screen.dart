@@ -98,11 +98,14 @@ class TripHistoryDetailsScreen extends StatelessWidget {
         pickup: const TripStopLocationModel(
           locationName: 'Loading pickup location',
           address: 'Loading pickup address',
+          contactName: 'Loading contact name',
           contactNumber: '+966 00 000 0000',
         ),
         destination: const TripStopLocationModel(
           locationName: 'Loading destination',
           address: 'Loading destination address',
+          contactName: 'Loading contact name',
+          contactNumber: '+966 00 000 0000',
         ),
       ),
     ),

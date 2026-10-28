@@ -125,11 +125,14 @@ class TripDetailsScreen extends StatelessWidget {
         pickup: const TripStopLocationModel(
           locationName: 'Loading pickup location',
           address: 'Loading pickup address',
+          contactName: 'Loading contact name',
           contactNumber: '+966 00 000 0000',
         ),
         destination: const TripStopLocationModel(
           locationName: 'Loading destination',
           address: 'Loading destination address',
+          contactName: 'Loading contact name',
+          contactNumber: '+966 00 000 0000',
         ),
       ),
     ),
@@ -181,11 +184,17 @@ class _TripDetailsBody extends StatelessWidget {
           for (final stop in trip.stops)
             TransferRequestCardWidget(
               stop: stop,
-              onConfirm: () => DeliveryConfirmationSheetWidget.show(
-                context,
-                orderId: stop.requestNumber,
-                podMethod: stop.podMethod,
-              ),
+              onConfirm: () async {
+                final delivered = await DeliveryConfirmationSheetWidget.show(
+                  context,
+                  tripId: trip.id,
+                  stop: stop,
+                );
+                if (delivered && context.mounted) {
+                  context.read<TripDetailsCubit>().getTripDetails(trip.id);
+                  context.read<TripUpdatesCubit>().tripUpdated(trip.id);
+                }
+              },
               onCancel: () async {
                 final cancelled = await CanceledSheetWidget.show(
                   context,

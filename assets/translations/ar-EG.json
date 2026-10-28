@@ -238,15 +238,16 @@
       "destination": "الوجهة",
       "cancel_request": "إلغاء الطلب",
       "confirm_delivery": "تأكيد التسليم",
+      "delivery_confirmed": "تم تأكيد التسليم",
       "special_instructions": "تعليمات خاصة",
       "proof_data": "بيانات الإثبات",
       "otp_verified": "تم التحقق من رمز OTP",
       "proof_image_label": "صورة الإثبات المرفقة",
       "delivery_notes": "ملاحظات التسليم",
       "status": {
-        "unconfirmed": "غير مؤكد",
+        "pending": "قيد الانتظار",
         "in_progress": "قيد التنفيذ",
-        "confirmed": "مؤكد",
+        "delivered": "تم التسليم",
         "cancelled": "ملغي"
       }
     },
@@ -268,6 +269,7 @@
       "photo_title": "صورة التسليم",
       "photo_subtitle": "التقط صورة تثبت إتمام عملية التسليم",
       "photo_pick": "اضغط لالتقاط صورة",
+      "photo_required": "يرجى التقاط صورة التسليم أولاً",
       "notes_title": "ملاحظات التسليم(اختياري)",
       "notes_hint": "أضف أي ملاحظات تتعلق بعملية التسليم...",
       "confirm_button": "تأكيد التسليم",
@@ -306,6 +308,7 @@
   "notifications": {
     "title": "الإشعارات",
     "mark_as_read": "تمييز كمقروءة",
+    "mark_all_as_read": "تمييز الكل كمقروء",
     "no_notification": "لا توجد إشعارات",
     "view_trip": "عرض الرحلة",
     "close": "إغلاق",
@@ -329,6 +332,7 @@
     "set_password": "تعيين كلمة المرور",
     "first_login_password_hint": "هذا أول تسجيل دخول لك، يرجى تعيين كلمة مرور جديدة للمتابعة.",
     "password_set_successfully": "تم تعيين كلمة المرور بنجاح، يرجى تسجيل الدخول مرة أخرى",
+    "password_updated_successfully": "تم تحديث كلمة المرور بنجاح",
     "edit_notification_settings": "إعدادات الإشعارات",
     "sms": "رسائل SMS",
     "app_notification": "تنبيهات التطبيق",

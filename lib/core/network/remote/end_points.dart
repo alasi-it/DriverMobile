@@ -25,6 +25,10 @@ String CONFIRM_FORGET_PASSWORD =
 String get NOTIFICATION_LIST_URL => '$BASE_URL/NotificationCenter/list';
 String get NOTIFICATION_READ_URL =>
     '$BASE_URL/NotificationCenter/ReadNotification';
+String get NOTIFICATION_READ_ALL_URL =>
+    '$BASE_URL/NotificationCenter/ReadAllNotifications';
+String get NOTIFICATION_UNREAD_COUNT_URL =>
+    '$BASE_URL/NotificationCenter/unread-count';
 String PROFILE_URL = '$BASE_URL/logistics/driver-app/me';
 String DRIVER_TRIPS_URL = '$BASE_URL/logistics/driver-app/trips';
 String DRIVER_TRIPS_COUNTERS_URL =
@@ -33,9 +37,21 @@ String driverTripDetailsUrl(String tripId) => '$DRIVER_TRIPS_URL/$tripId';
 String startTripUrl(String tripId) => '$DRIVER_TRIPS_URL/$tripId/start';
 String tripCancellationRequestsUrl(String tripId) =>
     '$DRIVER_TRIPS_URL/$tripId/cancellation-requests';
+String tripStopProofDirectoryUrl(
+  String tripId,
+  String transportationRequestId,
+) => '$DRIVER_TRIPS_URL/$tripId/stops/$transportationRequestId/proof-directory';
+String tripStopOtpUrl(String tripId, String transportationRequestId) =>
+    '$DRIVER_TRIPS_URL/$tripId/stops/$transportationRequestId/otp';
+String tripStopConfirmDeliveryUrl(
+  String tripId,
+  String transportationRequestId,
+) =>
+    '$DRIVER_TRIPS_URL/$tripId/stops/$transportationRequestId/confirm-delivery';
 String CANCELLATION_REASONS_URL =
     '$BASE_URL/logistics/driver-app/cancellation-reasons';
-String CHANGE_PASSWORD_URL = '$BASE_URL/me/change-password';
+String CHANGE_PASSWORD_URL =
+    '$BASE_URL/logistics/driver-app/me/change-password';
 String FIRST_LOGIN_RESET_PASSWORD_URL =
     '$BASE_URL/logistics/driver-app/me/first-login-reset-password';
 String REFRESH_TOKEN_URL = '$BASE_URL/Authentication/RefreshToken';

@@ -9,4 +9,5 @@ abstract class NotificationRepo {
   );
   Future<Either<Failure, int>> getUnreadNotificationsCount();
   Future<Either<Failure, void>> markNotificationAsRead(String id);
+  Future<Either<Failure, void>> markAllNotificationsAsRead();
 }

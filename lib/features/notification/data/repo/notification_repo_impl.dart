@@ -40,4 +40,11 @@ class NotificationRepoImpl implements NotificationRepo {
       return await remoteDataSource.markNotificationAsRead(id);
     });
   }
+
+  @override
+  Future<Either<Failure, void>> markAllNotificationsAsRead() async {
+    return await RepoImplCallHandler<void>(networkInfo)(() async {
+      return await remoteDataSource.markAllNotificationsAsRead();
+    });
+  }
 }

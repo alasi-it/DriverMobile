@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:isnad_worker/core/network/errors/exception.dart';
 import 'package:isnad_worker/core/network/remote/apis/dio_helper.dart';
 import 'package:isnad_worker/core/network/remote/apis/hanlders/remote_data_source_handler.dart';
@@ -11,6 +12,7 @@ abstract class NotificationRemoteDataSource {
   );
   Future<int> getUnreadNotificationsCount();
   Future<void> markNotificationAsRead(String id);
+  Future<void> markAllNotificationsAsRead();
 }
 
 class NotificationRemoteDataSourceImpl implements NotificationRemoteDataSource {
@@ -38,21 +40,12 @@ class NotificationRemoteDataSourceImpl implements NotificationRemoteDataSource {
 
   @override
   Future<int> getUnreadNotificationsCount() async {
-    final response = await networkManager.get(
-      url: NOTIFICATION_LIST_URL,
-      query: {'UnRead': true, 'MaxResultCount': 1, 'SkipCount': 0},
+    final data = await RemoteDataSourceCallHandler().call<int>(
+      () => networkManager.get(url: NOTIFICATION_UNREAD_COUNT_URL),
+      (json) => (json as Map<String, dynamic>)['count'] as int? ?? 0,
     );
 
-    if (response.statusCode != 200 && response.statusCode != 201) {
-      throw ServerException.fromResponse(response);
-    }
-
-    final responseData = response.data;
-    if (responseData is! Map<String, dynamic>) {
-      throw ServerException('Unexpected response format');
-    }
-
-    return responseData['totalCount'] as int? ?? 0;
+    return data.data ?? 0;
   }
 
   @override
@@ -61,7 +54,18 @@ class NotificationRemoteDataSourceImpl implements NotificationRemoteDataSource {
       url: NOTIFICATION_READ_URL,
       data: {'id': id},
     );
+    _ensureSuccess(response);
+  }
 
+  @override
+  Future<void> markAllNotificationsAsRead() async {
+    final response = await networkManager.post(url: NOTIFICATION_READ_ALL_URL);
+    _ensureSuccess(response);
+  }
+
+  /// Read endpoints may answer with an empty body, so the envelope is only
+  /// checked when one is returned.
+  void _ensureSuccess(Response response) {
     if (response.statusCode == null || response.statusCode! >= 400) {
       throw ServerException.fromResponse(response);
     }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/constant/app_assets.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
+import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
 import 'package:isnad_worker/core/utils/widgets/buttons/custom_button.dart';
@@ -61,8 +62,15 @@ class TransferRequestCardWidget extends StatelessWidget {
           RouteContactsRow(
             pickupContactPhone: pickup?.contactNumber,
             destinationContactPhone: destination?.contactNumber,
+            pickupContactName: pickup?.contactName,
+            destinationContactName: destination?.contactName,
           ),
-          if (stop.canStartDelivery || stop.canRequestCancellation) ...[
+          if (stop.status == TripStopStatus.delivered) ...[
+            SizedBox(height: 16.h),
+            Divider(height: 1.h, color: AppColors.divider),
+            SizedBox(height: 16.h),
+            const _DeliveredBanner(),
+          ] else if (stop.canStartDelivery || stop.canRequestCancellation) ...[
             SizedBox(height: 16.h),
             Divider(height: 1.h, color: AppColors.divider),
             SizedBox(height: 16.h),
@@ -71,6 +79,39 @@ class TransferRequestCardWidget extends StatelessWidget {
               onCancel: stop.canRequestCancellation ? onCancel : null,
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _DeliveredBanner extends StatelessWidget {
+  const _DeliveredBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return AppContainer(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 12.w),
+      color: AppColors.successContainerBackground,
+      border: Border.all(color: AppColors.successBorder),
+      borderRadius: BorderRadius.circular(12.r),
+      boxShadow: [],
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 8.w,
+        children: [
+          Icon(
+            Icons.check_circle_rounded,
+            color: AppColors.successForeground,
+            size: 20.sp,
+          ),
+          Text(
+            'trips.request_item.delivery_confirmed'.tr(),
+            style: AppTextStyles.font14SemiBold.copyWith(
+              color: AppColors.successForeground,
+            ),
+          ),
         ],
       ),
     );

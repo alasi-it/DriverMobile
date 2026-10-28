@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/constant/app_assets.dart';
@@ -104,6 +104,7 @@ class RouteAddressesRow extends StatelessWidget {
       children: [
         Expanded(
           child: AddressColumn(
+            labelKey: 'trips.request_item.pickup_point',
             locationName: pickupLocationName,
             address: pickupAddress,
             alignment: CrossAxisAlignment.start,
@@ -112,6 +113,7 @@ class RouteAddressesRow extends StatelessWidget {
         SizedBox(width: 16.w),
         Expanded(
           child: AddressColumn(
+            labelKey: 'trips.request_item.destination',
             locationName: destinationLocationName,
             address: destinationAddress,
             alignment: CrossAxisAlignment.end,
@@ -125,11 +127,13 @@ class RouteAddressesRow extends StatelessWidget {
 class AddressColumn extends StatelessWidget {
   const AddressColumn({
     super.key,
+    required this.labelKey,
     required this.locationName,
     required this.alignment,
     this.address,
   });
 
+  final String labelKey;
   final String locationName;
   final String? address;
   final CrossAxisAlignment alignment;
@@ -143,6 +147,13 @@ class AddressColumn extends StatelessWidget {
       crossAxisAlignment: alignment,
       spacing: 4.h,
       children: [
+        Text(
+          labelKey.tr(),
+          textAlign: textAlign,
+          style: AppTextStyles.font12Regular.copyWith(
+            color: AppColors.typographySubtitle,
+          ),
+        ),
         Text(
           locationName,
           textAlign: textAlign,
@@ -243,10 +254,14 @@ class RouteContactsRow extends StatelessWidget {
     super.key,
     this.pickupContactPhone,
     this.destinationContactPhone,
+    this.pickupContactName,
+    this.destinationContactName,
   });
 
   final String? pickupContactPhone;
   final String? destinationContactPhone;
+  final String? pickupContactName;
+  final String? destinationContactName;
 
   @override
   Widget build(BuildContext context) {
@@ -255,7 +270,7 @@ class RouteContactsRow extends StatelessWidget {
       children: [
         Expanded(
           child: ContactColumn(
-            labelKey: 'trips.request_item.pickup_point',
+            name: pickupContactName,
             phone: pickupContactPhone,
             alignment: CrossAxisAlignment.start,
           ),
@@ -263,7 +278,7 @@ class RouteContactsRow extends StatelessWidget {
         SizedBox(width: 16.w),
         Expanded(
           child: ContactColumn(
-            labelKey: 'trips.request_item.destination',
+            name: destinationContactName,
             phone: destinationContactPhone,
             alignment: CrossAxisAlignment.end,
           ),
@@ -276,12 +291,12 @@ class RouteContactsRow extends StatelessWidget {
 class ContactColumn extends StatelessWidget {
   const ContactColumn({
     super.key,
-    required this.labelKey,
     required this.alignment,
+    this.name,
     this.phone,
   });
 
-  final String labelKey;
+  final String? name;
   final String? phone;
   final CrossAxisAlignment alignment;
 
@@ -292,23 +307,63 @@ class ContactColumn extends StatelessWidget {
         : TextAlign.end;
     return Column(
       crossAxisAlignment: alignment,
-      spacing: 4.h,
+      spacing: 6.h,
       children: [
-        Text(
-          labelKey.tr(),
-          textAlign: textAlign,
-          style: AppTextStyles.font12Regular.copyWith(
-            color: AppColors.typographySubtitle,
-          ),
-        ),
-        if (phone != null && phone!.isNotEmpty)
-          Text(
-            phone!,
+        if (name != null && name!.isNotEmpty)
+          _ContactLine(
+            icon: Icons.person_outline_rounded,
+            text: name!,
             textAlign: textAlign,
+            style: AppTextStyles.font13Medium.copyWith(
+              color: AppColors.typographyHeading,
+            ),
+          ),
+        if (phone != null && phone!.isNotEmpty)
+          _ContactLine(
+            icon: Icons.phone_outlined,
+            text: phone!,
+            textAlign: textAlign,
+            // Keeps numbers like `+966 ...` from being reordered in RTL.
+            textDirection: TextDirection.ltr,
             style: AppTextStyles.font13Regular.copyWith(
               color: AppColors.typographyBody,
             ),
           ),
+      ],
+    );
+  }
+}
+
+class _ContactLine extends StatelessWidget {
+  const _ContactLine({
+    required this.icon,
+    required this.text,
+    required this.textAlign,
+    required this.style,
+    this.textDirection,
+  });
+
+  final IconData icon;
+  final String text;
+  final TextAlign textAlign;
+  final TextStyle style;
+  final TextDirection? textDirection;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 4.w,
+      children: [
+        Icon(icon, size: 16.sp, color: AppColors.typographySubtitle),
+        Flexible(
+          child: Text(
+            text,
+            textAlign: textAlign,
+            textDirection: textDirection,
+            style: style,
+          ),
+        ),
       ],
     );
   }
