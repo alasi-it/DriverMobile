@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:isnad_worker/core/network/errors/failure.dart';
 import 'package:isnad_worker/core/usecase/usecase.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_scope_enum.dart';
+import 'package:isnad_worker/core/utils/models/trips_filter_model.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
 import 'package:isnad_worker/features/home/domain/repo/home_repo.dart';
 
@@ -22,12 +23,14 @@ class GetHomeTripsUseCase
 class GetHomeTripsUseCaseParams {
   final HomeTripScope scope;
   final String? filter;
+  final TripsFilterModel tripsFilter;
   final int skipCount;
   final int maxResultCount;
 
   GetHomeTripsUseCaseParams({
     this.scope = HomeTripScope.active,
     this.filter,
+    this.tripsFilter = const TripsFilterModel(),
     this.skipCount = 0,
     this.maxResultCount = 10,
   });
@@ -36,6 +39,8 @@ class GetHomeTripsUseCaseParams {
     return {
       'Scope': scope.queryValue,
       if (filter != null && filter!.isNotEmpty) 'Filter': filter,
+      if (tripsFilter.status != null) 'status': tripsFilter.status!.name,
+      if (tripsFilter.tripType != null) 'tripType': tripsFilter.tripType!.name,
       'SkipCount': skipCount,
       'MaxResultCount': maxResultCount,
     };

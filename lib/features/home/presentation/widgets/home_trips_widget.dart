@@ -69,7 +69,7 @@ class HomeTripsWidget extends StatelessWidget {
             return CustomEmpty(
               scrollable: true,
               image: AppImages.noTrip,
-              text: cubit.filter.isEmpty
+              text: cubit.filter.isEmpty && cubit.tripsFilter.isEmpty
                   ? 'home.no_trips'.tr()
                   : 'home.no_search_results'.tr(),
             );

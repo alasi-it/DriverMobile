@@ -11,10 +11,18 @@ import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 /// Glass search pill with a round filter button next to it, laid over the
 /// home top bar gradient.
 class HomeSearchFiledWidget extends StatelessWidget {
-  const HomeSearchFiledWidget({super.key, this.controller, this.onChanged});
+  const HomeSearchFiledWidget({
+    super.key,
+    this.controller,
+    this.onChanged,
+    this.onFilterTap,
+    this.isFilterActive = false,
+  });
 
   final TextEditingController? controller;
   final Function(String)? onChanged;
+  final VoidCallback? onFilterTap;
+  final bool isFilterActive;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +32,7 @@ class HomeSearchFiledWidget extends StatelessWidget {
         Expanded(
           child: _SearchField(controller: controller, onChanged: onChanged),
         ),
-        const _FilterButton(),
+        _FilterButton(onTap: onFilterTap, isActive: isFilterActive),
       ],
     );
   }
@@ -98,22 +106,34 @@ class _SearchField extends StatelessWidget {
   }
 }
 
+/// Turns soft gold while a filter is applied.
 class _FilterButton extends StatelessWidget {
-  const _FilterButton();
+  const _FilterButton({this.onTap, this.isActive = false});
+
+  final VoidCallback? onTap;
+  final bool isActive;
 
   @override
   Widget build(BuildContext context) {
-    return AppContainer(
-      padding: EdgeInsets.all(12.r),
-      color: AppColors.searchFieldBackground,
-      shape: BoxShape.circle,
-      boxShadow: [],
-      border: _glassBorder,
-      child: SvgPicture.asset(
-        AppIcons.mageFilter,
-        width: 24.w,
-        height: 24.h,
-        colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+    return GestureDetector(
+      onTap: onTap,
+      child: AppContainer(
+        padding: EdgeInsets.all(12.r),
+        color: isActive
+            ? AppColors.searchFieldBackground.withAlpha(200)
+            : AppColors.searchFieldBackground,
+        shape: BoxShape.circle,
+        boxShadow: [],
+        border: _glassBorder,
+        child: SvgPicture.asset(
+          AppIcons.mageFilter,
+          width: 24.w,
+          height: 24.h,
+          colorFilter: ColorFilter.mode(
+            isActive ? AppColors.primary : AppColors.white,
+            BlendMode.srcIn,
+          ),
+        ),
       ),
     );
   }

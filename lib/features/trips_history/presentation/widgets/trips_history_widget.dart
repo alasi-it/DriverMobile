@@ -68,7 +68,7 @@ class TripsHistoryWidget extends StatelessWidget {
             return CustomEmpty(
               scrollable: true,
               image: AppImages.noTrip,
-              text: cubit.filter.isEmpty
+              text: cubit.filter.isEmpty && cubit.tripsFilter.isEmpty
                   ? 'trips_history.no_trips'.tr()
                   : 'trips_history.no_search_results'.tr(),
             );

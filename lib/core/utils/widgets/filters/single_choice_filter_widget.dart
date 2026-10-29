@@ -5,32 +5,35 @@ import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 
-class SingleChoiceFilterWidget extends StatefulWidget {
+class SingleChoiceFilterWidget<T> extends StatefulWidget {
   const SingleChoiceFilterWidget({
     super.key,
     required this.title,
     required this.options,
+    required this.labelBuilder,
     required this.onChanged,
     this.initialSelected,
     this.pageSize,
   });
 
   final String title;
-  final List<String> options;
-  final ValueChanged<String?> onChanged;
-  final String? initialSelected;
+  final List<T> options;
+  final String Function(T option) labelBuilder;
+  final ValueChanged<T?> onChanged;
+  final T? initialSelected;
 
   /// When set, only this many options are rendered at a time, with a
   /// "show more" toggle revealing another [pageSize] options on each tap.
   final int? pageSize;
 
   @override
-  State<SingleChoiceFilterWidget> createState() =>
-      _SingleChoiceFilterWidgetState();
+  State<SingleChoiceFilterWidget<T>> createState() =>
+      _SingleChoiceFilterWidgetState<T>();
 }
 
-class _SingleChoiceFilterWidgetState extends State<SingleChoiceFilterWidget> {
-  String? _selected;
+class _SingleChoiceFilterWidgetState<T>
+    extends State<SingleChoiceFilterWidget<T>> {
+  T? _selected;
   late int _visibleCount;
 
   @override
@@ -80,6 +83,7 @@ class _SingleChoiceFilterWidgetState extends State<SingleChoiceFilterWidget> {
                 widget.onChanged(_selected);
               },
               child: AppContainer(
+                boxShadow: [],
                 padding: EdgeInsets.symmetric(
                   horizontal: isSelected ? 12.w : 8.w,
                   vertical: 4.h,
@@ -100,7 +104,7 @@ class _SingleChoiceFilterWidgetState extends State<SingleChoiceFilterWidget> {
                       SizedBox(width: 8.w),
                     ],
                     Text(
-                      option,
+                      widget.labelBuilder(option),
                       style: AppTextStyles.font13Medium.copyWith(
                         color: isSelected
                             ? AppColors.primary

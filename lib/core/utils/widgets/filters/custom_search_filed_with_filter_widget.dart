@@ -107,11 +107,18 @@ class CustomSearchFiledWithFilterWidget extends StatelessWidget {
                 boxShadow: [],
                 padding: EdgeInsets.all(10.r),
                 shape: BoxShape.circle,
-                color: AppColors.cardBackground,
-                border: Border.all(color: AppColors.border),
+                color: makefilter
+                    ? AppColors.primarySurface
+                    : AppColors.cardBackground,
+                border: Border.all(
+                  color: makefilter ? AppColors.primary : AppColors.border,
+                ),
                 child: SvgPicture.asset(
                   AppIcons.mageFilter,
-                  color: AppColors.grey100,
+                  colorFilter: ColorFilter.mode(
+                    makefilter ? AppColors.primary : AppColors.grey100,
+                    BlendMode.srcIn,
+                  ),
                   height: 20.h,
                   width: 20.w,
                 ),

@@ -295,6 +295,9 @@ class _ItemsDropdownSearch<T> extends StatelessWidget {
                 maxHeight:
                     menuHeight ?? MediaQuery.of(context).size.height * 0.6,
               ),
+              // Keeps the last item clear of the system navigation bar.
+              containerBuilder: (context, popupWidget) =>
+                  SafeArea(child: popupWidget),
               modalBottomSheetProps: ModalBottomSheetProps(
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 shape: RoundedRectangleBorder(

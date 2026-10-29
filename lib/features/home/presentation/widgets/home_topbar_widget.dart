@@ -8,6 +8,8 @@ import 'package:isnad_worker/core/constant/app_assets.dart';
 import 'package:isnad_worker/core/routing/app_navigator.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_scope_enum.dart';
+import 'package:isnad_worker/core/utils/widgets/filters/trips_filter_sheet_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/images/cached_image_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
 import 'package:isnad_worker/features/home/presentation/manager/home_trips_cubit/home_trips_cubit.dart';
@@ -22,6 +24,16 @@ class HomeTopBarWidget extends StatelessWidget {
 
   final TextEditingController searchController;
 
+  Future<void> _openTripsFilter(BuildContext context) async {
+    final cubit = context.read<HomeTripsCubit>();
+    final filter = await TripsFilterSheetWidget.show(
+      context,
+      scope: HomeTripScope.active,
+      initialFilter: cubit.tripsFilter,
+    );
+    if (filter != null) cubit.applyFilter(filter);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -35,7 +47,7 @@ class HomeTopBarWidget extends StatelessWidget {
       ),
       child: SafeArea(
         child: Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0.h),
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -47,9 +59,15 @@ class HomeTopBarWidget extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 16.h),
-              HomeSearchFiledWidget(
-                controller: searchController,
-                onChanged: context.read<HomeTripsCubit>().search,
+              BlocSelector<HomeTripsCubit, HomeTripsState, bool>(
+                selector: (_) =>
+                    !context.read<HomeTripsCubit>().tripsFilter.isEmpty,
+                builder: (context, isFilterActive) => HomeSearchFiledWidget(
+                  controller: searchController,
+                  onChanged: context.read<HomeTripsCubit>().search,
+                  onFilterTap: () => _openTripsFilter(context),
+                  isFilterActive: isFilterActive,
+                ),
               ),
             ],
           ),

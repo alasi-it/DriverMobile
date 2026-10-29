@@ -481,5 +481,13 @@
     "server": {
       "invalidLogin": "Incorrect username or password."
     }
+  },
+  "filter": {
+    "title": "Filter",
+    "trip_type": "Trip type",
+    "status": "Status",
+    "apply": "Apply",
+    "reset": "Reset",
+    "show_more": "Show more"
   }
 }
