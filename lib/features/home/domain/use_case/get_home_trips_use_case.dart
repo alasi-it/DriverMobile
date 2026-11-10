@@ -2,6 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:isnad_worker/core/network/errors/failure.dart';
 import 'package:isnad_worker/core/usecase/usecase.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_scope_enum.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/core/utils/models/trips_filter_model.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_model.dart';
 import 'package:isnad_worker/features/home/domain/repo/home_repo.dart';
@@ -39,8 +41,10 @@ class GetHomeTripsUseCaseParams {
     return {
       'Scope': scope.queryValue,
       if (filter != null && filter!.isNotEmpty) 'Filter': filter,
-      if (tripsFilter.status != null) 'status': tripsFilter.status!.name,
-      if (tripsFilter.tripType != null) 'tripType': tripsFilter.tripType!.name,
+      if (tripsFilter.status != null)
+        'TripStatus': tripsFilter.status!.queryValue,
+      if (tripsFilter.tripType != null)
+        'TripType': tripsFilter.tripType!.queryValue,
       'SkipCount': skipCount,
       'MaxResultCount': maxResultCount,
     };

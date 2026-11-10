@@ -55,7 +55,7 @@ class MainApplication extends StatelessWidget {
                   theme: AppTheme.light,
                   darkTheme: AppTheme.dark,
                   locale: context.locale,
-                  title: 'Isnad Worker',
+                  title: 'Isnad Drivers',
                   home: SplashScreen(),
                   navigatorKey: AppNavigator.key,
                   debugShowCheckedModeBanner: false,

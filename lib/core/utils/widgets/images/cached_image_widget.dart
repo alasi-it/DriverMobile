@@ -20,6 +20,7 @@ class CachedImageWidget extends StatelessWidget {
     this.directoryId,
     this.localFile,
     this.cacheKey,
+    this.fallbackFileId,
     this.fallbackAsset,
     this.fit = BoxFit.cover,
     this.height,
@@ -30,8 +31,9 @@ class CachedImageWidget extends StatelessWidget {
              fileId != null ||
              localFile != null ||
              directoryId != null ||
+             fallbackFileId != null ||
              fallbackAsset != null,
-         'One of imageUrl, fileId, directoryId, localFile, or fallbackAsset must be provided',
+         'One of imageUrl, fileId, directoryId, localFile, fallbackFileId, or fallbackAsset must be provided',
        );
 
   final String? imageUrl;
@@ -42,6 +44,10 @@ class CachedImageWidget extends StatelessWidget {
   /// Disk-cache key for [imageUrl]; pass a stable id when the url itself can
   /// change between requests (e.g. signed urls) so the image isn't refetched.
   final String? cacheKey;
+
+  /// Loaded through the files api when [imageUrl] is empty or fails; tried
+  /// before [fallbackAsset].
+  final String? fallbackFileId;
 
   /// Shown instead of the error image when [imageUrl] is empty or fails.
   final String? fallbackAsset;
@@ -117,9 +123,12 @@ class CachedImageWidget extends StatelessWidget {
         height: height,
         width: width,
         placeholder: (context, url) => _shimmer(height, width, radius),
-        errorWidget: (context, url, error) => fallbackAsset != null
-            ? _assetImage(fallbackAsset!, height, width, fit)
-            : Image.asset(AppImages.errorImage, fit: fit),
+        errorWidget: (context, url, error) {
+          if (_hasFallbackFileId) return _fallbackFileImage();
+          return fallbackAsset != null
+              ? _assetImage(fallbackAsset!, height, width, fit)
+              : Image.asset(AppImages.errorImage, fit: fit);
+        },
       );
     }
 
@@ -129,7 +138,20 @@ class CachedImageWidget extends StatelessWidget {
     );
   }
 
+  bool get _hasFallbackFileId =>
+      fallbackFileId != null && fallbackFileId!.isNotEmpty;
+
+  Widget _fallbackFileImage() => _FileIdImage(
+    fileId: fallbackFileId!,
+    fallbackAsset: fallbackAsset,
+    height: height,
+    width: width,
+    radius: radius,
+    fit: fit,
+  );
+
   Widget _fallback() {
+    if (_hasFallbackFileId) return _fallbackFileImage();
     if (fallbackAsset == null) {
       return _errorPlaceholder(height, width, radius, fit);
     }

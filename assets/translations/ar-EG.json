@@ -244,6 +244,7 @@
       "cancel_request": "إلغاء الطلب",
       "confirm_delivery": "تأكيد التسليم",
       "delivery_confirmed": "تم تأكيد التسليم",
+      "cancellation_pending": "بانتظار مراجعة طلب الإلغاء",
       "special_instructions": "تعليمات خاصة",
       "proof_data": "بيانات الإثبات",
       "otp_verified": "تم التحقق من رمز OTP",
@@ -254,6 +255,17 @@
         "in_progress": "قيد التنفيذ",
         "delivered": "تم التسليم",
         "cancelled": "ملغي"
+      },
+      "cancellation": {
+        "title": "طلب الإلغاء",
+        "reason": "سبب الإلغاء",
+        "notes": "ملاحظات",
+        "rejection_reason": "سبب الرفض",
+        "status": {
+          "pending": "قيد المراجعة",
+          "approved": "مقبول",
+          "rejected": "مرفوض"
+        }
       }
     },
     "cancel_sheet": {

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar notification icon: white silhouette of the app logo on transparent.
+     Android only uses the alpha channel and tints it with notification_color. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="768"
+    android:viewportHeight="768">
+    <group
+        android:translateX="-128"
+        android:translateY="-128">
+        <path
+            android:fillAlpha="0.5"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M493.5,300L690,300L529,724L336,724Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M355.5,160L549.5,160L390,579L200.5,579Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M647,411L825,411L671,864L475.5,864Z" />
+    </group>
+</vector>

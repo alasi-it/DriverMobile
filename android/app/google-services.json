@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "219704806930",
+    "project_id": "alasi-proj",
+    "storage_bucket": "alasi-proj.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219704806930:android:c00cce2bd8c431e39052cb",
+        "android_client_info": {
+          "package_name": "com.alasi.isnad_customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAui8P1Er8b-cuqt9UKTBsVsER4fHKFFK0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219704806930:android:e4b66f9a0e2bba0c9052cb",
+        "android_client_info": {
+          "package_name": "com.alasi.isnad_drivers"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAui8P1Er8b-cuqt9UKTBsVsER4fHKFFK0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

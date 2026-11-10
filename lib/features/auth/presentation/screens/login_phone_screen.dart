@@ -9,11 +9,11 @@ import 'package:isnad_worker/core/routing/app_navigator.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/helper/app_toast.dart';
+import 'package:isnad_worker/core/utils/helper/jwt_helper.dart';
 import 'package:isnad_worker/core/utils/validators/app_validators.dart';
 import 'package:isnad_worker/core/utils/widgets/buttons/custom_button.dart';
 import 'package:isnad_worker/core/utils/widgets/fields/custom_field_phone.dart';
 import 'package:isnad_worker/core/utils/widgets/fields/custom_field_text.dart';
-import 'package:isnad_worker/core/utils/helper/jwt_helper.dart';
 import 'package:isnad_worker/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:isnad_worker/features/auth/presentation/screens/login_email_screen.dart';
 import 'package:isnad_worker/features/auth/presentation/widgets/auth_header_widget.dart';
@@ -62,7 +62,7 @@ class _LoginPhoneScreenState extends State<LoginPhoneScreen> {
       context.read<AuthCubit>().login(
         deviceId: _phoneController.text,
         password: _passwordController.text,
-        phoneNumber: _Code + _phoneController.text,
+        phoneNumber: "+" + _Code + _phoneController.text,
       );
     }
   }

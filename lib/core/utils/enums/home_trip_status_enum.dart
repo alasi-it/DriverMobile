@@ -14,6 +14,22 @@ extension HomeTripStatusX on HomeTripStatus {
   static HomeTripStatus fromValue(String? value) =>
       HomeTripStatus.values.asNameMap()[value] ?? HomeTripStatus.assigned;
 
+  /// Value of the API's `TripStatus` query parameter (`TripStatus` enum).
+  int get queryValue {
+    switch (this) {
+      case HomeTripStatus.assigned:
+        return 1;
+      case HomeTripStatus.cancelled:
+        return 2;
+      case HomeTripStatus.inProgress:
+        return 3;
+      case HomeTripStatus.completed:
+        return 4;
+      case HomeTripStatus.partiallyCompleted:
+        return 5;
+    }
+  }
+
   String get labelKey {
     switch (this) {
       case HomeTripStatus.assigned:

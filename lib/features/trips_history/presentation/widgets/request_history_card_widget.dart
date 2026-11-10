@@ -3,27 +3,40 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
+import 'package:isnad_worker/core/utils/enums/cancellation_status_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
 import 'package:isnad_worker/core/utils/widgets/cards/request_route_card_widgets.dart';
 import 'package:isnad_worker/core/utils/widgets/images/cached_image_widget.dart';
 import 'package:isnad_worker/core/utils/widgets/layout/app_container.dart';
+import 'package:isnad_worker/core/utils/widgets/layout/status_badge_widget.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_cancellation_request_model.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_model.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_proof_file_model.dart';
 
 class RequestHistoryCardWidget extends StatelessWidget {
-  const RequestHistoryCardWidget({super.key, required this.stop});
+  const RequestHistoryCardWidget({
+    super.key,
+    required this.stop,
+    this.cancellationRequest,
+  });
 
   final TripStopModel stop;
 
+  /// Latest cancellation request matched to [stop] by its
+  /// `transportationRequestId`.
+  final TripCancellationRequestModel? cancellationRequest;
+
   @override
   Widget build(BuildContext context) {
+    final cancellationRequest = this.cancellationRequest;
     final pickup = stop.pickup;
     final destination = stop.destination;
     final specialInstructions = stop.specialInstructions;
     final delivery = stop.delivery;
     final otpVerified = delivery?.otpVerified ?? false;
-    final proofFileIds = delivery?.proofFileIds ?? const <String>[];
-    final hasProofOfDelivery = otpVerified || proofFileIds.isNotEmpty;
+    final proofFiles = delivery?.proofFiles ?? const <TripStopProofFileModel>[];
+    final hasProofOfDelivery = otpVerified || proofFiles.isNotEmpty;
     final deliveryNotes = delivery?.notes?.trim() ?? '';
     final passengers = 'trips.passengers_count'.tr(
       namedArgs: {'count': '${stop.numberOfPassengers}'},
@@ -82,13 +95,20 @@ class RequestHistoryCardWidget extends StatelessWidget {
                   if (hasProofOfDelivery)
                     _ProofOfDelivery(
                       otpVerified: otpVerified,
-                      proofFileIds: proofFileIds,
+                      proofFiles: proofFiles,
                     ),
                   if (deliveryNotes.isNotEmpty)
-                    _DeliveryNotes(text: deliveryNotes),
+                    _LabeledText(
+                      label: 'trips.request_item.delivery_notes'.tr(),
+                      text: deliveryNotes,
+                    ),
                 ],
               ),
             ),
+          ],
+          if (cancellationRequest != null) ...[
+            SizedBox(height: 16.h),
+            _CancellationRequest(request: cancellationRequest),
           ],
         ],
       ),
@@ -131,15 +151,12 @@ class _SpecialInstructions extends StatelessWidget {
 }
 
 class _ProofOfDelivery extends StatelessWidget {
-  const _ProofOfDelivery({
-    required this.otpVerified,
-    required this.proofFileIds,
-  });
+  const _ProofOfDelivery({required this.otpVerified, required this.proofFiles});
 
   final bool otpVerified;
 
   /// Shown instead of the OTP row when the stop was confirmed by photo.
-  final List<String> proofFileIds;
+  final List<TripStopProofFileModel> proofFiles;
 
   @override
   Widget build(BuildContext context) {
@@ -153,17 +170,19 @@ class _ProofOfDelivery extends StatelessWidget {
             color: AppColors.typographySubtitle,
           ),
         ),
-        if (proofFileIds.isNotEmpty) ...[
+        if (proofFiles.isNotEmpty) ...[
           Text(
             'trips.request_item.proof_image_label'.tr(),
             style: AppTextStyles.font13Regular.copyWith(
               color: AppColors.typographyBody,
             ),
           ),
-          for (final fileId in proofFileIds)
+          for (final file in proofFiles)
             CachedImageWidget(
-              key: ValueKey(fileId),
-              fileId: fileId,
+              key: ValueKey(file.fileId),
+              imageUrl: file.imageUrl,
+              cacheKey: file.fileId,
+              fallbackFileId: file.fileId,
               height: 180.h,
               width: double.infinity,
               radius: 12.r,
@@ -191,10 +210,85 @@ class _ProofOfDelivery extends StatelessWidget {
   }
 }
 
-class _DeliveryNotes extends StatelessWidget {
-  const _DeliveryNotes({required this.text});
+class _CancellationRequest extends StatelessWidget {
+  const _CancellationRequest({required this.request});
 
+  final TripCancellationRequestModel request;
+
+  @override
+  Widget build(BuildContext context) {
+    final notes = request.notes?.trim() ?? '';
+    final rejectionReason = request.rejectionReason?.trim() ?? '';
+
+    return AppContainer(
+      padding: EdgeInsets.all(16.w),
+      width: double.infinity,
+      color: AppColors.neutralSurface,
+      borderRadius: BorderRadius.circular(8.r),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16.h,
+        children: [
+          Row(
+            spacing: 8.w,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2.h,
+                  children: [
+                    Text(
+                      'trips.request_item.cancellation.title'.tr(),
+                      style: AppTextStyles.font13Bold.copyWith(
+                        color: AppColors.typographyBody,
+                      ),
+                    ),
+                    if (request.requestNumber.isNotEmpty)
+                      Text(
+                        request.requestNumber,
+                        style: AppTextStyles.font12Regular.copyWith(
+                          color: AppColors.typographySubtitle,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              StatusBadgeWidget(
+                color: request.status.color,
+                labelKey: request.status.labelKey,
+              ),
+            ],
+          ),
+          if (request.reasonName.isNotEmpty)
+            _LabeledText(
+              label: 'trips.request_item.cancellation.reason'.tr(),
+              text: request.reasonName,
+            ),
+          if (notes.isNotEmpty)
+            _LabeledText(
+              label: 'trips.request_item.cancellation.notes'.tr(),
+              text: notes,
+            ),
+          if (rejectionReason.isNotEmpty)
+            _LabeledText(
+              label: 'trips.request_item.cancellation.rejection_reason'.tr(),
+              text: rejectionReason,
+              textColor: AppColors.errorForeground,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LabeledText extends StatelessWidget {
+  const _LabeledText({required this.label, required this.text, this.textColor});
+
+  final String label;
   final String text;
+
+  /// Defaults to [AppColors.typographyBody].
+  final Color? textColor;
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +297,7 @@ class _DeliveryNotes extends StatelessWidget {
       spacing: 4.h,
       children: [
         Text(
-          'trips.request_item.delivery_notes'.tr(),
+          label,
           style: AppTextStyles.font12Regular.copyWith(
             color: AppColors.typographySubtitle,
           ),
@@ -211,7 +305,7 @@ class _DeliveryNotes extends StatelessWidget {
         Text(
           text,
           style: AppTextStyles.font13Regular.copyWith(
-            color: AppColors.typographyBody,
+            color: textColor ?? AppColors.typographyBody,
           ),
         ),
       ],

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_intl_phone_field/countries.dart';
@@ -79,7 +80,7 @@ class _CustomFieldPhoneState extends State<CustomFieldPhone> {
         selectedCountry: _selectedCountry,
         filteredCountries: countries,
         searchText: '',
-        languageCode: 'ar',
+        languageCode: context.locale.languageCode,
         onCountryChanged: (country) {
           setState(() {
             _selectedCountry = country;

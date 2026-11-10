@@ -35,10 +35,12 @@ class OnBoardingPageContentWidget extends StatelessWidget {
       children: [
         Image(image: AssetImage(AppImages.splashBackground), fit: BoxFit.fill),
 
-        PositionedDirectional(
+        // Physical sides (not directional): the images are cropped on a fixed
+        // side, so they must hug the same edge in both LTR and RTL.
+        Positioned(
           top: imageTop,
-          start: isLast ? null : 0,
-          end: isFirst ? null : 0,
+          right: isLast ? null : 0,
+          left: isFirst ? null : 0,
           child: isEdge ? image : Center(child: image),
         ),
         PositionedDirectional(

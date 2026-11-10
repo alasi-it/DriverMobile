@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/utils/logger/logger.dart';
 
 import 'notification_navigator.dart';
@@ -152,6 +153,7 @@ class LocalNotificationService {
         playSound: true,
         enableVibration: true,
         icon: '@drawable/ic_notification',
+        color: AppColors.primary700,
       );
 
       const iosDetails = DarwinNotificationDetails(
@@ -202,6 +204,7 @@ class LocalNotificationService {
         playSound: true,
         enableVibration: true,
         icon: '@drawable/ic_notification',
+        color: AppColors.primary700,
       );
 
       const iosDetails = DarwinNotificationDetails(

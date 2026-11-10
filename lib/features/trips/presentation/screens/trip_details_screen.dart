@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/constant/app_assets.dart';
+import 'package:isnad_worker/core/routing/app_navigator.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
+import 'package:isnad_worker/core/utils/enums/home_trip_scope_enum.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_request_type_enum.dart';
@@ -27,6 +29,7 @@ import 'package:isnad_worker/features/trips/presentation/widgets/canceled_sheet_
 import 'package:isnad_worker/features/trips/presentation/widgets/delivery_confirmation_sheet_widget.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/transfer_request_card_widget.dart';
 import 'package:isnad_worker/features/trips/presentation/widgets/trip_schedule_summary_card.dart';
+import 'package:isnad_worker/features/trips_history/presentation/screens/trip_history_details_screen.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class TripDetailsScreen extends StatelessWidget {
@@ -39,6 +42,10 @@ class TripDetailsScreen extends StatelessWidget {
       create: (_) => TripDetailsCubit()..getTripDetails(tripId),
       child: BlocConsumer<TripDetailsCubit, TripDetailsState>(
         listener: (context, state) {
+          if (state is TripDetailsLoaded &&
+              HomeTripScope.history.statuses.contains(state.trip.status)) {
+            AppNavigator.replace(TripHistoryDetailsScreen(tripId: tripId));
+          }
           if (state is StartTripError) {
             AppToast.error(state.message);
           }

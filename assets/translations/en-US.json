@@ -244,6 +244,7 @@
       "cancel_request": "Cancel request",
       "confirm_delivery": "Confirm delivery",
       "delivery_confirmed": "Delivery confirmed",
+      "cancellation_pending": "Cancellation request pending review",
       "special_instructions": "Special instructions",
       "proof_data": "Proof details",
       "otp_verified": "OTP verified",
@@ -254,6 +255,17 @@
         "in_progress": "In progress",
         "delivered": "Delivered",
         "cancelled": "Cancelled"
+      },
+      "cancellation": {
+        "title": "Cancellation request",
+        "reason": "Cancellation reason",
+        "notes": "Notes",
+        "rejection_reason": "Rejection reason",
+        "status": {
+          "pending": "Under review",
+          "approved": "Approved",
+          "rejected": "Rejected"
+        }
       }
     },
     "cancel_sheet": {

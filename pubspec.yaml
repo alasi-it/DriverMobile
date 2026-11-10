@@ -142,16 +142,3 @@ flutter:
           weight: 800
         - asset: assets/fonts/cairo/Cairo-Black.ttf
           weight: 900
-
-
-# flutter_native_splash:
-#   web: false
-#   ios: true
-#   android: true
-#   color: "#FFFFFF"
-#   color_dark: "#FFFFFF"
-#   image: assets/images/logo.png
-#   android_12:
-#     color: "#FFFFFF"
-#     color_dark: "#FFFFFF"
-#     image: assets/images/logo12.png

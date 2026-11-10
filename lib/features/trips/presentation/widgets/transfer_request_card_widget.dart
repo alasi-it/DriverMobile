@@ -30,6 +30,7 @@ class TransferRequestCardWidget extends StatelessWidget {
     final passengers = 'trips.passengers_count'.tr(
       namedArgs: {'count': '${stop.numberOfPassengers}'},
     );
+    final hasActions = stop.canStartDelivery || stop.canRequestCancellation;
 
     return AppContainer(
       padding: EdgeInsets.all(16.w),
@@ -70,14 +71,17 @@ class TransferRequestCardWidget extends StatelessWidget {
             Divider(height: 1.h, color: AppColors.divider),
             SizedBox(height: 16.h),
             const _DeliveredBanner(),
-          ] else if (stop.canStartDelivery || stop.canRequestCancellation) ...[
+          ] else if (stop.isCancellationPending || hasActions) ...[
             SizedBox(height: 16.h),
             Divider(height: 1.h, color: AppColors.divider),
             SizedBox(height: 16.h),
-            _Actions(
-              onConfirm: stop.canStartDelivery ? onConfirm : null,
-              onCancel: stop.canRequestCancellation ? onCancel : null,
-            ),
+            if (stop.isCancellationPending) const _CancellationPendingBanner(),
+            if (stop.isCancellationPending && hasActions) SizedBox(height: 12.h),
+            if (hasActions)
+              _Actions(
+                onConfirm: stop.canStartDelivery ? onConfirm : null,
+                onCancel: stop.canRequestCancellation ? onCancel : null,
+              ),
           ],
         ],
       ),
@@ -110,6 +114,41 @@ class _DeliveredBanner extends StatelessWidget {
             'trips.request_item.delivery_confirmed'.tr(),
             style: AppTextStyles.font14SemiBold.copyWith(
               color: AppColors.successForeground,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CancellationPendingBanner extends StatelessWidget {
+  const _CancellationPendingBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return AppContainer(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 12.w),
+      color: AppColors.warningSurface,
+      border: Border.all(color: AppColors.warningBorder),
+      borderRadius: BorderRadius.circular(12.r),
+      boxShadow: [],
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 8.w,
+        children: [
+          Icon(
+            Icons.hourglass_top_rounded,
+            color: AppColors.warning2Color,
+            size: 20.sp,
+          ),
+          Flexible(
+            child: Text(
+              'trips.request_item.cancellation_pending'.tr(),
+              style: AppTextStyles.font14SemiBold.copyWith(
+                color: AppColors.warning2Color,
+              ),
             ),
           ),
         ],

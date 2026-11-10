@@ -1,4 +1,4 @@
-package com.alasi.isnad_worker
+package com.alasi.isnad_drivers
 
 import io.flutter.embedding.android.FlutterActivity
 

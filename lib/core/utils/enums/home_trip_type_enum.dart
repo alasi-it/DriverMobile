@@ -5,6 +5,16 @@ extension HomeTripTypeX on HomeTripType {
   static HomeTripType fromValue(String? value) =>
       HomeTripType.values.asNameMap()[value] ?? HomeTripType.singleDrop;
 
+  /// Value of the API's `TripType` query parameter (`TripType` enum).
+  int get queryValue {
+    switch (this) {
+      case HomeTripType.singleDrop:
+        return 1;
+      case HomeTripType.multiDrop:
+        return 2;
+    }
+  }
+
   String get labelKey {
     switch (this) {
       case HomeTripType.singleDrop:

@@ -141,7 +141,13 @@ class _TripHistoryDetailsBody extends StatelessWidget {
               ),
             ],
           ),
-          for (final stop in trip.stops) RequestHistoryCardWidget(stop: stop),
+          for (final stop in trip.stops)
+            RequestHistoryCardWidget(
+              stop: stop,
+              cancellationRequest: trip.cancellationRequestFor(
+                stop.transportationRequestId,
+              ),
+            ),
         ],
       ),
     );

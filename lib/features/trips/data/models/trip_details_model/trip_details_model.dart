@@ -3,6 +3,7 @@ import 'package:isnad_worker/core/utils/enums/home_trip_status_enum.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_type_enum.dart';
 import 'package:isnad_worker/core/utils/enums/trip_stop_status_enum.dart';
 import 'package:isnad_worker/features/home/data/models/home_trip_model/home_trip_vehicle_model.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_cancellation_request_model.dart';
 import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_model.dart';
 
 /// `data` of `GET /logistics/driver-app/trips/{id}`.
@@ -27,6 +28,7 @@ class TripDetailsModel extends Equatable {
   final bool canRequestTripCancellation;
   final String? tripCancellationBlocker;
   final List<TripStopModel> stops;
+  final List<TripCancellationRequestModel> cancellationRequests;
 
   const TripDetailsModel({
     required this.id,
@@ -49,6 +51,7 @@ class TripDetailsModel extends Equatable {
     this.canRequestTripCancellation = false,
     this.tripCancellationBlocker,
     this.stops = const [],
+    this.cancellationRequests = const [],
   });
 
   factory TripDetailsModel.fromJson(Map<String, dynamic> json) =>
@@ -79,11 +82,34 @@ class TripDetailsModel extends Equatable {
         stops: (json['stops'] as List? ?? [])
             .map((e) => TripStopModel.fromJson(e as Map<String, dynamic>))
             .toList(),
+        cancellationRequests: (json['cancellationRequests'] as List? ?? [])
+            .map(
+              (e) => TripCancellationRequestModel.fromJson(
+                e as Map<String, dynamic>,
+              ),
+            )
+            .toList(),
       );
 
   /// False when every stop is cancelled, so there is nothing left to start.
   bool get hasActiveStops =>
       stops.any((stop) => stop.status != TripStopStatus.cancelled);
+
+  /// Latest cancellation request submitted for the stop with
+  /// [transportationRequestId], or null when it has none.
+  TripCancellationRequestModel? cancellationRequestFor(
+    String transportationRequestId,
+  ) {
+    final requests = cancellationRequests.where(
+      (request) => request.transportationRequestId == transportationRequestId,
+    );
+    if (requests.isEmpty) return null;
+    return requests.reduce(
+      (a, b) => (b.submittedAt?.isAfter(a.submittedAt ?? DateTime(0)) ?? false)
+          ? b
+          : a,
+    );
+  }
 
   static DateTime? _parseDate(dynamic value) =>
       value == null ? null : DateTime.tryParse(value as String);
@@ -110,5 +136,6 @@ class TripDetailsModel extends Equatable {
     canRequestTripCancellation,
     tripCancellationBlocker,
     stops,
+    cancellationRequests,
   ];
 }

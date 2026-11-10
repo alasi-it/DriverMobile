@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:isnad_worker/features/trips/data/models/trip_details_model/trip_stop_proof_file_model.dart';
 
 /// `delivery` of a trip stop: how the stop was confirmed once delivered.
 class TripStopDeliveryModel extends Equatable {
@@ -6,14 +7,14 @@ class TripStopDeliveryModel extends Equatable {
   final String? notes;
   final DateTime? otpVerifiedAt;
 
-  /// File ids of the photo-proof uploads, empty for OTP stops.
-  final List<String> proofFileIds;
+  /// Photo-proof uploads, empty for OTP stops.
+  final List<TripStopProofFileModel> proofFiles;
 
   const TripStopDeliveryModel({
     this.deliveredAt,
     this.notes,
     this.otpVerifiedAt,
-    this.proofFileIds = const [],
+    this.proofFiles = const [],
   });
 
   factory TripStopDeliveryModel.fromJson(Map<String, dynamic> json) =>
@@ -21,9 +22,11 @@ class TripStopDeliveryModel extends Equatable {
         deliveredAt: _parseDate(json['deliveredAt']),
         notes: json['notes'] as String?,
         otpVerifiedAt: _parseDate(json['otpVerifiedAt']),
-        proofFileIds: (json['proofFiles'] as List? ?? [])
-            .map((e) => (e as Map<String, dynamic>)['fileId'] as String? ?? '')
-            .where((id) => id.isNotEmpty)
+        proofFiles: (json['proofFiles'] as List? ?? [])
+            .map(
+              (e) => TripStopProofFileModel.fromJson(e as Map<String, dynamic>),
+            )
+            .where((file) => file.fileId.isNotEmpty)
             .toList(),
       );
 
@@ -33,5 +36,5 @@ class TripStopDeliveryModel extends Equatable {
       value == null ? null : DateTime.tryParse(value as String);
 
   @override
-  List<Object?> get props => [deliveredAt, notes, otpVerifiedAt, proofFileIds];
+  List<Object?> get props => [deliveredAt, notes, otpVerifiedAt, proofFiles];
 }

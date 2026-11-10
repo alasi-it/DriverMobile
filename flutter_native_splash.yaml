@@ -1,0 +1,9 @@
+# Regenerate with: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#ffffff"
+  image: assets/images/1024.png
+  android_screen_orientation: portrait
+
+  android_12:
+    image: assets/images/splash_android12_logo.png
+    color: "#ffffff"
