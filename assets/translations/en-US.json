@@ -224,6 +224,7 @@
     "details": {
       "screen_title": "Trip details",
       "start_trip_button": "Start trip",
+      "cancel_trip_button": "Cancel trip",
       "trip_started_successfully": "Trip started successfully",
       "scheduled_date": "Scheduled date",
       "scheduled_time": "Scheduled time",
@@ -271,11 +272,13 @@
     },
     "cancel_sheet": {
       "title": "Cancel request",
+      "trip_title": "Cancel trip",
       "reason_title": "Cancellation reason",
       "reason_hint": "Select the cancellation reason",
       "notes_title": "Additional notes",
       "notes_hint": "Any additional details you'd like to mention...",
       "confirm_button": "Cancel request",
+      "trip_confirm_button": "Cancel trip",
       "success": "Cancellation request sent successfully"
     },
     "delivery_sheet": {

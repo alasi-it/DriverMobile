@@ -30,7 +30,9 @@ class TransferRequestCardWidget extends StatelessWidget {
     final passengers = 'trips.passengers_count'.tr(
       namedArgs: {'count': '${stop.numberOfPassengers}'},
     );
-    final hasActions = stop.canStartDelivery || stop.canRequestCancellation;
+    final canConfirm = stop.canStartDelivery && onConfirm != null;
+    final canCancel = stop.canRequestCancellation && onCancel != null;
+    final hasActions = canConfirm || canCancel;
 
     return AppContainer(
       padding: EdgeInsets.all(16.w),
@@ -76,11 +78,12 @@ class TransferRequestCardWidget extends StatelessWidget {
             Divider(height: 1.h, color: AppColors.divider),
             SizedBox(height: 16.h),
             if (stop.isCancellationPending) const _CancellationPendingBanner(),
-            if (stop.isCancellationPending && hasActions) SizedBox(height: 12.h),
+            if (stop.isCancellationPending && hasActions)
+              SizedBox(height: 12.h),
             if (hasActions)
               _Actions(
-                onConfirm: stop.canStartDelivery ? onConfirm : null,
-                onCancel: stop.canRequestCancellation ? onCancel : null,
+                onConfirm: canConfirm ? onConfirm : null,
+                onCancel: canCancel ? onCancel : null,
               ),
           ],
         ],

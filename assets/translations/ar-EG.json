@@ -224,6 +224,7 @@
     "details": {
       "screen_title": "تفاصيل الرحلة",
       "start_trip_button": "بدء تنفيذ الرحلة",
+      "cancel_trip_button": "إلغاء الرحلة",
       "trip_started_successfully": "تم بدء الرحلة بنجاح",
       "scheduled_date": "التاريخ المجدول",
       "scheduled_time": "الوقت المجدول",
@@ -271,11 +272,13 @@
     },
     "cancel_sheet": {
       "title": "إلغاء الطلب",
+      "trip_title": "إلغاء الرحلة",
       "reason_title": "سبب الإلغاء",
       "reason_hint": "اختر سبب الإلغاء",
       "notes_title": "ملاحظات إضافية",
       "notes_hint": "أي تفاصيل إضافية تود ذكرها...",
       "confirm_button": "إلغاء الطلب",
+      "trip_confirm_button": "إلغاء الرحلة",
       "success": "تم إرسال طلب الإلغاء بنجاح"
     },
     "delivery_sheet": {

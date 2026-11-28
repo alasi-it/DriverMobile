@@ -22,42 +22,91 @@ class CanceledSheetWidget extends StatelessWidget {
   const CanceledSheetWidget({
     super.key,
     required this.tripId,
-    required this.stop,
+    required this.scope,
+    required this.subtitle,
+    this.transportationRequestId,
   });
 
   final String tripId;
-  final TripStopModel stop;
+  final CancellationScope scope;
 
-  /// Resolves to `true` once the cancellation request was sent.
+  /// Shown under the title: the request number for a stop, the trip number
+  /// for a whole trip.
+  final String subtitle;
+
+  /// The stop being cancelled; null when [scope] is [CancellationScope.trip].
+  final String? transportationRequestId;
+
+  /// Cancels a single stop of the trip. Resolves to `true` once the
+  /// cancellation request was sent.
   static Future<bool?> show(
     BuildContext context, {
     required String tripId,
     required TripStopModel stop,
   }) {
+    return _show(
+      context,
+      CanceledSheetWidget(
+        tripId: tripId,
+        scope: CancellationScope.transportationRequest,
+        subtitle: stop.requestNumber,
+        transportationRequestId: stop.transportationRequestId,
+      ),
+    );
+  }
+
+  /// Cancels the whole trip. Resolves to `true` once the cancellation request
+  /// was sent.
+  static Future<bool?> showForTrip(
+    BuildContext context, {
+    required String tripId,
+    required String tripNumber,
+  }) {
+    return _show(
+      context,
+      CanceledSheetWidget(
+        tripId: tripId,
+        scope: CancellationScope.trip,
+        subtitle: tripNumber,
+      ),
+    );
+  }
+
+  static Future<bool?> _show(BuildContext context, CanceledSheetWidget sheet) {
     return showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => CanceledSheetWidget(tripId: tripId, stop: stop),
+      builder: (_) => sheet,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-          TripCancellationCubit()
-            ..getCancellationReasons(CancellationScope.transportationRequest),
-      child: _CanceledSheetWidgetView(tripId: tripId, stop: stop),
+      create: (_) => TripCancellationCubit()..getCancellationReasons(scope),
+      child: _CanceledSheetWidgetView(
+        tripId: tripId,
+        scope: scope,
+        subtitle: subtitle,
+        transportationRequestId: transportationRequestId,
+      ),
     );
   }
 }
 
 class _CanceledSheetWidgetView extends StatefulWidget {
-  const _CanceledSheetWidgetView({required this.tripId, required this.stop});
+  const _CanceledSheetWidgetView({
+    required this.tripId,
+    required this.scope,
+    required this.subtitle,
+    this.transportationRequestId,
+  });
 
   final String tripId;
-  final TripStopModel stop;
+  final CancellationScope scope;
+  final String subtitle;
+  final String? transportationRequestId;
 
   @override
   State<_CanceledSheetWidgetView> createState() =>
@@ -68,6 +117,8 @@ class _CanceledSheetWidgetViewState extends State<_CanceledSheetWidgetView> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _notesController = TextEditingController();
   String? _selectedReasonId;
+
+  bool get _isTrip => widget.scope == CancellationScope.trip;
 
   @override
   void dispose() {
@@ -83,8 +134,8 @@ class _CanceledSheetWidgetViewState extends State<_CanceledSheetWidgetView> {
     final notes = _notesController.text.trim();
     context.read<TripCancellationCubit>().requestCancellation(
       tripId: widget.tripId,
-      scope: CancellationScope.transportationRequest,
-      transportationRequestId: widget.stop.transportationRequestId,
+      scope: widget.scope,
+      transportationRequestId: widget.transportationRequestId,
       cancellationReasonId: _selectedReasonId!,
       notes: notes.isEmpty ? null : notes,
     );
@@ -138,13 +189,16 @@ class _CanceledSheetWidgetViewState extends State<_CanceledSheetWidgetView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'trips.cancel_sheet.title'.tr(),
+                              (_isTrip
+                                      ? 'trips.cancel_sheet.trip_title'
+                                      : 'trips.cancel_sheet.title')
+                                  .tr(),
                               style: AppTextStyles.font12Medium.copyWith(
                                 color: AppColors.typographySubtitle,
                               ),
                             ),
                             Text(
-                              widget.stop.requestNumber,
+                              widget.subtitle,
                               style: AppTextStyles.font16Bold.copyWith(
                                 color: AppColors.typographyHeading,
                               ),
@@ -163,7 +217,11 @@ class _CanceledSheetWidgetViewState extends State<_CanceledSheetWidgetView> {
                       hintText: 'trips.cancel_sheet.notes_hint'.tr(),
                     ),
                     CustomButton(
-                      title: 'trips.cancel_sheet.confirm_button'.tr(),
+                      title:
+                          (_isTrip
+                                  ? 'trips.cancel_sheet.trip_confirm_button'
+                                  : 'trips.cancel_sheet.confirm_button')
+                              .tr(),
                       bgColor: AppColors.errorColor,
                       loading: state is RequestCancellationLoading,
                       onTap: _submit,
@@ -187,9 +245,7 @@ class _CanceledSheetWidgetViewState extends State<_CanceledSheetWidgetView> {
     } else if (state is CancellationReasonsError) {
       return ErrorWidgetWithMsg(
         msg: state.message,
-        onRetry: () => cubit.getCancellationReasons(
-          CancellationScope.transportationRequest,
-        ),
+        onRetry: () => cubit.getCancellationReasons(widget.scope),
       );
     }
     return _reasonsDropdown(

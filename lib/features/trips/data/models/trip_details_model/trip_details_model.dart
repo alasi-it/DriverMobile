@@ -95,6 +95,11 @@ class TripDetailsModel extends Equatable {
   bool get hasActiveStops =>
       stops.any((stop) => stop.status != TripStopStatus.cancelled);
 
+  /// Whole-trip cancellation is offered only on single-drop trips the API
+  /// allows it for; multi-drop trips are cancelled stop by stop.
+  bool get canCancelTrip =>
+      tripType == HomeTripType.singleDrop && canRequestTripCancellation;
+
   /// Latest cancellation request submitted for the stop with
   /// [transportationRequestId], or null when it has none.
   TripCancellationRequestModel? cancellationRequestFor(

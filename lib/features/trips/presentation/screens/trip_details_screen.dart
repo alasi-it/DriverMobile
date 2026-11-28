@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:isnad_worker/core/constant/app_assets.dart';
 import 'package:isnad_worker/core/routing/app_navigator.dart';
+import 'package:isnad_worker/core/style/app_colors.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/enums/home_trip_scope_enum.dart';
@@ -59,17 +60,9 @@ class TripDetailsScreen extends StatelessWidget {
           final trip = cubit.tripDetailsModel;
 
           return Scaffold(
-            bottomNavigationBar:
-                trip != null && trip.canStart && trip.hasActiveStops
-                ? AppBottomActionBar(
-                    child: CustomButton(
-                      title: 'trips.details.start_trip_button'.tr(),
-                      icon: AppIcons.startActionIcon,
-                      loading: state is StartTripLoading,
-                      onTap: () => cubit.startTrip(tripId),
-                    ),
-                  )
-                : null,
+            bottomNavigationBar: trip == null
+                ? null
+                : _buildBottomBar(context, cubit, state, trip),
             appBar: CustomAppBar(
               centerTitle: false,
               actions: [
@@ -96,6 +89,60 @@ class TripDetailsScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  /// Start and cancel-trip actions; null when neither is available.
+  Widget? _buildBottomBar(
+    BuildContext context,
+    TripDetailsCubit cubit,
+    TripDetailsState state,
+    TripDetailsModel trip,
+  ) {
+    final showStart = trip.canStart && trip.hasActiveStops;
+    final showCancel = trip.canCancelTrip;
+    if (!showStart && !showCancel) return null;
+
+    final starting = state is StartTripLoading;
+
+    return AppBottomActionBar(
+      child: Row(
+        spacing: 16.w,
+        children: [
+          if (showStart)
+            Expanded(
+              child: CustomButton(
+                title: 'trips.details.start_trip_button'.tr(),
+                icon: AppIcons.startActionIcon,
+                loading: starting,
+                onTap: () => cubit.startTrip(tripId),
+              ),
+            ),
+          if (showCancel)
+            Expanded(
+              child: CustomButton(
+                title: 'trips.details.cancel_trip_button'.tr(),
+                icon: AppIcons.cancelIcon,
+                bgColor: Colors.transparent,
+                textColor: AppColors.errorColor,
+                borderColor: AppColors.errorColor,
+                onTap: starting ? null : () => _cancelTrip(context, trip),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _cancelTrip(BuildContext context, TripDetailsModel trip) async {
+    final requested = await CanceledSheetWidget.showForTrip(
+      context,
+      tripId: tripId,
+      tripNumber: trip.tripNumber,
+    );
+    if (requested == true && context.mounted) {
+      context.read<TripDetailsCubit>().getTripDetails(tripId);
+      context.read<TripUpdatesCubit>().tripUpdated(tripId);
+    }
   }
 
   Widget _buildBody(TripDetailsCubit cubit, TripDetailsState state) {
@@ -202,17 +249,23 @@ class _TripDetailsBody extends StatelessWidget {
                   context.read<TripUpdatesCubit>().tripUpdated(trip.id);
                 }
               },
-              onCancel: () async {
-                final cancelled = await CanceledSheetWidget.show(
-                  context,
-                  tripId: trip.id,
-                  stop: stop,
-                );
-                if (cancelled == true && context.mounted) {
-                  context.read<TripDetailsCubit>().getTripDetails(trip.id);
-                  context.read<TripUpdatesCubit>().tripUpdated(trip.id);
-                }
-              },
+              // A trip cancellable as a whole is cancelled from the bottom
+              // bar, so its stop doesn't offer a second cancel button.
+              onCancel: trip.canCancelTrip
+                  ? null
+                  : () async {
+                      final cancelled = await CanceledSheetWidget.show(
+                        context,
+                        tripId: trip.id,
+                        stop: stop,
+                      );
+                      if (cancelled == true && context.mounted) {
+                        context.read<TripDetailsCubit>().getTripDetails(
+                          trip.id,
+                        );
+                        context.read<TripUpdatesCubit>().tripUpdated(trip.id);
+                      }
+                    },
             ),
         ],
       ),
