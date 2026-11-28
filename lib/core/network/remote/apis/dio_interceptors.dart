@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:isnad_worker/core/constant/app_config.dart';
 import 'package:isnad_worker/core/network/local/cache/secure_storage.dart';
 import 'package:isnad_worker/core/routing/app_navigator.dart';
+import 'package:isnad_worker/core/utils/auth/session_manager.dart';
 import 'package:isnad_worker/features/auth/presentation/screens/login_email_screen.dart';
 
 import '../../../utils/helper/app_locals.dart';
@@ -49,8 +50,9 @@ class AppInterceptors extends Interceptor {
     try {
       final token = await SecureStorage.instance.read(CacheKeys.token);
       if (token == null) return;
-      await SecureStorage.instance.delete(CacheKeys.token);
-      await SecureStorage.instance.delete(CacheKeys.refreshtoken);
+      // Token is already invalid, so the push device can't be unregistered
+      // here; just forget it locally so the next login re-registers.
+      await SessionManager.clearTokens();
       AppNavigator.remove(const LoginEmailScreen());
     } finally {
       _isLoggingOut = false;

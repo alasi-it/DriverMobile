@@ -21,7 +21,6 @@ class AppBarBackButtonWidget extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: AppColors.primary900.withOpacity(.20),
-          // boxShadow: [AppDimensions.secondaryShadow],
         ),
         child: Icon(icon, size: 16.r, color: AppColors.primary),
       ),

@@ -42,6 +42,8 @@ import 'package:isnad_worker/features/notification/domain/use_case/get_notificat
 import 'package:isnad_worker/features/notification/domain/use_case/get_unread_notifications_count_use_case.dart';
 import 'package:isnad_worker/features/notification/domain/use_case/mark_all_notifications_as_read_use_case.dart';
 import 'package:isnad_worker/features/notification/domain/use_case/mark_notification_as_read_use_case.dart';
+import 'package:isnad_worker/features/notification/domain/use_case/register_push_device_use_case.dart';
+import 'package:isnad_worker/features/notification/domain/use_case/unregister_push_device_use_case.dart';
 import 'package:isnad_worker/features/profile/data/data_source/profile_remote_data_source.dart';
 import 'package:isnad_worker/features/profile/data/repo/profile_repo_imp.dart';
 import 'package:isnad_worker/features/profile/domain/repo/profile_repo.dart';
@@ -249,6 +251,12 @@ class ServiceLocator {
     );
     sl.registerLazySingleton<MarkAllNotificationsAsReadUseCase>(
       () => MarkAllNotificationsAsReadUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<RegisterPushDeviceUseCase>(
+      () => RegisterPushDeviceUseCase(repository: sl()),
+    );
+    sl.registerLazySingleton<UnregisterPushDeviceUseCase>(
+      () => UnregisterPushDeviceUseCase(repository: sl()),
     );
 
     // Lookups use cases

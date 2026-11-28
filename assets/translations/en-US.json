@@ -16,7 +16,8 @@
     "documents_and_photos": "Documents and photos",
     "upload_tap_or_drag": "Tap to upload or drag and drop",
     "upload_image": "Upload image",
-    "upload_file": "Upload file"
+    "upload_file": "Upload file",
+    "copied": "Copied"
   },
   "exit_app": {
     "title": "Are you sure you want to exit the app?",

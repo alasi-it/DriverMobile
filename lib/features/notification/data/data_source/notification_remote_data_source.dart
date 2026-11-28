@@ -5,6 +5,7 @@ import 'package:isnad_worker/core/network/remote/apis/hanlders/remote_data_sourc
 import 'package:isnad_worker/core/network/remote/end_points.dart';
 import 'package:isnad_worker/features/notification/data/models/notification_model.dart';
 import 'package:isnad_worker/features/notification/domain/use_case/get_notifications_use_case.dart';
+import 'package:isnad_worker/features/notification/domain/use_case/register_push_device_use_case.dart';
 
 abstract class NotificationRemoteDataSource {
   Future<List<NotificationModel>> getNotifications(
@@ -13,6 +14,8 @@ abstract class NotificationRemoteDataSource {
   Future<int> getUnreadNotificationsCount();
   Future<void> markNotificationAsRead(String id);
   Future<void> markAllNotificationsAsRead();
+  Future<void> registerPushDevice(RegisterPushDeviceParams params);
+  Future<void> unregisterPushDevice(String token);
 }
 
 class NotificationRemoteDataSourceImpl implements NotificationRemoteDataSource {
@@ -60,6 +63,24 @@ class NotificationRemoteDataSourceImpl implements NotificationRemoteDataSource {
   @override
   Future<void> markAllNotificationsAsRead() async {
     final response = await networkManager.post(url: NOTIFICATION_READ_ALL_URL);
+    _ensureSuccess(response);
+  }
+
+  @override
+  Future<void> registerPushDevice(RegisterPushDeviceParams params) async {
+    final response = await networkManager.post(
+      url: NOTIFICATION_PUSH_DEVICES_URL,
+      data: params.toMap(),
+    );
+    _ensureSuccess(response);
+  }
+
+  @override
+  Future<void> unregisterPushDevice(String token) async {
+    final response = await networkManager.post(
+      url: NOTIFICATION_PUSH_DEVICES_UNREGISTER_URL,
+      data: {'token': token},
+    );
     _ensureSuccess(response);
   }
 

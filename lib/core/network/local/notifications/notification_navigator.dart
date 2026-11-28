@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:isnad_worker/core/routing/app_navigator.dart';
+import 'package:isnad_worker/core/utils/auth/session_manager.dart';
 import 'package:isnad_worker/core/utils/logger/logger.dart';
+import 'package:isnad_worker/features/auth/presentation/screens/login_phone_screen.dart';
 import 'package:isnad_worker/features/notification/data/models/notification_model.dart';
 import 'package:isnad_worker/features/notification/presentation/screens/notification_screen.dart';
 import 'package:isnad_worker/features/trips/presentation/screens/trip_details_screen.dart';
@@ -40,12 +42,25 @@ class NotificationNavigator {
   }
 
   static Future<void> _navigate(Map<String, dynamic> data) async {
-    if (_redirectedToLogin) {
+    if (!await SessionManager.isLoggedIn()) {
+      if (_redirectedToLogin) {
+        AppLogger.warning(
+          '_navigate → still not logged in after login redirect, dropping notification',
+          _tag,
+        );
+        _redirectedToLogin = false;
+        return;
+      }
+      // Keep the tap pending until the driver logs in; MainHomeScreen calls
+      // onHomeReady() after login, which opens it.
       AppLogger.warning(
-        '_navigate → still not logged in after login redirect, dropping notification',
+        '_navigate → not logged in, saving as pending and redirecting to login',
         _tag,
       );
-      _redirectedToLogin = false;
+      _pendingData = data;
+      _isHomeReady = false;
+      _redirectedToLogin = true;
+      AppNavigator.remove(const LoginPhoneScreen());
       return;
     }
     _redirectedToLogin = false;
@@ -60,7 +75,6 @@ class NotificationNavigator {
     AppNavigator.push(screen ?? const NotificationScreen());
   }
 
-  /// Whether [notification] points to a screen [openNotification] can open.
   static bool canOpen(NotificationModel notification) =>
       _screenFor(notification.referenceId) != null;
 
@@ -69,8 +83,6 @@ class NotificationNavigator {
     if (screen != null) AppNavigator.push(screen);
   }
 
-  /// Driver notifications reference the trip they are about through
-  /// `referenceId`.
   static Widget? _screenFor(String? referenceId) {
     if (referenceId == null || referenceId.isEmpty) return null;
     return TripDetailsScreen(tripId: referenceId);

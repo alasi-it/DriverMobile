@@ -16,7 +16,8 @@
     "documents_and_photos": "المستندات والصور",
     "upload_tap_or_drag": "انقر للتحميل أو اسحب وأفلت",
     "upload_image": "تحميل صورة",
-    "upload_file": "تحميل ملف"
+    "upload_file": "تحميل ملف",
+    "copied": "تم النسخ"
   },
   "exit_app": {
     "title": "هل أنت متأكد أنك تريد الخروج من التطبيق؟",

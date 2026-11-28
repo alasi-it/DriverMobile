@@ -7,6 +7,7 @@ import 'package:isnad_worker/core/network/local/cache/cache_keys.dart';
 import 'package:isnad_worker/core/network/local/cache/secure_storage.dart';
 import 'package:isnad_worker/core/routing/app_navigator.dart';
 import 'package:isnad_worker/core/style/app_dimensions.dart';
+import 'package:isnad_worker/core/utils/auth/session_manager.dart';
 import 'package:isnad_worker/core/style/text_styles.dart';
 import 'package:isnad_worker/core/utils/helper/app_toast.dart';
 import 'package:isnad_worker/core/utils/validators/app_validators.dart';
@@ -71,13 +72,9 @@ class _LoginEmailScreenState extends State<LoginEmailScreen> {
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) async {
           if (state is SocialLoginSuccessState) {
-            await SecureStorage.instance.write(
-              CacheKeys.token,
-              state.data.token ?? '',
-            );
-            await SecureStorage.instance.write(
-              CacheKeys.refreshtoken,
-              state.data.refreshToken ?? '',
+            await SessionManager.startSession(
+              token: state.data.token,
+              refreshToken: state.data.refreshToken,
             );
 
             AppNavigator.remove(const MainHomeScreen());
@@ -97,13 +94,9 @@ class _LoginEmailScreenState extends State<LoginEmailScreen> {
 
             AppToast.error('auth.login.not_allowed'.tr());
           } else if (state is LoginSuccessState) {
-            await SecureStorage.instance.write(
-              CacheKeys.token,
-              state.data.token ?? '',
-            );
-            await SecureStorage.instance.write(
-              CacheKeys.refreshtoken,
-              state.data.refreshToken ?? '',
+            await SessionManager.startSession(
+              token: state.data.token,
+              refreshToken: state.data.refreshToken,
             );
             // await AuthGuard.clearGuest();
             AppNavigator.remove(

@@ -199,34 +199,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     },
                   ),
 
-                  24.verticalSpace,
+                  // 24.verticalSpace,
 
-                  SectionLabelWidget(
-                    label: 'profile.edit_notification_settings'.tr(),
-                  ),
-                  16.verticalSpace,
-                  AppContainer(
-                    child: Column(
-                      children: [
-                        ProfileNotificationTileWidget(
-                          svgAsset: AppIcons.messageTextIcon,
-                          title: 'profile.sms'.tr(),
-                          initialValue: true,
-                        ),
-                        8.verticalSpace,
-                        CustomDivider(color: AppColors.divider, hight: 1.8.h),
-                        8.verticalSpace,
+                  // SectionLabelWidget(
+                  //   label: 'profile.edit_notification_settings'.tr(),
+                  // ),
+                  // 16.verticalSpace,
+                  // AppContainer(
+                  //   child: Column(
+                  //     children: [
+                  //       ProfileNotificationTileWidget(
+                  //         svgAsset: AppIcons.messageTextIcon,
+                  //         title: 'profile.sms'.tr(),
+                  //         initialValue: true,
+                  //       ),
+                  //       8.verticalSpace,
+                  //       CustomDivider(color: AppColors.divider, hight: 1.8.h),
+                  //       8.verticalSpace,
 
-                        ProfileNotificationTileWidget(
-                          svgAsset: AppIcons.terIcon,
+                  //       ProfileNotificationTileWidget(
+                  //         svgAsset: AppIcons.terIcon,
 
-                          title: "profile.app_notification".tr(),
-                          initialValue: false,
-                        ),
-                      ],
-                    ),
-                  ),
-
+                  //         title: "profile.app_notification".tr(),
+                  //         initialValue: false,
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
                   24.verticalSpace,
 
                   SectionLabelWidget(label: 'profile.app_settings'.tr()),

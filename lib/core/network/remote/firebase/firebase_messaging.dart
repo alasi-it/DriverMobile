@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:isnad_worker/core/services/push_device_service.dart';
 import 'package:isnad_worker/core/utils/logger/logger.dart';
 
 import '../../local/cache/cache_helper.dart';
@@ -15,24 +16,26 @@ class FirebaseNotifications {
 
   static const String defaultTopic = 'AllUsers';
 
+  static String? _token;
+
   static bool get _appNotificationsEnabled =>
       CacheHelper.get(CacheKeys.appNotificationEnabled) ?? false;
 
   static Future<void> initialize() async {
     try {
+      _token = CacheHelper.get(CacheKeys.fcmToken);
+      _fcm.onTokenRefresh.listen(_onTokenRefresh);
+
       await _handleNotificationPermissions();
 
-      final token = await _fcm.getToken();
-      if (token != null) await CacheHelper.save(CacheKeys.fcmToken, token);
-      log('FCM TOKEN $token');
+      unawaited(
+        _fetchToken().then((token) => PushDeviceService.register(token: token)),
+      );
 
-      // First launch: enable notifications by default so the user joins the broadcast topic.
       if (CacheHelper.get(CacheKeys.appNotificationEnabled) == null) {
         await CacheHelper.save(CacheKeys.appNotificationEnabled, true);
       }
 
-      // Don't await: when FCM is unreachable the topic task keeps retrying
-      // and would block app startup (initialize() is awaited before runApp).
       if (_appNotificationsEnabled) {
         unawaited(subscribeToTopic(defaultTopic));
       } else {
@@ -54,6 +57,29 @@ class FirebaseNotifications {
     } catch (e) {
       log('Error initializing Firebase Messaging: $e');
     }
+  }
+
+  static Future<String?> getToken() async => _token ?? await _fetchToken();
+
+  static Future<String?> _fetchToken() async {
+    try {
+      final token = await _fcm.getToken().timeout(const Duration(seconds: 5));
+      if (token != null) await _saveToken(token);
+    } catch (e) {
+      log('Failed to get FCM token: $e');
+    }
+    return _token;
+  }
+
+  static Future<void> _saveToken(String token) async {
+    _token = token;
+    log('FCM TOKEN $token');
+    await CacheHelper.save(CacheKeys.fcmToken, token);
+  }
+
+  static Future<void> _onTokenRefresh(String token) async {
+    await _saveToken(token);
+    await PushDeviceService.register(token: token);
   }
 
   static Future<void> _handleNotificationPermissions() async {

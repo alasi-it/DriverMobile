@@ -29,6 +29,10 @@ String get NOTIFICATION_READ_ALL_URL =>
     '$BASE_URL/NotificationCenter/ReadAllNotifications';
 String get NOTIFICATION_UNREAD_COUNT_URL =>
     '$BASE_URL/NotificationCenter/unread-count';
+String get NOTIFICATION_PUSH_DEVICES_URL =>
+    '$BASE_URL/NotificationCenter/push-devices';
+String get NOTIFICATION_PUSH_DEVICES_UNREGISTER_URL =>
+    '$BASE_URL/NotificationCenter/push-devices/unregister';
 String PROFILE_URL = '$BASE_URL/logistics/driver-app/me';
 String DRIVER_TRIPS_URL = '$BASE_URL/logistics/driver-app/trips';
 String DRIVER_TRIPS_COUNTERS_URL =

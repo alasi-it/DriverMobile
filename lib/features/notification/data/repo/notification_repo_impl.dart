@@ -6,6 +6,7 @@ import 'package:isnad_worker/features/notification/data/data_source/notification
 import 'package:isnad_worker/features/notification/data/models/notification_model.dart';
 import 'package:isnad_worker/features/notification/domain/repo/notification_repo.dart';
 import 'package:isnad_worker/features/notification/domain/use_case/get_notifications_use_case.dart';
+import 'package:isnad_worker/features/notification/domain/use_case/register_push_device_use_case.dart';
 
 class NotificationRepoImpl implements NotificationRepo {
   final NotificationRemoteDataSource remoteDataSource;
@@ -45,6 +46,22 @@ class NotificationRepoImpl implements NotificationRepo {
   Future<Either<Failure, void>> markAllNotificationsAsRead() async {
     return await RepoImplCallHandler<void>(networkInfo)(() async {
       return await remoteDataSource.markAllNotificationsAsRead();
+    });
+  }
+
+  @override
+  Future<Either<Failure, void>> registerPushDevice(
+    RegisterPushDeviceParams params,
+  ) async {
+    return await RepoImplCallHandler<void>(networkInfo)(() async {
+      return await remoteDataSource.registerPushDevice(params);
+    });
+  }
+
+  @override
+  Future<Either<Failure, void>> unregisterPushDevice(String token) async {
+    return await RepoImplCallHandler<void>(networkInfo)(() async {
+      return await remoteDataSource.unregisterPushDevice(token);
     });
   }
 }
